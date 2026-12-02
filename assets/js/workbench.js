@@ -582,6 +582,17 @@
         ]
       },
       {
+        url: '/malaysia-kindergarten/',
+        name: '吉隆坡幼儿园插班 · 6岁短期英语',
+        desc: '小红书5篇一手经验 + 官网交叉核实。Little Playhouse、Global Kids、Piccoli等5家园的价格、语言环境、短期政策与签证红线。',
+        tag: '亲子教育',
+        coverChar: '马',
+        cover: '/assets/covers/malaysia-kindergarten.jpg',
+        milestones: [
+          { date: '2026-12-02', text: '吉隆坡幼儿园插班手册上线：5家园卡片 + 完整分析报告' }
+        ]
+      },
+      {
         url: '/kids-math/',
         name: '🧮 幼儿口算 · 陪玩练习',
         desc: '面向 3–8 岁幼儿的口算练习：11 类题型（加减乘除 + 凑十法 / 破十法 + 三个数 10·20·30 内 + 20 以内细分），选择 / 填空双模式，闯关得分 + 错题分析看板，纯前端零依赖。',
