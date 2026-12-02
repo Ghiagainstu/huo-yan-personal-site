@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>吉隆坡幼儿园插班手册 · 火哥的个人站</title>
+<meta name="description" content="吉隆坡 6 岁短期英语插班调研：五家幼儿园的价格、语言环境、短期政策与实地反馈。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjRTdBMzNEIi8+PHBhdGggZD0iTTMyIDggbDcgMTIgLTE0IDAgWiIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjE1IiB5PSIyMSIgd2lkdGg9IjM0IiBoZWlnaHQ9IjI5IiByeD0iNCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iMzUiIHI9IjUiIGZpbGw9IiNFOEEzM0QiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjM1IiByPSI1IiBmaWxsPSIjRThBMzNEIi8+PC9zdmc+">
+<link rel="apple-touch-icon" href="img/favicon-192.png">
+<style>
+  :root{
+    --bg:#ffffff; --panel:#fafafa; --ink:#1a1a1a; --sub:#8a8a8e;
+    --line:#e5e5e7; --gold:#E8A33D; --gold-dark:#B87A1E; --gold-bg:#FBF3E2;
+    --blue:#1f4e79; --blue-bg:#f4f7fa; --radius:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,"SF Pro Text","PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;letter-spacing:.01em;
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:20px 16px 56px;padding-top:calc(20px + env(safe-area-inset-top))}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .back{font-size:13px;color:var(--gold-dark);text-decoration:none;font-weight:600}
+  header h1{font-size:23px;font-weight:700;letter-spacing:.01em}
+  header .sub{font-size:13px;color:var(--sub);margin:6px 0 20px}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+  .card{
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    background:#fff;text-decoration:none;color:inherit;display:block;
+    transition:transform .15s,border-color .15s,box-shadow .15s;cursor:pointer;
+  }
+  .card:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 6px 20px rgba(0,0,0,.06)}
+  .card:active{transform:translateY(0)}
+  .cover{height:118px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .cover .cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .cover .ovl{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,0) 52%);z-index:1}
+  .cover .loc{position:absolute;top:10px;left:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.32);
+    padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px);font-weight:500;z-index:2}
+  .cover .rec{position:absolute;top:10px;right:10px;z-index:3;font-size:12px;
+    color:#fff;background:rgba(0,0,0,.42);padding:3px 9px;border-radius:999px;
+    backdrop-filter:blur(4px);letter-spacing:.5px;white-space:nowrap}
+  .card .body{padding:14px 16px 16px}
+  .card .name{font-size:16px;font-weight:700}
+  .card .en{font-size:11.5px;color:var(--sub);margin-top:1px;letter-spacing:.02em}
+  .card .tag{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.5}
+  .card .slot-tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;
+    margin-top:9px;background:var(--gold-bg);color:var(--gold-dark);border:1px solid #f0d9a8}
+  .card .more{font-size:13px;font-weight:600;color:var(--gold-dark);margin-top:10px;display:inline-block;padding:4px 0;min-height:28px}
+  .mask{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;
+    transition:opacity .22s;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+  .mask.open{opacity:1;visibility:visible}
+  .sheet{background:#fff;width:100%;max-width:620px;max-height:88vh;overflow-y:auto;
+    border-radius:18px 18px 0 0;padding:22px 20px calc(26px + env(safe-area-inset-bottom));
+    transform:translateY(100%);transition:transform .26s cubic-bezier(.22,1,.36,1);
+    -webkit-overflow-scrolling:touch}
+  .mask.open .sheet{transform:translateY(0)}
+  .sheet-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .sheet-head .big{font-size:40px;line-height:1}
+  .sheet-head .t{flex:1}
+  .sheet-head .t .n{font-size:19px;font-weight:700}
+  .sheet-head .t .e{font-size:12px;color:var(--sub);margin-top:2px}
+  .close{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+    background:#fff;color:var(--sub);font-size:20px;cursor:pointer;line-height:1;
+    -webkit-tap-highlight-color:transparent}
+  .close:hover{background:var(--panel)}
+  .meta{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+  .meta .row{display:flex;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .meta .row:last-child{border-bottom:none}
+  .meta .k{flex:0 0 52px;color:var(--sub);font-size:13px;padding-right:8px;padding-top:2px}
+  .meta .v{flex:1;min-width:0;font-size:13.5px;word-break:break-word;line-height:1.6}
+  @media(max-width:400px){
+    .meta .row{display:block;padding:9px 13px}
+    .meta .k{flex:none;font-size:12px;padding:0 0 2px;color:var(--gold-dark);font-weight:600}
+    .meta .v{font-size:13px}
+    .sheet{padding-left:15px;padding-right:15px}
+  }
+  .sec-title{font-size:13px;font-weight:700;color:var(--gold-dark);margin:16px 0 8px;
+    display:flex;align-items:center;gap:6px}
+  .sec-title::before{content:"";width:3px;height:13px;background:var(--gold);border-radius:2px;display:inline-block}
+  ul.list{list-style:none}
+  ul.list li{position:relative;padding-left:16px;font-size:14px;margin-bottom:7px;color:#333}
+  ul.list li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;
+    border-radius:50%;background:var(--gold)}
+  .note{background:var(--blue-bg);border:1px solid #dbe4ec;border-radius:10px;padding:11px 13px;
+    font-size:13.5px;color:#33475b;margin-top:6px;line-height:1.7}
+  .warn{background:#fdeeee;border:1px solid #f3cccc;border-radius:10px;padding:11px 13px;
+    font-size:13.5px;color:#8e2b22;margin-top:6px;line-height:1.7}
+  .gallery{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-top:4px;-webkit-overflow-scrolling:touch}
+  .gallery img{flex:0 0 auto;width:140px;height:96px;object-fit:cover;border-radius:8px;
+    border:1px solid var(--line);cursor:pointer;transition:transform .12s}
+  .gallery img:active{transform:scale(.97)}
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:80;display:none;
+    align-items:center;justify-content:center;padding:20px}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:100%;border-radius:8px}
+  .report{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px;margin:22px 0 8px}
+  .report h2{font-size:18px;font-weight:700;margin-bottom:4px}
+  .report .lead{font-size:13px;color:var(--sub);margin-bottom:16px}
+  .report h3{font-size:14px;font-weight:700;color:var(--gold-dark);margin:18px 0 8px}
+  .report p{font-size:13.5px;line-height:1.75;margin-bottom:10px;color:#2b2b2b}
+  .report table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0 14px}
+  .report th,.report td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  .report th{background:#f4f6f8;font-weight:600}
+  .report .callout{border-left:3px solid var(--gold);background:#fff;padding:10px 12px;margin:12px 0;font-size:13.5px;line-height:1.7}
+  footer{margin-top:30px;text-align:center;font-size:12px;color:var(--sub)}
+  #pw-gate{display:none;position:fixed;inset:0;z-index:9999;background:rgba(20,16,8,.88);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}
+  #pw-gate .pw-card{background:#fff;border-radius:18px;padding:38px 32px;width:100%;max-width:380px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  #pw-gate .pw-emoji{font-size:42px;margin-bottom:12px}
+  #pw-gate h3{font-size:20px;font-weight:800;color:#1a1a1a;margin-bottom:6px}
+  #pw-gate .pw-sub{font-size:13px;color:#8a8a8e;margin-bottom:24px;line-height:1.6}
+  #pw-gate input{width:100%;padding:13px 14px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;text-align:center;outline:none}
+  #pw-gate input:focus{border-color:#E8A33D}
+  #pw-gate button{width:100%;margin-top:14px;padding:13px;border:none;border-radius:10px;background:linear-gradient(135deg,#E8A33D,#B87A1E);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+  #pw-gate .pw-err{color:#c0392b;font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<div id="pw-gate">
+  <div class="pw-card">
+    <div class="pw-emoji">🔒</div>
+    <h3>私密攻略 · 请输入密码</h3>
+    <p class="pw-sub">吉隆坡幼儿园插班调研<br>仅限受邀访问</p>
+    <input type="password" id="pw-input" placeholder="输入访问密码" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="pw-btn" type="button">进入攻略 →</button>
+    <p class="pw-err" id="pw-err" style="display:none">密码不对，再试一次</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="topbar"><span style="font-size:12px;color:var(--sub)">吉隆坡 · 幼儿园插班</span></div>
+  <header>
+    <h1>吉隆坡幼儿园插班手册</h1>
+    <p class="sub">6 岁 · 短期英语浸润 · 点击卡片看详情，往下有完整分析</p>
+  </header>
+  <div class="grid" id="grid"></div>
+
+  <div class="report" id="report">
+    <h2>调研分析</h2>
+    <p class="lead">小红书一手经验 + 官网与第三方名录交叉核实，2026 年 12 月</p>
+
+    <div class="warn">
+      先说签证。中国普通护照免签马来西亚 30 天，适用事由是旅游、探亲、商务考察，不含留学就读。拿旅游身份不能正式注册入学，也不能在境内转成学生签。网上"免签过去直接插班"的经验帖，实际走的是学校短期照护（short-term care）这类托育产品，不是学籍。
+    </div>
+
+    <h3>五家怎么选</h3>
+    <table>
+      <tr><th>园所</th><th>月费</th><th>语言</th><th>短期</th></tr>
+      <tr><td>Little Playhouse</td><td>RM1,850 全日<br>RM1,650 半日</td><td>Cambridge 英语<br>本地生为主</td><td>官网写明可按日/周/月</td></tr>
+      <tr><td>Global Kids</td><td>未公开<br>小红书表约 RM1,200+</td><td>外籍区，推测纯英语</td><td>未知，只能电话问</td></tr>
+      <tr><td>Piccoli Happy Garden</td><td>RM1,150–1,700</td><td>英语+华语<br>Reggio Emilia</td><td>需询问</td></tr>
+      <tr><td>A Star Kids</td><td>未公开，家长说偏高</td><td>蒙氏双语</td><td>小红书称可按月</td></tr>
+      <tr><td>3Q MRC</td><td>RM450–850<br>口径待确认</td><td>英马华三语<br>不是英语沉浸</td><td>5 个月学期制，不友好</td></tr>
+    </table>
+
+    <h3>我为什么把 Little Playhouse 排第一</h3>
+    <p>五家里只有它把价格、校区、师生比、短期政策全写在官网上了。6 岁对应 Senior Reception，师生比 1:12。KL Sentral 和 KL Eco City 两个校区用 Cambridge Early Years，比 KLCC 校区只用 KSPK 的英语环境更强。</p>
+    <p>一个月粗算：半日 RM1,650，报名费 RM250，教材加校服 RM410，合计约 RM2,310，折人民币 3,900 上下。报名费短期生也要交，这点没有商量余地。</p>
+    <p>有个坑要提醒：热门校区的 KG2 有等候名单，得提前几个月联系。周一到周五 8:00–18:00 可以预约参观，先看了再定。</p>
+
+    <h3>想要纯英语，打电话问 Global Kids</h3>
+    <p>它在 Mont Kiara 外籍聚集区，小红书那篇实测帖说班里全是本地孩子、没人说中文，博主女儿全天自然讲英文。收费表写着月费折人民币 1,200+，8:00 到 18:00，课程集中上午，下午午睡加一节辅导课。</p>
+    <p>问题是它的官网域名已经解析不了，所有信息只能电话确认（018-328 7702）。在拿到书面报价前别付定金，这是底线。</p>
+
+    <h3>小红书里几条值得记下来的经验</h3>
+    <p>Piccoli 那篇写了具体地址：1172 Jalan Sukacita 2, Taman Gembira。1,500 马币一个月，全托 8:30 到 18:30。三个孩子 3、4、5 岁分两班。当地不放暑假，所以暑期能插进去。户外活动多，种植、玩水、泥巴厨房都有。</p>
+    <p>A Star Kids 那篇是探校记录。接待老师中文没问题，班主任是只会英文的马来人，班上有双语华人小孩帮着翻译。园方说以前接过英文中文都不懂的日本韩国孩子，适应很快。短期一两个月可以按月的灵活收费，有 App 每天反馈孩子情况。还提到一个细节：6 岁不想午睡的，可以安排到专门教室，有老师看着。</p>
+    <p>不过第三方评论平台上，A Star Kids 在 2023 年有师生比不足、孩子受伤的差评，2024 年又转正。评价分化这么明显，实地去数一下班级实际人数比看任何帖子都管用。</p>
+    <p>3Q MRC 我不建议当主力。它是英马华三语并重，不是英语沉浸。而且一个学期 5 个月，插一两个月很尴尬，得专门问能不能按月收。</p>
+
+    <h3>市场价参考</h3>
+    <p>吉隆坡私立全日制幼儿园普遍 RM1,200–2,800 一个月。双语或主题课程型 RM800–1,500，国际课程或高端型 RM1,500–2,500。报名费 RM100–800，教材 RM200–500，校服 RM100–300，校车 RM150–400 一个月。报价前先问清是半日还是全日，这两个价差不大但服务差很多。</p>
+
+    <h3>还需要你确认的两件事</h3>
+    <p>第一，到底待多久。一两个月走短期照护没问题；三个月以上就得重新规划签证，学生签走 EMGS 流程要两三个月，和插班期本身就不匹配。</p>
+    <p>第二，英语环境的纯度要求。非要纯英语，候选只剩 Global Kids 和 Little Playhouse 两个。如果能接受开头有中文帮着过渡，Piccoli 和 A Star Kids 对孩子反而更友好——小红书两个案例都提到孩子一开始听不懂，旁边有华人小朋友翻译会快很多。</p>
+
+    <div class="callout">
+      联系学校时直接问这四句：短期一两个月能否按周或月计费、是否收全额报名费、能否出正式收据、班级实际人数和师生比。这四句问完，基本能筛掉一半不合适的。
+    </div>
+    <p style="font-size:12px;color:var(--sub);margin-top:16px">信息来自小红书 5 篇一手经验帖，以及各园官网、Kiddy123、SchoolAdvisor 等公开名录。价格是 2026 年 12 月口径，2027 年出行前需重新确认。所有价格以学校书面报价单为准。</p>
+  </div>
+
+  <footer>5 家幼儿园 · 吉隆坡短期英语插班<br>价格与政策以学校书面回复为准</footer>
+</div>
+
+<div class="mask" id="mask"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="lb" id="lb"><img id="lbImg" alt=""></div>
+
+<script>
+  var SPOTS = [
+    {
+      emoji:"🏫", grad:"linear-gradient(135deg,#4a9a8a,#2a6a5e)", loc:"KL Sentral / Eco City",
+      rec:"⭐⭐⭐⭐⭐",
+      name:"Little Playhouse", en:"Little Playhouse Preschool",
+      tag:"官网明码标价，短期可按日、周、月算",
+      imgs:["img/lph-1.webp"],
+      slot:"英语主导",
+      meta:[
+        ["价格","全日 8:00–18:00 每月 RM1,850，半日 8:00–12:00 每月 RM1,650。一次性报名费 RM250，年度注册费 RM350，3–6 岁教材 RM350 加两套校服 RM60，含早餐午餐下午茶。RM500 押金本期显示豁免，要跟招生确认"],
+        ["时间","周一至周五 8:00–18:00 可预约参观。6 岁对应 Senior Reception，师生比 1:12"],
+        ["内容","三个校区。KL Sentral（Menara Shell）和 KL Eco City 用 Cambridge Early Years 加 KSPK，KLCC（Jalan Mesra）只有 KSPK。本地孩子为主，英语环境扎实。官网明确写了短期照护可以按日、周、月安排"],
+        ["路程","KL Sentral：Menara Shell, 211 Jalan Tun Sambanthan；KL Eco City：M-01, 3 Jalan Bangsar；KLCC：34 Jalan Mesra。电话 +60 10-263 1337 / +60 10-281 1337 / +60 16-652 6307"]
+      ],
+      hi:[
+        "五家里唯一把价格和短期政策都写清楚的，不用猜",
+        "6 岁有对应班级，Cambridge 课程，本地生为主"
+      ],
+      tips:[
+        "热门校区 KG2 有等候名单，提前几个月联系",
+        "短期生报名费 RM250 照收，没有例外",
+        "三校区课程不同，冲英语去就选 KL Sentral 或 Eco City，别选 KLCC"
+      ]
+    },
+    {
+      emoji:"🌍", grad:"linear-gradient(135deg,#5a8ab5,#2a5a85)", loc:"Mont Kiara",
+      rec:"⭐⭐⭐⭐",
+      name:"Global Kids", en:"Global Kids Kindergarten",
+      tag:"外籍区老园，实测全英文浸润",
+      imgs:["img/global-1.jpg"],
+      slot:"纯英语",
+      meta:[
+        ["价格","小红书收费表里 2026 年全天 RM1,200 上下，折人民币 1,200+。官网域名已失效，这个数字无法从官方渠道核实，必须电话问"],
+        ["时间","周一至周五 8:30–16:00。小红书实测帖写的是 8:00 到 18:00，两个口径不一致，以园方回复为准"],
+        ["内容","在 Mont Kiara 外籍家庭聚集区，登记名 Global Kids Kindergarten，属马来西亚基督教信义会系统。小红书博主实测：班里都是本地孩子、没人说中文，女儿全天自然说英文。课程集中上午，下午午睡加一节专属辅导课，家长可以自己准备教材请老师辅导"],
+        ["路程","7 Jalan Duta Kiara, Mont Kiara, 50480 KL。电话 018-328 7702。Mont Kiara 在吉隆坡西北，离市中心约 20–30 分钟"]
+      ],
+      hi:[
+        "五家里英语环境最可能纯正的一个，博主说比上海全英文夏令营划算",
+        "下午有课后辅导，家长可以自己带教材请老师补"
+      ],
+      tips:[
+        "官网 globalkids.com.my 域名解析失败，所有信息靠电话确认",
+        "拿到书面报价前别付任何定金",
+        "硬件一般，博主原文就是这么写的，别抱着国际学校的期待去"
+      ]
+    },
+    {
+      emoji:"🌱", grad:"linear-gradient(135deg,#7aa35a,#4a7032)", loc:"Taman Gembira",
+      rec:"⭐⭐⭐⭐",
+      name:"Piccoli Happy Garden", en:"Piccoli Kindergarten",
+      tag:"瑞吉欧自然教育，孩子适应快",
+      imgs:["img/piccoli-1.jpg","img/piccoli-2.jpg"],
+      slot:"英语+华语",
+      meta:[
+        ["价格","Kiddy123 列 RM1,150–1,700 一个月，按年龄和半日全日不同。小红书实测是 1,500 马币（约 2,500 元）全月全托，8:30–18:30。官网没有公开价目"],
+        ["时间","周一至周五 8:00–18:00，官网写有半日和全日两种，接送时间可在这个区间里谈。参观约 45 分钟"],
+        ["内容","2023 年开的园，瑞吉欧理念加马来西亚国家学前课程 KSPK。沟通语言英语和华语，另有英语、华语、马来语一对一阅读计划。设施有户外操场、泥巴厨房、玩水区、感官花园和小农场。5–6 岁师生比 1:15"],
+        ["路程","No.1172 Jalan Sukacita 2, Taman Gembira, 58200 KL。另一校区在 Equine Park。电话 +60 12-935 3877，hello@piccolipreschool.com.my"]
+      ],
+      hi:[
+        "小红书实测：三个孩子 3、4、5 岁分两班，当地不放暑假所以暑期能插",
+        "多位家长反馈孩子一周内从不哭到期待上学，分离焦虑处理得好"
+      ],
+      tips:[
+        "不是纯英语环境，英语和华语双语，介意这点就别选",
+        "小班制名额紧，先约参观再谈，网址 piccolipreschool.com.my",
+        "本地不放暑假，暑期插班反而比 1–2 月容易"
+      ]
+    },
+    {
+      emoji:"🧩", grad:"linear-gradient(135deg,#b58a5a,#7a5030)", loc:"Cheras",
+      rec:"⭐⭐⭐",
+      name:"A Star Kids 蒙氏园", en:"A Star Kids Montessori",
+      tag:"短期按月收费，中文老师能沟通",
+      imgs:["img/astar-1.jpg","img/astar-2.jpg"],
+      slot:"蒙氏双语",
+      meta:[
+        ["价格","官网和名录都没有公开数字，必须询价。学校自己说要按具体课程和时段索要报价，并确认哪些费用另计。家长评价里提到学费偏高，第三方那篇 RM640 一个月只是算术示例，不是实际报价"],
+        ["时间","周一至周五 8:00–18:00。接受 2–6 岁，小红书探校时对方说短期一两个月可以按月的灵活收费"],
+        ["内容","蒙氏加主题式、活动式教学，还有幼小衔接。接待老师中文无障碍，班主任是只会英文的马来人，班上有双语华人小孩帮忙翻译。有 App 做家校沟通，每周课程安排和孩子每日情况都发在上面"],
+        ["路程","Cheras 有三个校区：Damai Perdana（2A-G Jalan Damai Perdana 6/1C）、Alam Damai、Taman Len Seng。电话 +60 10-888 8362 / 018-377 7362，info@astarkids.com"]
+      ],
+      hi:[
+        "之前接过英韩日学生，孩子一开始听不懂也有同伴帮忙",
+        "6 岁不想午睡可以安排专门教室，有老师看着"
+      ],
+      tips:[
+        "2023 年有师生比不足和孩子受伤的差评，2024 年转正，评价分化，实地数班级人数",
+        "报名前问清学费含不含餐和校车",
+        "园内有只大乌龟，会安排固定时间带孩子喂食"
+      ]
+    },
+    {
+      emoji:"🧠", grad:"linear-gradient(135deg,#8a7ab5,#4e3e7a)", loc:"Cheras 等",
+      rec:"⭐⭐",
+      name:"3Q MRC Junior", en:"3Q MRC Kindergarten",
+      tag:"三语并重，价格最低但不是英语沉浸",
+      imgs:["img/mrc-1.jpg"],
+      slot:"三语",
+      meta:[
+        ["价格","Kiddy123 对 Damai Perdana 分园列 RM450–850，没说月费还是半月费，按该站惯例应该是月费，但要向校方确认。连锁各分园价格不同"],
+        ["时间","半日 8:00–12:00 或 8:00–14:00（两个来源口径不同），全日 8:00–18:00，周一到周五。一个学期 5 个月"],
+        ["内容","马来西亚第一个用 3Q 全脑体系的幼儿园，SMM 精忆图教学法，英语、马来语、华语三语并重。4–6 岁分 J2 到 J4 三级，师生比约 1:15。课外有游泳、尤克里里、街舞、跆拳道、美术"],
+        ["路程","No.56 Jalan Damai Perdana 4/2C, Bandar Damai Perdana, Cheras 56000 KL。还有 Taman Maluri、Taman Connaught、Desa Jaya 等分园。电话 018-356 8999"]
+      ],
+      hi:[
+        "价格是五家里最低的，课外活动种类多",
+        "课程获马来西亚和新加坡教育部门认可"
+      ],
+      tips:[
+        "三语并重，不是英语沉浸，目标是学英语的话不匹配",
+        "5 个月一个学期，插一两个月要先问能不能按月或按周收",
+        "第三方名录信息比较旧，价格务必让校方书面确认"
+      ]
+    }
+  ];
+
+  var grid = document.getElementById('grid');
+  var mask = document.getElementById('mask');
+  var sheet = document.getElementById('sheet');
+
+  grid.innerHTML = SPOTS.map(function(s, i){
+    return '<a class="card" data-i="'+i+'">' +
+      '<div class="cover" style="background:'+s.grad+'">' +
+        (s.imgs && s.imgs.length ? '<img class="cover-img" src="'+s.imgs[0]+'" alt="'+s.name+'" loading="lazy">' : '') +
+        '<div class="ovl"></div>' +
+        '<span class="loc">'+s.loc+'</span>' +
+        '<span class="rec">'+s.rec+'</span>' +
+      '</div>' +
+      '<div class="body">' +
+        '<div class="name">'+s.name+'</div>' +
+        '<div class="en">'+s.en+'</div>' +
+        '<div class="tag">'+s.tag+'</div>' +
+        '<span class="slot-tag">'+s.slot+'</span>' +
+        '<span class="more">查看详情 →</span>' +
+      '</div>' +
+    '</a>';
+  }).join('');
+
+  function fmt(t){
+    return String(t).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+
+  function openSheet(i){
+    var s = SPOTS[i];
+    var meta = s.meta.map(function(m){
+      return '<div class="row"><div class="k">'+m[0]+'</div><div class="v">'+fmt(m[1])+'</div></div>';
+    }).join('');
+    var hi = '<ul class="list">'+s.hi.map(function(t){return '<li>'+fmt(t)+'</li>';}).join('')+'</ul>';
+    var tp = '<ul class="list">'+s.tips.map(function(t){
+      return '<li>'+fmt(t).replace('⚠️ ','<span style="color:#c0392b;font-weight:600">⚠️ </span>')+'</li>';
+    }).join('')+'</ul>';
+    sheet.innerHTML =
+      '<div class="sheet-head">' +
+        '<span class="big">'+s.emoji+'</span>' +
+        '<div class="t"><div class="n">'+s.name+'</div><div class="e">'+s.en+'</div></div>' +
+        '<button class="close" id="closeBtn" aria-label="关闭">×</button>' +
+      '</div>' +
+      '<div class="meta">'+meta+'</div>' +
+      '<div class="sec-title">为什么值得看</div>'+hi+
+      '<div class="sec-title">要注意的</div>'+tp+
+      (s.imgs && s.imgs.length ? '<div class="sec-title">参考图</div>'+
+        '<div class="gallery">'+s.imgs.map(function(im){return '<img src="'+im+'" alt="'+s.name+'" data-full="'+im+'">';}).join('')+'</div>' : '');
+    document.getElementById('closeBtn').addEventListener('click', closeSheet);
+    var gimgs = sheet.querySelectorAll('.gallery img');
+    gimgs.forEach(function(g){
+      g.addEventListener('click', function(){
+        document.getElementById('lbImg').src = this.getAttribute('data-full');
+        document.getElementById('lb').classList.add('open');
+      });
+    });
+    mask.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet(){
+    mask.classList.remove('open');
+    document.getElementById('lb').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lb').addEventListener('click', function(){ this.classList.remove('open'); });
+  grid.addEventListener('click', function(e){
+    var c = e.target.closest('.card');
+    if(c) openSheet(parseInt(c.getAttribute('data-i'),10));
+  });
+  mask.addEventListener('click', function(e){ if(e.target===mask) closeSheet(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSheet(); });
+</script>
+
+<script>
+(function(){
+  var PASS = '2027';
+  var gate = document.getElementById('pw-gate');
+  var input = document.getElementById('pw-input');
+  var btn = document.getElementById('pw-btn');
+  var err = document.getElementById('pw-err');
+  if (!gate || !input || !btn) return;
+  function unlock(){
+    gate.style.display = 'none';
+    try { sessionStorage.setItem('pwg_my_ok', '1'); } catch(e) {}
+  }
+  function check(){
+    if (input.value === PASS) { unlock(); }
+    else { err.style.display = 'block'; input.value = ''; input.focus(); }
+  }
+  try {
+    if (sessionStorage.getItem('pwg_my_ok') === '1') { unlock(); return; }
+  } catch(e) {}
+  gate.style.display = 'flex';
+  btn.addEventListener('click', check);
+  input.addEventListener('keydown', function(ev){ if (ev.key === 'Enter') check(); });
+  setTimeout(function(){ input.focus(); }, 100);
+})();
+</script>
+</body>
+</html>

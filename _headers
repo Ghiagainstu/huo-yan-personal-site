@@ -55,5 +55,11 @@
 /chiangmai/img/*
   Cache-Control: public, max-age=31536000, immutable
 
+/malaysia-kindergarten/*.html
+  Cache-Control: no-store, no-cache, must-revalidate
+
+/malaysia-kindergarten/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /index.html
   Cache-Control: no-store, no-cache, must-revalidate
