@@ -583,13 +583,14 @@
       },
       {
         url: '/malaysia-kindergarten/',
-        name: '吉隆坡幼儿园插班 · 6岁短期英语',
-        desc: '小红书5篇一手经验 + 官网交叉核实。Little Playhouse、Global Kids、Piccoli等5家园的价格、语言环境、短期政策与签证红线。',
+        name: '吉隆坡短期插班 · 幼儿园 + 亲子游',
+        desc: '小红书一手调研。5家园的价格、语言环境、短期政策与签证红线，外加7个亲子与成人游玩项目，以及一个月怎么排的分析。',
         tag: '亲子教育',
         coverChar: '马',
         cover: '/assets/covers/malaysia-kindergarten.jpg',
         milestones: [
-          { date: '2026-12-02', text: '吉隆坡幼儿园插班手册上线：5家园卡片 + 完整分析报告' }
+          { date: '2026-12-02', text: '吉隆坡插班手册上线：5家园卡片 + 完整分析报告' },
+          { date: '2026-12-02', text: '补7个游玩项目：免费植物园、国家科学馆、Farm in the City等' }
         ]
       },
       {
