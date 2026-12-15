@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>对比版：合法办签 vs 旅游签非法用工 · 代价与成本</title>
+<style>
+  :root{
+    --navy:#1f3864; --navy-2:#2e5496; --ink:#1f2733; --muted:#5b6675;
+    --line:#d9e0e8; --bg:#f5f7fa; --card:#ffffff; --head:#eef3f9;
+    --red:#c0392b; --red-bg:#fdeeee; --red-line:#f0c0ba;
+    --green:#2e8b57; --green-bg:#eaf5ee; --green-line:#b8ddc6;
+    --warn:#b7791f; --warn-bg:#fdf3e3; --warn-tx:#7b4a06;
+    --gray:#6b7280; --gray-bg:#f0f2f5;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.7}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+  header{background:var(--navy);color:#fff;padding:34px 20px 30px}
+  header .inner{max-width:1080px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 8px;font-weight:600;letter-spacing:.5px}
+  .sub{font-size:14px;color:#c7d6ea;margin:0}
+  .meta{font-size:12.5px;color:#a9bdd8;margin-top:14px}
+  .lead{margin-top:20px;background:rgba(255,255,255,.1);border-left:4px solid #f0c419;
+    padding:14px 18px;border-radius:0 8px 8px 0;font-size:14px;line-height:1.8}
+  nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;
+    box-shadow:0 1px 4px rgba(31,56,100,.06)}
+  nav .inner{max-width:1080px;margin:0 auto;padding:0 20px;display:flex;gap:6px;flex-wrap:wrap}
+  nav a{display:inline-block;padding:13px 12px;font-size:13.5px;color:var(--navy);text-decoration:none;
+    font-weight:500;border-bottom:2px solid transparent}
+  nav a:hover{border-bottom-color:var(--navy-2);background:var(--head)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    margin-top:22px;padding:26px 28px}
+  h2{font-size:20px;margin:0 0 6px;color:var(--navy);font-weight:600;
+    display:flex;align-items:center;gap:10px}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+    background:var(--navy);color:#fff;border-radius:7px;font-size:14px;flex:0 0 auto}
+  h3{font-size:16px;margin:24px 0 10px;color:var(--navy-2);font-weight:600;
+    border-left:3px solid var(--navy-2);padding-left:10px}
+  h3.red{color:var(--red);border-left-color:var(--red)}
+  p{margin:8px 0}
+  .desc{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+  table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:13.5px}
+  th{background:var(--head);color:var(--navy);text-align:left;padding:9px 11px;
+    border:1px solid var(--line);font-weight:600}
+  td{padding:9px 11px;border:1px solid var(--line);vertical-align:top}
+  tbody tr:nth-child(even) td{background:#fafbfd}
+  .num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+  .vs .col{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .vs .col .hd{padding:13px 16px;font-weight:600;font-size:15px}
+  .vs .ok .hd{background:var(--green-bg);color:var(--green);border-bottom:2px solid var(--green-line)}
+  .vs .bad .hd{background:var(--red-bg);color:var(--red);border-bottom:2px solid var(--red-line)}
+  .vs .col .bd{padding:14px 16px;font-size:13.5px}
+  .vs .col ul{margin:0;padding-left:20px}
+  .vs .col li{margin:7px 0}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 6px}
+  .card{border:1px solid var(--red-line);border-radius:10px;padding:16px;background:var(--red-bg)}
+  .card .k{font-size:12px;color:var(--red);margin-bottom:6px}
+  .card .v{font-size:20px;color:var(--red);font-weight:600;line-height:1.3}
+  .card .s{font-size:11.5px;color:var(--muted);margin-top:5px}
+  .box{border-left:4px solid var(--warn);background:var(--warn-bg);color:var(--warn-tx);
+    padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:13.5px}
+  .box.dang{border-left-color:var(--red);background:var(--red-bg);color:var(--red)}
+  .box.good{border-left-color:var(--green);background:var(--green-bg);color:var(--green)}
+  .box.info{border-left-color:var(--navy-2);background:var(--head);color:var(--navy)}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:4px;margin-left:5px;
+    font-weight:600;vertical-align:middle}
+  .t-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-line)}
+  .t-warn{background:var(--warn-bg);color:var(--warn-tx);border:1px solid #ecd3a8}
+  .t-gray{background:var(--gray-bg);color:var(--gray);border:1px solid #d5dae1}
+  sup a{color:var(--navy-2);text-decoration:none;font-size:11px;font-weight:600;
+    padding:0 1px;border-bottom:1px dotted var(--navy-2)}
+  sup a:hover{background:var(--head)}
+  ul,ol{margin:8px 0 12px;padding-left:22px}
+  li{margin:5px 0}
+  .src{font-size:12.5px}
+  .src td{word-break:break-word}
+  .src a{color:var(--navy-2);text-decoration:none}
+  .src a:hover{text-decoration:underline}
+  .flag{font-size:11px;padding:1px 7px;border-radius:4px;white-space:nowrap}
+  .flag.law{background:var(--head);color:var(--navy);border:1px solid var(--line)}
+  .flag.case{background:#f1ecfb;color:#6b46a8;border:1px solid #d8c8f5}
+  .big{font-size:17px;font-weight:600;color:var(--red)}
+  .strike{color:var(--gray);text-decoration:line-through}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-height:1.8}
+  .back{font-size:12px;color:var(--navy-2);text-decoration:none;float:right}
+  @media(max-width:820px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .vs{grid-template-columns:1fr}
+    section{padding:20px 16px}
+    table{font-size:12.5px}
+    th,td{padding:7px 8px}
+  }
+  @media(max-width:520px){.cards{grid-template-columns:1fr}}
+  @media print{
+    body{background:#fff;font-size:11pt}
+    nav{display:none}
+    section{border:1px solid #ccc;page-break-inside:avoid;margin-top:12px}
+    header{background:#1f3864 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    th,.card,.vs .hd,.box,.flag,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <h1>合法办签 vs 旅游签非法用工 · 代价与成本对比</h1>
+    <p class="sub">同一件事的两条路径：6–8 周走正规流程，还是"先黑下来再说"</p>
+    <p class="meta">适用前提：菲律宾籍员工、上海注册公司雇佣。整理日期：2026-12-15。本版为第一版指南的对照补充。</p>
+    <div class="lead">
+      <strong>核心结论：</strong>旅游签入境后直接上岗，同时触发<strong>非法就业 + 非法居留</strong>两项违法，
+      罚款只是最小的一部分。真正的代价是<strong>遣送出境 + 1–5 年不准入境</strong>（情节严重可至 10 年），
+      以及<strong>公司被罚、劳动合同不被法院承认、工伤险拒赔、后续正规申请被拒</strong>。
+      不是"省钱"，是把这个人未来几年在华的可能性和公司的合规记录一起赔掉。
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="inner">
+    <a href="#summary">速览</a>
+    <a href="#compare">两路径对比</a>
+    <a href="#employee">员工代价</a>
+    <a href="#company">公司代价</a>
+    <a href="#hidden">隐性成本</a>
+    <a href="#math">算笔账</a>
+    <a href="#sources">出处</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section id="summary">
+  <h2><span class="n">0</span>一页速览 <a class="back" href="#">回到顶部 ↑</a></h2>
+  <p class="desc">四个最硬的代价数字，先看结论再展开。点击上标编号可跳至文末出处。</p>
+  <div class="cards">
+    <div class="card">
+      <div class="k">员工个人罚款</div>
+      <div class="v">5,000–20,000 元</div>
+      <div class="s">情节严重另加 5–15 日拘留<sup><a href="#s3">[3]</a></sup></div>
+    </div>
+    <div class="card">
+      <div class="k">公司罚款</div>
+      <div class="v">1 万元/人</div>
+      <div class="s">总额上限 10 万元，另没收违法所得<sup><a href="#s3">[3]</a></sup></div>
+    </div>
+    <div class="card">
+      <div class="k">不准入境期限</div>
+      <div class="v">1–5 年</div>
+      <div class="s">遣送出境；情节严重驱逐出境为 10 年<sup><a href="#s4">[4]</a></sup></div>
+    </div>
+    <div class="card">
+      <div class="k">非法居留累计罚款</div>
+      <div class="v">最高 1 万元</div>
+      <div class="s">每日 500 元，或 5–15 日拘留<sup><a href="#s1">[1]</a><sup><a href="#s5">[5]</a></sup></sup></div>
+    </div>
+  </div>
+  <div class="box dang">
+    <strong>一句话判断：</strong>正规路径的(政府规费+首年社保)约 2.6 万元；非法路径的(罚款+遣返+禁入)没有上限，
+    且会同时废掉"这个人以后还能不能来"和"公司以后还能不能给其他外籍员工办签"两个选项。
+  </div>
+</section>
+
+<section id="compare">
+  <h2><span class="n">1</span>两条路径逐项对比 <a class="back" href="#">回到顶部 ↑</a></h2>
+  <p class="desc">同样是把人招到上海上岗，两条路的差别不在钱多钱少，而在合法性与可逆性。</p>
+
+  <div class="vs">
+    <div class="col ok">
+      <div class="hd">路径 A · 合法工作签（第一版指南）</div>
+      <div class="bd">
+        <ul>
+          <li>时间：材料齐备 6–8 周</li>
+          <li>政府规费：约 2–3 千元（许可 0 元、居留 400–1000 元）<sup><a href="index.html#s1">[1]</a></sup></li>
+          <li>社保：雇主年 2.33 万元起，员工个人扣 10.5%</li>
+          <li>法律身份：工作许可 + 工作类居留许可，可续签、可携家属</li>
+          <li>劳动合同：法院认可劳动关系，工伤、辞退补偿、双倍工资等权益受保护<sup><a href="#s6">[6]</a></sup></li>
+          <li>风险：可控，无行政处罚</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col bad">
+      <div class="hd">路径 B · 旅游签来华上岗并逾期滞留</div>
+      <div class="bd">
+        <ul>
+          <li>时间：0 周即上岗，但随时可能被查</li>
+          <li>罚款：员工 5,000–20,000 元；公司 1 万元/人<sup><a href="#s3">[3]</a></sup></li>
+          <li>强制措施：限期出境 → 拒不离境转遣送出境；情节严重拘留 5–15 日<sup><a href="#s4">[4]</a><sup><a href="#s7">[7]</a></sup></sup></li>
+          <li>后果：遣送出境后 1–5 年不准入境；驱逐出境 10 年<sup><a href="#s4">[4]</a></sup></li>
+          <li>劳动合同：法院不予确认劳动关系，工伤不认、赔偿主张不支持<sup><a href="#s6">[6]</a><sup><a href="#s8">[8]</a></sup></sup></li>
+          <li>风险：不可逆，且牵连公司与介绍人</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>为什么会同时触发两项违法</h3>
+  <table>
+    <thead><tr><th>行为</th><th>违反条款</th><th>定性</th><th>出处</th></tr></thead>
+    <tbody>
+      <tr><td>持旅游签在中国境内工作</td><td>未取得工作许可和工作类居留证件</td><td>非法就业</td><td><a href="#s2">[2]</a><a href="#s3">[3]</a></td></tr>
+      <tr><td>旅游签停留期满仍不菲境</td><td>超过签证注明的停留期限</td><td>非法居留</td><td><a href="#s1">[1]</a><a href="#s5">[5]</a></td></tr>
+      <tr><td>从事与签证事由不符的活动</td><td>旅游签不得用于工作</td><td>可处限期出境</td><td><a href="#s4">[4]</a></td></tr>
+      <tr><td>入住后 24 小时内未办住宿登记</td><td>本人或留宿人未登记</td><td>警告，可并处罚款<sup><a href="#s9">[9]</a></sup></td><td><a href="#s9">[9]</a></td></tr>
+    </tbody>
+  </table>
+  <div class="box info">
+    旅游签（L 签）本身不能转成工作类居留。合法做法是<strong>出境后办 Z 签再入境</strong>，或依《出境入境管理法》第 31 条由设区市级以上出入境机关特批停留转居留（仅限符合国家规定的专门人才、投资者或人道原因），一般外籍员工不适用。
+  </div>
+</section>
+
+<section id="employee">
+  <h2><span class="n">2</span>菲律宾员工个人的代价 <a class="back" href="#">回到顶部 ↑</a></h2>
+
+  <h3 class="red">2.1 非法就业：罚则</h3>
+  <table>
+    <thead><tr><th>情节</th><th>处罚</th><th>出处</th></tr></thead>
+    <tbody>
+      <tr><td>一般情形</td><td class="big">罚款 5,000–20,000 元</td><td><a href="#s3">[3]</a></td></tr>
+      <tr><td>情节严重</td><td class="big">5–15 日拘留 + 罚款 5,000–20,000 元</td><td><a href="#s3">[3]</a></td></tr>
+      <tr><td>叠加处理</td><td>非法就业属可遣送出境情形，罚完款并不代表能留下</td><td><a href="#s4">[4]</a></td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="red">2.2 非法居留：罚则（按逾期天数分档）</h3>
+  <table>
+    <thead><tr><th>逾期天数</th><th>处罚</th><th>出处</th></tr></thead>
+    <tbody>
+      <tr><td class="num">10 日以下</td><td>警告</td><td><a href="#s5">[5]</a></td></tr>
+      <tr><td class="num">10–60 日</td><td>每日 500 元（从第 11 日起算），总额不超过 1 万元；或 5 日拘留</td><td><a href="#s5">[5]</a></td></tr>
+      <tr><td class="num">60 日以上</td><td>罚款 1 万元，或 5–15 日拘留</td><td><a href="#s5">[5]</a></td></tr>
+      <tr><td>再次非法居留</td><td>20 日以下按每日 500 元；20 日以上罚 1 万元或拘留</td><td><a href="#s5">[5]</a></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12.5px;color:var(--muted)">上述分档为国家移民管理局对《出境入境管理法》第 78 条的公开答复口径。<sup><a href="#s5">[5]</a></sup></p>
+
+  <h3 class="red">2.3 三种"出境"措施，差别很大</h3>
+  <table>
+    <thead><tr><th>措施</th><th>适用情形</th><th>期限 / 禁入</th><th>出处</th></tr></thead>
+    <tbody>
+      <tr><td>限期出境</td><td>从事与停留事由不符活动，或不适宜继续停留</td><td>限定出境期限最长 15 日；法律未明确规定禁入年限</td><td><a href="#s4">[4]</a><a href="#s7">[7]</a></td></tr>
+      <tr><td>遣送出境</td><td>被限期内不离境、非法居留、非法就业等</td><td><strong>自遣送出境之日起 1–5 年不准入境</strong></td><td><a href="#s4">[4]</a><a href="#s7">[7]</a></td></tr>
+      <tr><td>驱逐出境</td><td>违反本法情节严重但尚不构成犯罪，公安部决定</td><td><strong>自驱逐出境之日起 10 年不准入境</strong>，决定为最终决定</td><td><a href="#s4">[4]</a></td></tr>
+    </tbody>
+  </table>
+  <div class="box dang">
+    <strong>最容易误解的一点：</strong>被罚了钱、拘了留，人还是要走。非法就业和非法居留本身就是"可以遣送出境"的法定情形<sup><a href="#s4">[4]</a></sup>。
+    实际案例中，外籍人员被罚款并限期出境后仍不离境、再次被查，最终被行政拘留 15 日后遣送出境、3 年内不准入境。<sup><a href="#s7">[7]</a></sup>
+  </div>
+
+  <h3 class="red">2.4 劳动权益直接落空</h3>
+  <ul>
+    <li><strong>劳动关系不被确认：</strong>外国人未依法取得就业证件即签劳动合同，请求确认劳动关系的，法院不予支持。<sup><a href="#s6">[6]</a></sup></li>
+    <li><strong>赔偿类主张难以支持：</strong>违法解除赔偿金、未签书面合同双倍工资、经济补偿金等建立在合法劳动关系上的保护，实践中很难获得支持。<sup><a href="#s8">[8]</a></sup></li>
+    <li><strong>工伤可能不认：</strong>无合法劳动关系的，受伤后按民事侵权处理，不适用《工伤保险条例》。已有法院判例撤销基于非法就业作出的工伤认定。<sup><a href="#s8">[8]</a></sup></li>
+    <li><strong>报酬仍可主张：</strong>《劳动合同法》第 28 条规定劳动合同无效但已付出劳动的，用人单位仍应支付劳动报酬，参照同岗位标准。<sup><a href="#s8">[8]</a></sup></li>
+  </ul>
+</section>
+
+<section id="company">
+  <h2><span class="n">3</span>公司及相关方的代价 <a class="back" href="#">回到顶部 ↑</a></h2>
+  <p class="desc">客户/朋友公司作为雇佣主体，罚款之外还有税务、社保和后续申请层面的连锁风险。</p>
+
+  <table>
+    <thead><tr><th>责任类型</th><th>处罚标准</th><th>出处</th></tr></thead>
+    <tbody>
+      <tr><td>非法聘用外国人</td><td class="big">每人 1 万元，总额不超过 10 万元；有违法所得的没收违法所得</td><td><a href="#s3">[3]</a></td></tr>
+      <tr><td>介绍外国人非法就业（个人）</td><td>每人 5,000 元，总额不超过 5 万元；没收违法所得</td><td><a href="#s3">[3]</a></td></tr>
+      <tr><td>介绍外国人非法就业（单位）</td><td>每人 5,000 元，总额不超过 10 万元；没收违法所得</td><td><a href="#s3">[3]</a></td></tr>
+      <tr><td>容留、藏匿非法居留外国人（个人）</td><td>2,000–10,000 元；情节严重 5–15 日拘留 + 5,000–20,000 元</td><td><a href="#s10">[10]</a></td></tr>
+      <tr><td>容留、藏匿非法居留外国人（单位）</td><td>10,000–50,000 元；直接责任人按个人标准处罚</td><td><a href="#s10">[10]</a></td></tr>
+      <tr><td>未按规定报送住宿登记信息（旅馆）</td><td>警告；情节严重 1,000–5,000 元</td><td><a href="#s9">[9]</a></td></tr>
+    </tbody>
+  </table>
+
+  <h3>社保与税务的连带账</h3>
+  <ul>
+    <li><strong>社保补缴 + 滞纳金：</strong>未按时足额缴纳的，责令限期补足，自欠缴之日起<strong>按日加收万分之五滞纳金</strong>；逾期仍不缴的，处欠缴额<strong>1–3 倍罚款</strong>。<sup><a href="#s11">[11]</a></sup></li>
+    <li><strong>放弃社保的承诺无效：</strong>用人单位与劳动者约定或劳动者承诺无需缴社保的，法院认定该约定或承诺无效。<sup><a href="#s12">[12]</a></sup></li>
+    <li><strong>未缴工伤保险的后果由公司承担：</strong>未依法缴纳工伤保险费发生工伤的，由用人单位支付工伤保险待遇。<sup><a href="#s11">[11]</a></sup></li>
+    <li><strong>欠薪出境限制：</strong>拖欠劳动者报酬经有关部门决定的，可不准出境——这条对"走不掉"的外籍员工同样适用。<sup><a href="#s13">[13]</a></sup></li>
+  </ul>
+  <div class="box dang">
+    <strong>对公司的长期影响：</strong>非法聘用记录会进入出入境与用工监管信息平台。
+    一旦公司被处罚，后续为其他外籍员工申请工作许可、居留许可时，可能面临更严格的审查<sup><a href="#s2">[2]</a></sup>。
+    "为省 2 万社保把公司留下行政处罚记录"，对有正常外籍用工需求的企业是不划算的交易。
+  </div>
+</section>
+
+<section id="hidden">
+  <h2><span class="n">4</span>不被计入报价的隐性成本 <a class="back" href="#">回到顶部 ↑</a></h2>
+  <table>
+    <thead><tr><th>隐性成本</th><th>具体表现</th><th>能否量化</th></tr></thead>
+    <tbody>
+      <tr><td>机会成本</td><td>被遣送后 1–5 年无法入境；驱逐出境 10 年。这个岗位的人才供给直接归零</td><td>无法用钱衡量</td></tr>
+      <tr><td>时间成本</td><td>被查、拘留、复议、遣返流程占用管理层与 HR 大量精力</td><td>不可控</td></tr>
+      <tr><td>重新合规成本</td><td>人被遣返后若还想合法再来，须从菲律宾重新走完整 Z 签流程，且可能因不良记录被拒签<sup><a href="#s14">[14]</a></sup></td><td>高于首次办理</td></tr>
+      <tr><td>商业信誉</td><td>客户/朋友公司若涉行政处罚，对其品牌与后续外籍招聘不利</td><td>难以量化</td></tr>
+      <tr><td>人身风险</td><td>无合法劳动关系则无工伤险；一旦发生意外，全部医疗费用与赔偿由公司自担<sup><a href="#s8">[8]</a></sup></td><td>视事故而定</td></tr>
+    </tbody>
+  </table>
+  <div class="box">
+    <strong>最典型的误判：</strong>把"节省下来的社保费"当成收益。实际上社保是合规用工的必要成本（第一版已量化：雇主年 2.33 万元起），
+    而非法路径的罚款本身就接近甚至超过这个数字——还没算遣返、禁入和劳动纠纷。
+  </div>
+</section>
+
+<section id="math">
+  <h2><span class="n">5</span>算笔账：第一年谁更贵 <a class="back" href="#">回到顶部 ↑</a></h2>
+  <p class="desc">按下限基数、月薪 7,546 元、聘用 1 人的量化对比。非法路径仅计算可量化的罚款部分，不含隐性成本。</p>
+  <table>
+    <thead><tr><th>项目</th><th>路径 A · 合法</th><th>路径 B · 非法</th></tr></thead>
+    <tbody>
+      <tr><td>政府规费</td><td class="num">约 2,000–3,000 元</td><td class="num">0 元</td></tr>
+      <tr><td>雇主社保（首年，单位部分）</td><td class="num">23,272 元</td><td class="num"><span class="strike">0 元</span>（未缴）</td></tr>
+      <tr><td>员工个人社保（首年代扣）</td><td class="num">9,508 元（员工自担）</td><td class="num">0 元</td></tr>
+      <tr><td>员工罚款</td><td class="num">0 元</td><td class="num">5,000–20,000 元</td></tr>
+      <tr><td>公司罚款</td><td class="num">0 元</td><td class="num">10,000 元</td></tr>
+      <tr><td>非法居留罚款（逾期 60 日以上）</td><td class="num">0 元</td><td class="num">最多 10,000 元</td></tr>
+      <tr><td>社保补缴 + 滞纳金（若被追缴）</td><td class="num">0 元</td><td class="num">本金 + 每日万分之五<sup><a href="#s11">[11]</a></sup></td></tr>
+      <tr><td><strong>可量化合计（雇主视角）</strong></td><td class="num"><strong>约 26,000 元</strong></td><td class="num"><strong>至少 25,000 元起，且无上限</strong></td></tr>
+      <tr><td><strong>结果</strong></td><td><span style="color:var(--green);font-weight:600">人留下、可续签、权益受保护</span></td><td><span style="color:var(--red);font-weight:600">人离开、1–5 年禁入、公司留处罚记录</span></td></tr>
+    </tbody>
+  </table>
+  <div class="box good">
+    <strong>结论：</strong>两条路第一年的可量化现金支出<strong>几乎相当</strong>，但结果完全相反。
+    合法路径的 2.6 万元买的是"可持续的用工关系"；非法路径的 2.5 万元买的是"一次罚款 + 一个消失的员工"。
+    从纯经济角度，非法路径也不成立。
+  </div>
+</section>
+
+<section id="sources">
+  <h2><span class="n">6</span>出处与来源 <a class="back" href="#">回到顶部 ↑</a></h2>
+  <p class="desc">
+    <span class="flag law">法律/官方</span> 全国人大、国务院部门、公安机关发布，具有法律效力或权威解释；
+    <span class="flag case">案例/解读</span> 法院案例、官方普法或专业解读，用于说明实践口径。
+  </p>
+  <table class="src">
+    <thead><tr><th style="width:38px">编号</th><th>来源</th><th style="width:92px">性质</th><th>用于支撑</th></tr></thead>
+    <tbody>
+      <tr id="s1"><td>[1]</td><td><a href="https://www.nia.gov.cn/News/news/content.jsp?id=1356308" target="_blank" rel="noopener">国家移民管理局 · 外国人居留证件签发服务指南</a></td><td><span class="flag law">官方</span></td><td>30 日居留期限、收费、15 工作日办结</td></tr>
+      <tr id="s2"><td>[2]</td><td><a href="https://www.nia.gov.cn/n741440/n741547/c1013311/content.html" target="_blank" rel="noopener">《中华人民共和国出境入境管理法》全文 · 国家移民管理局</a></td><td><span class="flag law">法律</span></td><td>第 21/25/30/31/37/39/41/43 条：签证、居留、非法就业定义</td></tr>
+      <tr id="s3"><td>[3]</td><td><a href="http://www.npc.gov.cn/zgrdw/npc/xinwen/2012-07/01/content_1728516_11.htm" target="_blank" rel="noopener">中国人大网 · 出境入境管理法 第 80 条</a></td><td><span class="flag law">法律</span></td><td>非法就业罚款、介绍人与聘用单位罚款标准</td></tr>
+      <tr id="s4"><td>[4]</td><td><a href="http://www.npc.gov.cn/zgrdw/npc/xinwen/2012-07/01/content_1728516_10.htm" target="_blank" rel="noopener">中国人大网 · 出境入境管理法 第 78–81 条</a></td><td><span class="flag law">法律</span></td><td>非法居留罚款、第 62 条遣送、第 81 条限期出境与驱逐出境、10 年禁入</td></tr>
+      <tr id="s5"><td>[5]</td><td><a href="https://www.nia.gov.cn/Enquiry/publish/showQuestion.jsp?MZ=k0dulDWvsciKR0MEQHY4DA==" target="_blank" rel="noopener">国家移民管理局 · 关于非法居留处罚标准的公开答复</a></td><td><span class="flag law">官方</span></td><td>逾期 10 日以下/10–60 日/60 日以上的分档处罚；遣送后 1–5 年禁入</td></tr>
+      <tr id="s6"><td>[6]</td><td><a href="https://www.court.gov.cn/fabu/xiangqing/282121.html" target="_blank" rel="noopener">最高人民法院 · 关于审理劳动争议案件适用法律问题的解释（一）第 33 条</a></td><td><span class="flag law">司法解释</span></td><td>未取得就业证件签劳动合同，法院不予确认劳动关系</td></tr>
+      <tr id="s7"><td>[7]</td><td><a href="https://gat.fj.gov.cn/ztzl/cryjfwwj/crjyw_28279/202008/t20200827_5371200.htm" target="_blank" rel="noopener">福建公安公众服务网 · 对"歪果仁"非法就业行为说不</a></td><td><span class="flag case">官方普法</span></td><td>限期出境→拒不离境→遣送出境→3 年禁入的真实案例链条</td></tr>
+      <tr id="s8"><td>[8]</td><td><a href="http://www.shfzb.com.cn/shfzb/html/2023-07/03/content_150504_680273.htm" target="_blank" rel="noopener">上海法治报 · 外籍人士受伤能否认定工伤（律师解读）</a>；<a href="https://www.toutiao.com/article/6704984122508444173" target="_blank" rel="noopener">成都高新区法院工伤认定撤销案</a></td><td><span class="flag case">案例/解读</span></td><td>无合法劳动关系按民事侵权处理、工伤认定被撤销；《劳动合同法》第 28 条报酬主张</td></tr>
+      <tr id="s9"><td>[9]</td><td><a href="https://www.nia.gov.cn/n741440/n741577/c1806139/content.html" target="_blank" rel="noopener">国家移民管理局 · 网上办理外国人旅馆以外住宿登记政策解读</a>；<a href="http://www.dongying.gov.cn/dysxcx-server/front/transition/ywTransToDetail?areaCode=370500000000&innerCode=509536&taskType=CF" target="_blank" rel="noopener">东营市政府 · 违反住宿登记处罚事项</a></td><td><span class="flag law">官方</span></td><td>24 小时登记义务；第 76 条警告可并处 2,000 元以下罚款；旅馆 1,000–5,000 元</td></tr>
+      <tr id="s10"><td>[10]</td><td><a href="http://www.npc.gov.cn/c2/c12435/201905/t20190522_86959.html" target="_blank" rel="noopener">中国人大网 · 出境入境管理法 第 79 条</a></td><td><span class="flag law">法律</span></td><td>容留藏匿非法居留外国人的个人与单位处罚</td></tr>
+      <tr id="s11"><td>[11]</td><td><a href="https://www.gov.cn/guoqing/2021-10/29/content_5647616.htm" target="_blank" rel="noopener">中国政府网 ·《中华人民共和国社会保险法》</a>；<a href="https://www.mohrss.gov.cn/SYrlzyhshbzb/zxhd/cjwd/201810/t20181016_302951.html" target="_blank" rel="noopener">人社部 · 第 86 条解读</a></td><td><span class="flag law">法律</span></td><td>第 41 条未缴工伤保险由单位支付待遇；第 86 条日万分之五滞纳金 + 1–3 倍罚款</td></tr>
+      <tr id="s12"><td>[12]</td><td><a href="https://rsj.anqing.gov.cn/xxfb/tzgg/2004234355.html" target="_blank" rel="noopener">安庆市人社局 · 关于用人单位未依法参加社会保险的风险提示</a></td><td><span class="flag law">官方</span></td><td>最高法劳动争议解释（二）第 19 条：放弃社保的约定或承诺无效</td></tr>
+      <tr id="s13"><td>[13]</td><td><a href="https://www.nia.gov.cn/n741440/n741547/c1013311/content.html" target="_blank" rel="noopener">《中华人民共和国出境入境管理法》第 28 条</a></td><td><span class="flag law">法律</span></td><td>拖欠劳动报酬经决定的，不准出境</td></tr>
+      <tr id="s14"><td>[14]</td><td><a href="https://www.nia.gov.cn/n741440/n741547/c1013311/content.html" target="_blank" rel="noopener">《中华人民共和国出境入境管理法》第 21 条</a></td><td><span class="flag law">法律</span></td><td>被驱逐出境或被遣送出境未满禁入年限的，不予签发签证</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="foot">
+  本指南基于 2026-12-15 可查公开法律文本与官方解读整理。<br>
+  具体处罚由执法机关根据情节裁量；涉及个案请咨询专业律师或当地公安机关出入境管理机构。
+</div>
+
+</div>
+</body>
+</html>
