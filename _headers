@@ -64,5 +64,12 @@
 /ph-work-permit/*.html
   Cache-Control: no-store, no-cache, must-revalidate
 
+# 儿童绘本架：HTML 每次拉新；图片必须重验（换图加 ?v=N 破缓存）
+/picture-books/*.html
+  Cache-Control: no-store, no-cache, must-revalidate
+
+/picture-books/a-smell/*
+  Cache-Control: public, max-age=0, must-revalidate
+
 /index.html
   Cache-Control: no-store, no-cache, must-revalidate
