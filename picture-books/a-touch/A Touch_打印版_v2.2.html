@@ -1,0 +1,574 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Touch · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#3f8f7a;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">A TOUCH</div>
+<div class="cv-t">A Touch</div>
+<div class="cv-zh">摸一摸</div>
+<div class="cv-sub">原文 + 扩写 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-au">A journey through textures · 一次关于质地的旅行</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t1">
+<div class="art"><img src="print_jpg/page-01.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Hello, the world is such an <b class="vw">exciting</b> place. Every touch, every look, is a chance for us to see things in a different way.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>你好呀，这个世界可真让人兴奋。<br>每一次触摸、每一次打量，都是我们换个角度看世界的机会。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Wake up, little explorer! The morning air smells of grass and sunshine. Stretch out your hand — the world is waiting for your fingers. Hello, sunshine! Hello, breeze! Ready, set, go!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>醒醒，小小探险家！<br>早上的空气里有青草和阳光的味儿。<br>伸出手——世界正在等你的手指呢。<br>你好，阳光！<br>你好，微风！<br>预备，跑！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">exciting</span><span class="cn">令人兴奋的</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 1 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art"><img src="print_jpg/page-02.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>If you pay attention, you will realize how many <b class="vw">textures</b> are all around you. Hard, soft, <b class="vw">smooth</b>, rough... sharp, furry, bumpy, flaky, fluffy, spongy.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>只要你留心，就会发现身边有多少种质地。<br>硬的、软的、光滑的、粗糙的……尖尖的、毛茸茸的、坑坑洼洼的、一片片剥落的、蓬松的、像海绵的。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Look closely, then closer. Tap, tap, tap — each one answers with a different feel. Feel them all, one by one. <b class="vw">Smooth</b> as glass. Rough as bark. Soft as a cloud.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>仔细看，再近一点。<br>敲敲，敲敲，敲敲。<br>每样东西回你的手感都不一样。<br>一个一个摸过去。<br>滑得像玻璃。<br>糙得像树皮。<br>软得像云朵。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">texture</span><span class="cn">质地</span></div><div class="vcard"><span class="w">smooth</span><span class="cn">光滑的</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 2 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art"><img src="print_jpg/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The earth is a <b class="vw">mysterious</b> world, filled with fascinating textures. Come on! Let&#x27;s take a look around this crazy planet.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>地球是个神秘的世界，到处都有好玩的质地。<br>来吧！我们到这个奇奇怪怪的星球上转一转。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Wind bends the grass, whoosh, whoosh. Put on your adventure shoes — the whole wide world is humming. Let&#x27;s go! Look left, look right. What&#x27;s over there?</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>风吹弯了草，呼——呼。<br>穿上你的探险鞋——整个世界都在嗡嗡响。<br>出发！<br>看看左边，看看右边。<br>那边有什么？</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">mysterious</span><span class="cn">神秘的</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 3 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art"><img src="print_jpg/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Quick! Jump out of your <b class="vw">cozy</b> bed, pack your dreams in your pocket, and let&#x27;s fly like a bird! Wahooooo! What can we find?</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>快！从暖和的被窝里跳出来，把梦想装进口袋，我们像鸟儿一样飞吧！<br>哇呼——我们能找到什么呢？</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The window is wide open, the sky is wide too. Flap, flap, flap — up we go! Goodbye, pillow! Hello, sky! Hold on tight — wheee!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>窗户开得大大的，天空也宽宽的。<br>扑啦，扑啦，扑啦——我们飞上去啦！<br>再见，枕头！<br>你好，天空！<br>抓紧了——呼！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">cozy</span><span class="cn">温暖舒适的</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 4 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Where are we now? Oooh, a <b class="vw">cactus</b> forest!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我们现在在哪儿呀？<br>哦——一片仙人掌森林！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Green arms reach up, up, up. The air smells hot and dry.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>绿色的手臂往上伸，伸，伸。<br>空气闻起来又热又干。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">cactus</span><span class="cn">仙人掌</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 5 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>They look so amazing, and they are <b class="vw">spiky</b> and brave. Be very careful, or they will prick you all over!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>它们看起来好神奇，带刺又勇敢。<br>小心点，不然会扎你一身！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Ouch! One little spine says hello to my finger. Step back, step back. Ooh, careful now. Not too close! Prickly!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>哎哟！<br>一根小刺跟我的手指打了个招呼。<br>退后，退后。<br>哦，小心点。<br>别靠太近！<br>扎人！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">spiky</span><span class="cn">带刺的</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 6 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Beyond the cactus forest, I can see an old water <b class="vw">fountain</b>. The perfect way to cool down on a hot day.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>穿过仙人掌森林，我看见一座旧水泉。<br>大热天里，这真是最棒的凉快办法。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Splash, splash! The water sings a cool little song. Plip, plop! Cool drops dance on my nose. Ahh, lovely! Splash!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>哗啦，哗啦！<br>水唱着一首凉凉的小歌。<br>滴答，扑通！<br>凉凉的水珠在我鼻子上跳舞。<br>啊，真舒服！<br>哗啦！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">fountain</span><span class="cn">喷泉</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 7 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Let&#x27;s find a <b class="vw">shady</b> spot and drink the cool, cool water.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我们找个阴凉的地方，喝点凉凉的水吧。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Ahh, the shade is soft and cool. The water tastes like rain.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>啊，树荫软软的、凉凉的。<br>这水喝起来像雨的味道。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">shady</span><span class="cn">阴凉的</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 8 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Ahhh, that&#x27;s better. Now we can enjoy nature&#x27;s <b class="vw">wonders</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>啊——舒服多了。<br>现在我们可以好好看看大自然的奇妙了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>A little blue bird splashes beside me. Chirp, chirp, chirp!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>一只小蓝鸟在我旁边戏水。<br>啾，啾，啾！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">wonders</span><span class="cn">奇妙的事物</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 9 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Agh, my back! What&#x27;s that? This surface is hard and <b class="vw">rough</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>哎哟，我的背！<br>这是什么？<br>这个表面又硬又糙。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Knock, knock. It feels just like a stone wall. Tap, tap — bump, bump.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>敲敲，敲敲。<br>摸起来就像一堵石头墙。<br>拍拍，拍拍——磕手，磕手。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">rough</span><span class="cn">粗糙的</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 10 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>This tree has lived for a long time, keeping secrets in its trunk. Every line in the <b class="vw">bark</b> is a piece of history.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这棵树活了很久很久，把秘密藏在树干里。<br>树皮上的每一道纹路，都是一段故事。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Trace the cracks with one finger. Each line is older than grandma. Knock, knock. Hello, old tree! What stories do you hide?</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>用一根手指顺着裂缝摸过去。<br>每一道纹路都比奶奶还老。<br>敲敲，敲敲。<br>你好，老树！<br>你藏着什么故事呀？</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">bark</span><span class="cn">树皮</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 11 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Behind the tree, it&#x27;s a different story. It&#x27;s a huge <b class="vw">bouquet</b> in nature! Each flower is soft to touch.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>树后面，又是另一番样子。<br>那是大自然的一大捧花束！<br>每一朵花摸上去都软软的。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Pink, purple, yellow — a rainbow I can hold. Sniff, sniff! Petal, petal — so soft. I could float in this flower cloud!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>粉的，紫的，黄的——一道我能捧在手里的彩虹。<br>闻闻，闻闻！<br>花瓣呀花瓣，好软好软。<br>我真想飘在这朵花云里！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">bouquet</span><span class="cn">花束</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 12 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>They are like <b class="vw">velvet</b> and silk. But don&#x27;t just feel the flowers, smell them as well.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>它们像天鹅绒，像丝绸。<br>不过别只顾着摸花，也闻一闻它们。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Sniff, sniff! Sweet, sweet, sweet. Breathe in, breathe out. Mmm, honey and rain! Oh my, so sweet!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>闻闻，闻闻！<br>甜，甜，甜。<br>吸一口气，呼一口气。<br>嗯，有蜂蜜和雨水的味道！<br>哎呀，真甜！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">velvet</span><span class="cn">天鹅绒</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 13 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Dance and <b class="vw">spin</b> among all their colors! Flowers are meant to be enjoyed in many ways.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>在它们的颜色里跳舞、转圈吧！<br>花就是用来好好享受的，怎么享受都行。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Round and round I go, petals in my hair. Twirl, twirl! The colors blur into a smile.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我一圈一圈地转，花瓣落进了头发里。<br>转呀，转呀！<br>颜色糊成了一朵笑。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">spin</span><span class="cn">旋转</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 14 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">15<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Water the dry <b class="vw">soil</b> and smell that, too!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>给干干的泥土浇点水，也闻闻它的味道！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Drip, drip, drip. The <b class="vw">soil</b> drinks it up and smells like rain.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>滴答，滴答，滴答。<br>泥土咕嘟咕嘟喝下去，闻起来像下雨。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">soil</span><span class="cn">泥土</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 15 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">16<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Wait.... What are these shiny trails? They look a bit sticky. They are VERY <b class="vw">gooey</b>! Ew, yuck!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>等等……这些亮亮的痕迹是什么？<br>看起来有点黏。<br>它们黏糊糊的！<br>咦，好恶心！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>A tiny snail slides by, leaving a silver line. Squish, squish. Yuck! My fingers are sticky. Sticky, sticky!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>一只小蜗牛爬过去，留下一道银色的线。<br>吧唧，吧唧。<br>好恶心！<br>我的手指黏黏的。<br>黏黏的，黏黏的！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">gooey</span><span class="cn">黏糊糊的</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 16 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-17.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">17<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Every <b class="vw">trail</b> tells its own tale ... Careful!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>每一道痕迹都在讲自己的故事……小心！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Follow the silver road. It leads to a small shell.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>跟着这条银色的小路走。<br>它通向一个小小的壳。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">trail</span><span class="cn">痕迹</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 17 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-18.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">18<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Where am I now? It&#x27;s <b class="vw">slippery</b> again ... is it an ice rink? Waheyyyyy!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我现在在哪儿？<br>又滑起来了……这是溜冰场吗？<br>哇嘿——！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Whoa! My feet slide right out from under me. Wheee! Hold on! <b class="vw">Slippery</b>, slippery!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>哇！<br>我的脚一下滑了出去。<br>呼——！<br>抓紧啦！<br>滑溜溜，滑溜溜！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">slippery</span><span class="cn">滑溜溜的</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 18 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-19.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">19<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I&#x27;m sliding ... I&#x27;m soaring! Watch out, or I might take you with me! Weeeeeeeeee!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我在滑……我在飞！<br>小心点，我可能把你也带走哦！<br>威——！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Zoom! Faster and faster, wind in my ears. Wheee! Look at me go!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>唰——！<br>越来越快，风吹进耳朵里。<br>呼——！<br>看我滑得多快！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">soar</span><span class="cn">飞驰，翱翔</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 19 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-20.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">20<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Shiny, curly, feathery ... There are so many different surfaces. Lacy, <b class="vw">glittery</b>, knobbly ... It&#x27;s mind-blowing!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>亮亮的、卷卷的、像羽毛一样的……有好多不同的表面。<br>花边的、亮闪闪的、疙瘩疙瘩的……真是让人想不到！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Touch them all, one by one. Tick, tick, tick. Ooh, soft! Ooh, bumpy! What&#x27;s next?</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>一个一个全摸一遍。<br>嗒，嗒，嗒。<br>哦，好软！<br>哦，好颠！<br>接下来是什么？</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">glittery</span><span class="cn">亮闪闪的</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 20 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art"><img src="print_jpg/page-21.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">21<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Oozy, icky, <b class="vw">squishy</b>, drippy ... Every detail is quite surprising. Sandy, muddy, wavy ... This discovery is so exciting.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>黏黏的、腻腻的、软乎乎的、滴答滴的……每个细节都跟你想的不一样。<br>沙沙的、泥泥的、波浪一样的……这个发现太让人兴奋了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Honey, mud, ripples — each one is a little surprise. Squish, squish, squelch! Eww, yay! What a weird, wonderful world!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>蜂蜜、泥巴、水波——每一个都是小小的惊喜。<br>吧唧，吧唧，噗嗤！<br>咦，好棒！<br>多古怪、多奇妙的世界呀！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">squishy</span><span class="cn">软乎乎的</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 21 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-22.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">22<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Every texture is like a new <b class="vw">story</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>每一种质地，都像一个新故事。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Turn the page, touch the next one. Wow — one more!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>翻过这一页，摸摸下一个。<br>哇——还有一个！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">story</span><span class="cn">故事</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 22 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-23.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">23<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>But now it&#x27;s time to head for home. <b class="vw">Bubbly</b>?</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>不过现在该回家了。<br>泡泡哦？</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The sun is low. My pockets are full of small treasures.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>太阳低了。<br>我的口袋里装满了小小的宝贝。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">bubbly</span><span class="cn">冒泡泡的</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 23 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-24.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">24<small>/ 28</small></div><div class="bname">A TOUCH</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Back to my warm, soft bed. <b class="vw">Snuggling</b> safely in my toasty blanket.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>回到我暖暖的、软软的小床。<br>安安稳稳地窝在暖烘烘的毯子里。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Flop! The blanket hugs me. Goodnight, textures. So soft. So warm. Zzz...</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>扑通！<br>毯子抱住了我。<br>晚安，各种质地。<br>好软。<br>好暖。<br>呼……</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">snuggling</span><span class="cn">依偎着</span></div></div></div>
+</div>
+<div class="foot"><span>A Touch</span><span>第 24 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist">
+<div class="gitem"><b>bark</b> <i>树皮</i> <s>p.11</s></div>
+<div class="gitem"><b>bouquet</b> <i>花束</i> <s>p.12</s></div>
+<div class="gitem"><b>bubbly</b> <i>冒泡泡的</i> <s>p.23</s></div>
+<div class="gitem"><b>cactus</b> <i>仙人掌</i> <s>p.5</s></div>
+<div class="gitem"><b>cozy</b> <i>温暖舒适的</i> <s>p.4</s></div>
+<div class="gitem"><b>exciting</b> <i>令人兴奋的</i> <s>p.1</s></div>
+<div class="gitem"><b>fountain</b> <i>喷泉</i> <s>p.7</s></div>
+<div class="gitem"><b>glittery</b> <i>亮闪闪的</i> <s>p.20</s></div>
+<div class="gitem"><b>gooey</b> <i>黏糊糊的</i> <s>p.16</s></div>
+<div class="gitem"><b>mysterious</b> <i>神秘的</i> <s>p.3</s></div>
+<div class="gitem"><b>rough</b> <i>粗糙的</i> <s>p.10</s></div>
+<div class="gitem"><b>shady</b> <i>阴凉的</i> <s>p.8</s></div>
+<div class="gitem"><b>slippery</b> <i>滑溜溜的</i> <s>p.18</s></div>
+<div class="gitem"><b>smooth</b> <i>光滑的</i> <s>p.2</s></div>
+<div class="gitem"><b>snuggling</b> <i>依偎着</i> <s>p.24</s></div>
+<div class="gitem"><b>soar</b> <i>飞驰，翱翔</i> <s>p.19</s></div>
+<div class="gitem"><b>soil</b> <i>泥土</i> <s>p.15</s></div>
+<div class="gitem"><b>spiky</b> <i>带刺的</i> <s>p.6</s></div>
+<div class="gitem"><b>spin</b> <i>旋转</i> <s>p.14</s></div>
+<div class="gitem"><b>squishy</b> <i>软乎乎的</i> <s>p.21</s></div>
+<div class="gitem"><b>story</b> <i>故事</i> <s>p.22</s></div>
+<div class="gitem"><b>texture</b> <i>质地</i> <s>p.2</s></div>
+<div class="gitem"><b>trail</b> <i>痕迹</i> <s>p.17</s></div>
+<div class="gitem"><b>velvet</b> <i>天鹅绒</i> <s>p.13</s></div>
+<div class="gitem"><b>wonders</b> <i>奇妙的事物</i> <s>p.9</s></div>
+</div>
+<div class="foot"><span>A Touch</span><span>生词表 · 共 25 词</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg notes"><div class="tp-h">Notes · 读后小记</div><div class="nlines"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="foot"><span>A Touch</span><span>小记</span></div></div></div>
+<div class="sheet back">
+<div class="bk">
+<div class="sig">摸一摸 · A journey through textures · 一次关于质地的旅行 · 家庭学习使用</div>
+</div></div>
+</body></html>
