@@ -1,0 +1,628 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Smell · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#2f7d86;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">A SMELL</div>
+<div class="cv-t">A Smell</div>
+<div class="cv-zh">气味</div>
+<div class="cv-sub">原文 + 扩写 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-01.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p><b class="vw">Hello</b>!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>你好！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>A small <b class="vw">sniff</b>, a small wave, a whole world of smells waiting.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>轻轻闻一下，挥挥小手。<br>一整个世界的气味在等着呢。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">hello</span><span class="cn">你好</span></div><div class="vcard"><span class="w">sniff</span><span class="cn">嗅、闻</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 1 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-02.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Can you <b class="vw">smell</b> <b class="vw">that</b>?<br>sniff sniff</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>你闻到那个气味了吗？<br>嗅嗅。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Sniff, sniff — something is floating in the air.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>嗅嗅——有什么东西飘在空气里。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">smell</span><span class="cn">闻、气味</span></div><div class="vcard"><span class="w">that</span><span class="cn">那个</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 2 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art"><img src="print_jpg/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Or didn&#x27;t you smell it yet?<br>sniff sniff sniff<br>Sniff really hard.<br>You must be able to smell it now!<br>Come <b class="vw">closer</b>. Come on! Much, much closer ...</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>你还没闻到吗？<br>嗅嗅，嗅嗅，嗅嗅。<br>使劲闻一闻。<br>现在你肯定闻到了吧！<br>再近一点。来呀！再近一点，再近一点……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Sniff, sniff, sniff. The air tickles my <b class="vw">nose</b>. Come on, <b class="vw">closer</b> still. My nose wiggles. A little wind slips by. Closer, closer!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>嗅嗅，嗅嗅，再嗅嗅。<br>空气挠得我鼻子痒痒的。<br>来呀，再近一点。<br>我的鼻子动了动。<br>一阵小风溜了过去。<br>再近一点，再近一点！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">closer</span><span class="cn">更近</span></div><div class="vcard"><span class="w">nose</span><span class="cn">鼻子</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 3 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The <b class="vw">sweet</b> smell of books!<br>I love the smell of books.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>书的气味真甜！<br>我最爱闻书的气味了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Paper and <b class="vw">ink</b>, warm and familiar. My heart smiles. Flip, flip, flip — every page says hello.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>纸和墨水，暖暖的，很熟悉。<br>我的心里笑了。<br>翻呀，翻呀，翻呀——每一页都在问你好。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sweet</span><span class="cn">甜的、好闻的</span></div><div class="vcard"><span class="w">ink</span><span class="cn">墨水</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 4 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Not <b class="vw">only</b> the smell of books,<br>but I also feel many other smells, in my nose and in my <b class="vw">heart</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>不只是书的气味，<br>我在鼻子里、心里，还感觉到好多别的气味。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Some smells stay, soft and quiet, deep inside me. Some go away fast. Some stay a long, long time.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>有些气味会留下来。<br>轻轻的，静静的，一直留在我心里。<br>有些一下子就走了。<br>有些会留很久很久。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">only</span><span class="cn">仅仅、不只</span></div><div class="vcard"><span class="w">heart</span><span class="cn">心</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 5 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art"><img src="print_jpg/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Our nose smells thousands of <b class="vw">scents</b> every day.<br>Sweet smells.<br>REALLY <b class="vw">stinky</b> smells.<br>Even sweeter smells.<br>Very bad smells ...<br>Not so sweet smells.<br>Stinky smells.<br>Suspicious smells.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我们的鼻子每天能闻到成千上万种气味。<br>甜甜的气味。<br>特别特别臭的气味。<br>更甜更甜的气味。<br>难闻死了的气味……<br>不太甜的气味。<br>臭烘烘的气味。<br>可疑的气味。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Sweet, <b class="vw">stinky</b>, sweet, bad — a whole day of smells. One sniff, two sniffs — good, bad, sweet, stinky. My nose keeps count. Phew!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>甜的，臭的，甜的，坏的——一整天的气味。<br>嗅一下，嗅两下——好的，坏的，甜的，臭的。<br>我的鼻子数得清清楚楚。<br>呼！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">scent</span><span class="cn">气味</span></div><div class="vcard"><span class="w">stinky</span><span class="cn">臭烘烘的</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 6 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art"><img src="print_jpg/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Hmmm, it couldn&#x27;t have gone too far.<br>REALLY stinky smells.<br>Very bad smells indeed ...<br>Noo, I didn&#x27;t do anything.<br>There is a <b class="vw">strange</b> smell in here.<br>And sometimes it has no <b class="vw">odor</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>嗯……它应该跑不太远。<br>特别特别臭的气味。<br>真是难闻死了……<br>不——不是我干的。<br>这里有一股怪味。<br>有时候，它一点味道也没有。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Hmmm ... a <b class="vw">strange</b> little puff. Noo, it wasn&#x27;t me! I look left. I look right. Sniff, sniff — nothing there. Then — poof! A little puffy cloud.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>嗯……一小团怪怪的气。<br>不——不是我！<br>我看看左边。<br>我看看右边。<br>嗅嗅，嗅嗅——什么都没有。<br>然后——噗！一小团鼓鼓的云。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">strange</span><span class="cn">奇怪的</span></div><div class="vcard"><span class="w">odor</span><span class="cn">气味</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 7 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art"><img src="print_jpg/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>If you pay attention, you can find lots of different smells in a day.<br>For instance, the smell of my <b class="vw">breath</b> in the morning when I wake up ...<br>Oops, just a moment, this isn&#x27;t going well ...<br>Let me <b class="vw">brush</b> my teeth right away.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>只要留心，一天里你能发现好多不一样的气味。<br>比如说，早上刚睡醒时嘴里的气味……<br>哎呀，等一下，这味道不太妙……<br>我马上去刷个牙。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Morning <b class="vw">breath</b>. Eww. <b class="vw">Brush</b>, brush, brush — minty clean at last. Phew! That&#x27;s better. Swish, swish — bubbles pop. Now a cool, clean morning smile. Ahh ... fresh and fine.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>早上的口气。呃。<br>刷呀，刷呀，刷呀——终于清清凉凉，满是薄荷味。<br>呼！好多了。<br>簌簌啊，簌簌——泡泡破了。<br>现在是一张凉凉爽爽的早晨笑脸。<br>啊……清新又舒服。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">breath</span><span class="cn">口气、呼吸</span></div><div class="vcard"><span class="w">brush</span><span class="cn">刷</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 8 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>There you go. A <b class="vw">fresh</b>, <b class="vw">minty</b> smell ...</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>好啦。一阵清新的薄荷味……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Cool and clean, like a little green cloud.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>凉凉的，干干净净的，像一小朵绿云。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">fresh</span><span class="cn">清新的</span></div><div class="vcard"><span class="w">minty</span><span class="cn">薄荷味的</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 9 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>What is that? Mmm ... Mmm ...<br>The <b class="vw">delicious</b> smell of bread baking ...</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>那是什么？嗯……嗯……<br>是烤面包香喷喷的味道……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Warm dough, golden crust. My tummy wakes up. Mmm, mmm. My tummy rumbles. Is it ready yet?</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>暖暖的面团，金黄的脆皮。<br>我的肚子醒了。<br>嗯，嗯。<br>我的肚子咕噜咕噜叫。<br>烤好了没有呀？</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">delicious</span><span class="cn">美味的</span></div><div class="vcard"><span class="w">bake</span><span class="cn">烘烤</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 10 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>You&#x27;re right, sometimes bread can smell <b class="vw">bitter</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>你说得对，面包有时候闻起来也会发苦。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>A little <b class="vw">burnt</b>, a little sad. Even bread has an off day.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>有点烤焦了，有点小难过。<br>连面包也有不顺心的日子。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">bitter</span><span class="cn">苦的</span></div><div class="vcard"><span class="w">burnt</span><span class="cn">烤焦的</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 11 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Or the <b class="vw">refreshing</b> smell of trees in a lush green <b class="vw">forest</b> ...</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>还有茂密翠绿的森林里，树木清新的气味……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Cool shade, wet leaves, a soft green hush. Shhh ... listen to the leaves. They whisper back.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>凉凉的树荫，湿湿的叶子。<br>一片轻轻绿绿的安静。<br>嘘……听叶子在说话。<br>它们也小声回你。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">refreshing</span><span class="cn">令人精神一振的</span></div><div class="vcard"><span class="w">forest</span><span class="cn">森林</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 12 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>You&#x27;re right. Sometimes trees can smell <b class="vw">bad</b>, too.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>你说得对。树木有时候闻起来也不好闻。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>One sniff, then a <b class="vw">step back</b>. Even trees can stink.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>闻一下，然后退一步。<br>连树也会发臭。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">step back</span><span class="cn">后退</span></div><div class="vcard"><span class="w">bad</span><span class="cn">难闻的</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 13 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Or the <b class="vw">calming</b> smell of the washed <b class="vw">laundry</b> ...</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>还有洗好的衣服，那股让人心里安定的气味……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Soft cloth, warm sun, a smell like home. Mmm, so warm.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>软软的布，暖暖的太阳，一股像家的味道。<br>嗯，真暖和。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">calming</span><span class="cn">令人安心的</span></div><div class="vcard"><span class="w">laundry</span><span class="cn">洗好的衣物</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 14 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">15<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>You&#x27;re right.<br><b class="vw">Eww</b>!<br>sometimes laundry can smell bad, too.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>你说得对。<br>咦！<br>衣服有时候闻起来也不好闻。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>One <b class="vw">sock</b> is trouble. <b class="vw">Eww</b>! Hold it far away.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>一只袜子就够呛。<br>咦！拿得远远的。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sock</span><span class="cn">袜子</span></div><div class="vcard"><span class="w">eww</span><span class="cn">咦（嫌弃声）</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 15 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">16<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The <b class="vw">familiar</b> smell of the <b class="vw">places</b> we live in ...</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>还有我们住的地方，那股熟悉的气味……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Every street has its own quiet smell. I know this one.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>每条街都有它自己安安静静的气味。<br>这个味儿我认得。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">familiar</span><span class="cn">熟悉的</span></div><div class="vcard"><span class="w">place</span><span class="cn">地方</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 16 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-17.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">17<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>You&#x27;re right. Sometimes that can smell bad too.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>你说得对。有时候那气味也不好闻。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Familiar does not always <b class="vw">mean</b> lovely. <b class="vw">Poof</b>! Hold your nose!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>熟悉的，不一定就是好闻的。<br>噗！捏住鼻子！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">mean</span><span class="cn">意味着</span></div><div class="vcard"><span class="w">poof</span><span class="cn">噗</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 17 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art"><img src="print_jpg/page-18.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">18<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Sometimes a <b class="vw">scent</b> takes me away.<br>When I need clean air, I am surrounded by the <b class="vw">peaceful</b> scent of my home ...</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>有时候，一种气味会把我带到别处。<br>当我需要干净的空气，家里那股安安静静的气味就围住了我……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>A <b class="vw">scent</b> can carry me far away, back to a soft, safe place. Softly, softly, it wraps around me. Safe and warm.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>一种气味能把我带得远远的。<br>带回一个软软的、安心的地方。<br>轻轻地，轻轻地，它围住了我。<br>又安心，又暖和。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">scent</span><span class="cn">气味</span></div><div class="vcard"><span class="w">peaceful</span><span class="cn">宁静的</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 18 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-19.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">19<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The flowers have a <b class="vw">cheerful</b> smell. I greet them along the way. Their scent touches my heart.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>花儿有让人开心的气味。<br>我一路和它们打招呼。<br>它们的香气碰到了我的心。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Pink, yellow, warm. A tiny hello from every <b class="vw">petal</b>. I lean in close. Sniff — sweet as honey.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>粉的，黄的，暖暖的。<br>每片花瓣都在跟我问好。<br>我凑近一点。<br>闻一闻——甜得像蜜。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">cheerful</span><span class="cn">愉快的</span></div><div class="vcard"><span class="w">petal</span><span class="cn">花瓣</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 19 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-20.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">20<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>When it rains, I am <b class="vw">fascinated</b> by the smell of the grass and the <b class="vw">soil</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>下雨的时候，我会被青草和泥土的气味迷住。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Wet earth, green grass, the sky still dripping. I breathe it all in. Drip, drip, plip-plop.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>湿湿的土，绿绿的草，天还在滴水。<br>我深深地吸了一口气。<br>滴答，滴答，啪嗒啪嗒。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">soil</span><span class="cn">泥土</span></div><div class="vcard"><span class="w">fascinated</span><span class="cn">入迷的</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 20 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-21.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">21<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>When I smell <b class="vw">ripe</b> fruits, my <b class="vw">taste buds</b> come alive ...</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>闻到熟透的水果，我的味蕾一下子就醒了……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Sweet, juicy, bright. My mouth waters before I bite. Yum, yum!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>甜的，多汁的，亮亮的。<br>还没咬，我的口水就流出来了。<br>真好吃，真好吃！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">ripe</span><span class="cn">成熟的</span></div><div class="vcard"><span class="w">taste bud</span><span class="cn">味蕾</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 21 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-22.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">22<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Hmm, maybe smells can <b class="vw">actually</b> <b class="vw">change</b> what you do.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>嗯，也许气味真的会改变你做的事。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>A sniff, a step, a smile. Smells lead the way.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>闻一下，走一步，笑一笑。<br>气味在给我们带路。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">actually</span><span class="cn">真的、其实</span></div><div class="vcard"><span class="w">change</span><span class="cn">改变</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 22 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-23.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">23<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The smell of people and things that I love — awakening my <b class="vw">senses</b> and touching the very heart of me ...</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我爱的人和物的气味——唤醒我的感觉，碰到我心里最里面……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Warm, soft, mine. It stays in the deepest corner of my heart. I hold it there. I keep it close.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>暖暖的，软软的，是我的。<br>它待在我心里最深最深的角落。<br>我把它留在那儿。<br>我把它抱得紧紧的。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">awaken</span><span class="cn">唤醒</span></div><div class="vcard"><span class="w">sense</span><span class="cn">感觉</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 23 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-24.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">24<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p><b class="vw">How about</b> you?<br>What smells do you <b class="vw">like</b>?</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>你呢？<br>你喜欢什么气味？</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Think of one. Let it float close. Smile if it&#x27;s lovely.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>想一个吧。<br>让它慢慢飘过来。<br>觉得好闻，就笑一笑。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">like</span><span class="cn">喜欢</span></div><div class="vcard"><span class="w">how about</span><span class="cn">那……呢</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 24 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-25.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">25<small>/ 28</small></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>And what about the smells you don&#x27;t like?<br><b class="vw">Maybe</b> you can find something that has no smell <b class="vw">at all</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>那你不喜欢的气味呢？<br>也许你能找到一样什么气味都没有的东西。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>One box stinks, one box is quiet. Which one is yours? Take a sniff. Take your time. Hmm ... nothing <b class="vw">at all</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>一个盒子臭烘烘，一个盒子静悄悄。<br>哪个是你的？<br>闻一闻。<br>慢慢来。<br>嗯……一点味道也没有。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">maybe</span><span class="cn">也许</span></div><div class="vcard"><span class="w">at all</span><span class="cn">根本、完全</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 25 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art"><img src="print_jpg/page-26.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">26<small>/ 28</small></div><div class="ptitle">DIY<i>活动：自制房间香氛喷雾</i></div><div class="bname">A SMELL</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Let&#x27;s Make A Scent For Our Room<br><b class="vw">Ingredients</b>:<br>1 liter of water<br>2 <b class="vw">tablespoons</b> of baking soda<br><b class="vw">Essential oils</b> (such as violet, orange, lavender, vanilla, pine)<br>1 <b class="vw">spray bottle</b><br>First, add the baking soda to the water.<br>Next, pour in 20 drops of essential oil.<br>Fill the spray bottle and screw the top on securely.<br>Shake, shake, shake ...<br>Spray, spray, spray ...</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我们来做一个房间香氛喷雾吧<br>材料：<br>1 升水<br>2 汤匙小苏打<br>精油（紫罗兰、橙子、薰衣草、香草、松树都可以）<br>1 个喷壶<br>首先，把小苏打加进水里。<br>接着，滴入 20 滴精油。<br>把喷壶装满，盖子拧紧。<br>摇一摇，摇一摇，摇一摇……<br>喷一喷，喷一喷，喷一喷……</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">ingredient</span><span class="cn">材料</span></div><div class="vcard"><span class="w">essential oil</span><span class="cn">精油</span></div><div class="vcard"><span class="w">spray bottle</span><span class="cn">喷壶</span></div><div class="vcard"><span class="w">tablespoon</span><span class="cn">汤匙</span></div></div></div>
+</div>
+<div class="foot"><span>A Smell</span><span>第 26 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist c3">
+<div class="gitem"><b>actually</b> <i>真的、其实</i> <s>p.22</s></div>
+<div class="gitem"><b>at all</b> <i>根本、完全</i> <s>p.25</s></div>
+<div class="gitem"><b>awaken</b> <i>唤醒</i> <s>p.23</s></div>
+<div class="gitem"><b>bad</b> <i>难闻的</i> <s>p.13</s></div>
+<div class="gitem"><b>bake</b> <i>烘烤</i> <s>p.10</s></div>
+<div class="gitem"><b>bitter</b> <i>苦的</i> <s>p.11</s></div>
+<div class="gitem"><b>breath</b> <i>口气、呼吸</i> <s>p.8</s></div>
+<div class="gitem"><b>brush</b> <i>刷</i> <s>p.8</s></div>
+<div class="gitem"><b>burnt</b> <i>烤焦的</i> <s>p.11</s></div>
+<div class="gitem"><b>calming</b> <i>令人安心的</i> <s>p.14</s></div>
+<div class="gitem"><b>change</b> <i>改变</i> <s>p.22</s></div>
+<div class="gitem"><b>cheerful</b> <i>愉快的</i> <s>p.19</s></div>
+<div class="gitem"><b>closer</b> <i>更近</i> <s>p.3</s></div>
+<div class="gitem"><b>delicious</b> <i>美味的</i> <s>p.10</s></div>
+<div class="gitem"><b>essential oil</b> <i>精油</i> <s>p.26</s></div>
+<div class="gitem"><b>eww</b> <i>咦（嫌弃声）</i> <s>p.15</s></div>
+<div class="gitem"><b>familiar</b> <i>熟悉的</i> <s>p.16</s></div>
+<div class="gitem"><b>fascinated</b> <i>入迷的</i> <s>p.20</s></div>
+<div class="gitem"><b>forest</b> <i>森林</i> <s>p.12</s></div>
+<div class="gitem"><b>fresh</b> <i>清新的</i> <s>p.9</s></div>
+<div class="gitem"><b>heart</b> <i>心</i> <s>p.5</s></div>
+<div class="gitem"><b>hello</b> <i>你好</i> <s>p.1</s></div>
+<div class="gitem"><b>how about</b> <i>那……呢</i> <s>p.24</s></div>
+<div class="gitem"><b>ingredient</b> <i>材料</i> <s>p.26</s></div>
+<div class="gitem"><b>ink</b> <i>墨水</i> <s>p.4</s></div>
+<div class="gitem"><b>laundry</b> <i>洗好的衣物</i> <s>p.14</s></div>
+<div class="gitem"><b>like</b> <i>喜欢</i> <s>p.24</s></div>
+<div class="gitem"><b>maybe</b> <i>也许</i> <s>p.25</s></div>
+<div class="gitem"><b>mean</b> <i>意味着</i> <s>p.17</s></div>
+<div class="gitem"><b>minty</b> <i>薄荷味的</i> <s>p.9</s></div>
+<div class="gitem"><b>nose</b> <i>鼻子</i> <s>p.3</s></div>
+<div class="gitem"><b>odor</b> <i>气味</i> <s>p.7</s></div>
+<div class="gitem"><b>only</b> <i>仅仅、不只</i> <s>p.5</s></div>
+<div class="gitem"><b>peaceful</b> <i>宁静的</i> <s>p.18</s></div>
+<div class="gitem"><b>petal</b> <i>花瓣</i> <s>p.19</s></div>
+<div class="gitem"><b>place</b> <i>地方</i> <s>p.16</s></div>
+<div class="gitem"><b>poof</b> <i>噗</i> <s>p.17</s></div>
+<div class="gitem"><b>refreshing</b> <i>令人精神一振的</i> <s>p.12</s></div>
+<div class="gitem"><b>ripe</b> <i>成熟的</i> <s>p.21</s></div>
+<div class="gitem"><b>scent</b> <i>气味</i> <s>p.6</s></div>
+<div class="gitem"><b>sense</b> <i>感觉</i> <s>p.23</s></div>
+<div class="gitem"><b>smell</b> <i>闻、气味</i> <s>p.2</s></div>
+<div class="gitem"><b>sniff</b> <i>嗅、闻</i> <s>p.1</s></div>
+<div class="gitem"><b>sock</b> <i>袜子</i> <s>p.15</s></div>
+<div class="gitem"><b>soil</b> <i>泥土</i> <s>p.20</s></div>
+<div class="gitem"><b>spray bottle</b> <i>喷壶</i> <s>p.26</s></div>
+<div class="gitem"><b>step back</b> <i>后退</i> <s>p.13</s></div>
+<div class="gitem"><b>stinky</b> <i>臭烘烘的</i> <s>p.6</s></div>
+<div class="gitem"><b>strange</b> <i>奇怪的</i> <s>p.7</s></div>
+<div class="gitem"><b>sweet</b> <i>甜的、好闻的</i> <s>p.4</s></div>
+<div class="gitem"><b>tablespoon</b> <i>汤匙</i> <s>p.26</s></div>
+<div class="gitem"><b>taste bud</b> <i>味蕾</i> <s>p.21</s></div>
+<div class="gitem"><b>that</b> <i>那个</i> <s>p.2</s></div>
+</div>
+<div class="foot"><span>A Smell</span><span>生词表 · 共 53 词</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg notes"><div class="tp-h">Notes · 读后小记</div><div class="nlines"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="foot"><span>A Smell</span><span>小记</span></div></div></div>
+<div class="sheet back">
+<div class="bk">
+<div class="sig">气味 ·  · 家庭学习使用</div>
+</div></div>
+</body></html>

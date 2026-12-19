@@ -614,6 +614,17 @@
           { date: '2026-12-15', text: '办理指南上线：四步流程、成本测算、境内公司与菲律宾员工双边清单，18 条出处' },
           { date: '2026-12-15', text: '非法用工对照版上线：罚则、遣返禁入、劳动权益落空与隐性成本，14 条法条出处' }
         ]
+      },
+      {
+        url: '/picture-books/',
+        name: '📖 儿童双语绘本架',
+        desc: '给孩子的双语绘本：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）+ A4 打印版 + PDF。第一本《A Smell · 气味》已上线，持续添加。',
+        tag: '亲子教育',
+        coverChar: '绘',
+        cover: '/assets/covers/picture-books.jpg',
+        milestones: [
+          { date: '2026-12-19', text: '绘本架导航页上线：数据驱动卡片网格，第一本《A Smell · 气味》三种打开方式可用' }
+        ]
       }
       // —— 以后新增项目：复制一个对象，填 url / name / desc / tag / coverChar / milestones ——
     ];

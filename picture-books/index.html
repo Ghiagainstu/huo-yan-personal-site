@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>儿童绘本架 · 火哥的个人站</title>
+<meta name="description" content="儿童双语绘本导航：互动阅读、A4 打印版、PDF，持续添加。">
+<style>
+  :root{
+    --bg:#fbf7ef;--card:#fff;--ink:#2b2432;--muted:#8b8196;--teal:#2f7d86;
+    --teal-d:#256a72;--line:#ebe4d8;--shadow:0 8px 28px rgba(90,70,40,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.6;padding:0 20px 60px}
+  .wrap{max-width:1080px;margin:0 auto}
+  header{padding:44px 0 26px;text-align:center}
+  .back{display:inline-block;color:var(--teal);text-decoration:none;font-size:13px;font-weight:700;margin-bottom:18px}
+  .back:hover{text-decoration:underline}
+  .kicker{display:inline-block;background:var(--teal);color:#fff;font-size:12px;letter-spacing:3px;
+    padding:5px 18px;border-radius:99px;font-weight:700}
+  h1{font-size:clamp(28px,5vw,40px);margin:14px 0 6px;letter-spacing:1px}
+  header p{color:var(--muted);font-size:14px;margin:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;margin-top:14px}
+  .book{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);
+    border:1px solid var(--line);transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
+  .book:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(90,70,40,.16)}
+  .cover{aspect-ratio:3/4;background:#f3e6cf;overflow:hidden;position:relative}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .cover .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;color:#b99a6a}
+  .badge{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);color:var(--teal);
+    font-size:11px;font-weight:800;letter-spacing:1px;padding:4px 10px;border-radius:99px}
+  .body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+  .title{font-size:19px;font-weight:800;margin:0 0 4px}
+  .en{font-size:12px;color:var(--teal);letter-spacing:1px;font-weight:700;margin-bottom:8px}
+  .desc{font-size:13px;color:#6b6272;flex:1;margin-bottom:14px}
+  .formats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .fmt{font-size:11px;background:#f3e6cf;color:#8a6a3a;padding:3px 9px;border-radius:99px;font-weight:700}
+  .enter{display:block;text-align:center;text-decoration:none;background:var(--teal);color:#fff;
+    font-size:14px;font-weight:700;padding:10px;border-radius:10px}
+  .enter:hover{background:var(--teal-d)}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:48px;line-height:1.9}
+  @media(max-width:600px){header{padding:30px 0 20px}.grid{gap:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="/#projects">← 返回火哥的项目</a>
+    <div class="kicker">PICTURE BOOKS</div>
+    <h1>儿童绘本架</h1>
+    <p>双语绘本 · 互动阅读 · A4 打印 · 持续添加中</p>
+  </header>
+
+  <main class="grid" id="bookGrid"></main>
+
+  <footer>
+    绘本按「一本一目录」组织，新增绘本只需在下方 BOOKS 数组加一条记录。<br>
+    互动版图片内嵌，单文件可离线阅读；打印版为 A4 30 页。
+  </footer>
+</div>
+
+<script>
+/* ===== 绘本数据：以后加一本，复制一个对象即可 =====
+   字段：id=目录名 / title / en / desc / cover(可选，缺省用 emoji) / emoji / badge / formats[] / url
+*/
+var BOOKS = [
+  {
+    id: 'a-smell',
+    title: 'A Smell · 气味',
+    en: 'A SMELL',
+    desc: '一本关于气味的双语绘本。三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 30 页。',
+    cover: 'a-smell/cover.jpg',
+    emoji: '👃',
+    badge: '双语 · 30 页',
+    formats: ['互动阅读', 'A4 打印', 'PDF'],
+    url: 'a-smell/'
+  }
+  // —— 以后新增绘本：复制上面对象，填 id/title/cover/url，并把目录放到本目录下 ——
+];
+
+(function () {
+  var grid = document.getElementById('bookGrid');
+  grid.innerHTML = BOOKS.map(function (b) {
+    var cover = b.cover
+      ? '<img src="' + esc(b.cover) + '" alt="' + esc(b.title) + ' 封面">'
+      : '<div class="ph">' + esc(b.emoji || '📖') + '</div>';
+    return '<article class="book">' +
+      '<div class="cover">' + cover +
+        (b.badge ? '<span class="badge">' + esc(b.badge) + '</span>' : '') +
+      '</div>' +
+      '<div class="body">' +
+        '<h2 class="title">' + esc(b.title) + '</h2>' +
+        (b.en ? '<div class="en">' + esc(b.en) + '</div>' : '') +
+        '<div class="desc">' + esc(b.desc) + '</div>' +
+        '<div class="formats">' + (b.formats || []).map(function (f) {
+          return '<span class="fmt">' + esc(f) + '</span>';
+        }).join('') + '</div>' +
+        '<a class="enter" href="' + esc(b.url) + '">打开绘本 →</a>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+})();
+</script>
+</body>
+</html>
