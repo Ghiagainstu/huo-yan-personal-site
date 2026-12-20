@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duck · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#3f8f7a;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg_ai/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">DUCK</div>
+<div class="cv-t">Duck</div>
+<div class="cv-zh">小鸭子</div>
+<div class="cv-sub">原文 + 扩写 + 双语对照 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-au">Janet A. Holmes 文 / Jonathan Bentley 图</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t2">
+<div class="art"><img src="print_jpg_ai/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 26</small></div><div class="ptitle">（<i>版权与献词页）</i></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>To my two sons Izaak and Michael and the one and only Kalika<br>—JAH<br>For my family—JB<br>Duck<br>Original Title: Duck<br>Text Copyright © 2009 Janet A. Holmes<br>Illustrations Copyright © 2009 Jonathan Bentley<br>First published in Australia by Little Hare Books,<br>an imprint of Hardie Grant Children’s Publishing<br>All rights reserved including the rights of reproduction in whole or<br>in part in any form.<br>This edition is published in 2025 by Poodle Doodle Press Limited</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>献给我的两个儿子 Izaak 和 Michael，还有独一无二的 Kalika<br>—JAH<br>献给我的家人—JB<br>Duck<br>原书名：Duck<br>文字版权 © 2009 Janet A. Holmes<br>插图版权 © 2009 Jonathan Bentley<br>最早由澳大利亚 Little Hare Books 出版，<br>是 Hardie Grant Children’s Publishing 旗下品牌<br>保留所有权利，包括全部或部分<br>以任何形式复制的权利。<br>本版由 Poodle Doodle Press Limited 于 2025 年出版</p></div>
+</div>
+</div>
+<div class="foot"><span>Duck</span><span>第 1 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>This is Duck.<br>Duck lives at my house.<br>Duck thinks I’m the greatest.<br>I’m Duck’s <b class="vw">hero</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这是 Duck。<br>Duck 住在我家。<br>Duck 觉得我最了不起。<br>我是 Duck 的大英雄。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Soft and squishy. A bright red <b class="vw">cape</b>. Duck sits on the yellow chair. I grin at him.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>软软的，一捏就扁。<br>一件鲜红的小披风。<br>Duck 坐在黄椅子上。<br>我冲他咧嘴笑。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">hero</span><span class="cn">英雄</span></div><div class="vcard"><span class="w">cape</span><span class="cn">披风</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 2 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p><b class="vw">Wherever</b> I go, Duck goes too.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我去哪儿，Duck 也去哪儿。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Under my arm, Duck comes along. Bounce, bounce, bounce!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我把 Duck 夹在胳膊底下，带着他。<br>颠呀，颠呀，颠呀！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">wherever</span><span class="cn">无论哪里</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 3 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Duck’s not <b class="vw">frightened</b> of anything when he’s with me.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>有我在，Duck 什么都不怕。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Big trees. High up. Duck sits close. My arm holds him tight. Safe and warm.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>大树。<br>好高呀。<br>Duck 挨着我坐。<br>我的胳膊搂紧他。<br>又安全，又暖和。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">frightened</span><span class="cn">害怕的</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 4 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Duck won’t start his <b class="vw">dinner</b> until I’ve started mine.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我要是不先吃，Duck 就不肯吃他的晚饭。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Two plates. Two <b class="vw">forks</b>. My plate first. Then Duck’s turn. Warm peas. Yum, yum!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>两个盘子。<br>两把叉子。<br>先吃我的。<br>再轮到 Duck。<br>热乎乎的豌豆。<br>真香，真香！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">dinner</span><span class="cn">晚饭</span></div><div class="vcard"><span class="w">fork</span><span class="cn">叉子</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 5 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Duck can’t go to sleep unless I’m in bed too.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我要是不上床，Duck 就睡不着。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Red checked <b class="vw">blanket</b>. One soft <b class="vw">pillow</b>. I climb up. Duck waits. Sleepy eyes. Yawn. Night night.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>红格子的被子。<br>一个软软的枕头。<br>我爬上来了。<br>Duck 等着我。<br>困困的眼睛。<br>哈——欠。<br>晚安。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">pillow</span><span class="cn">枕头</span></div><div class="vcard"><span class="w">blanket</span><span class="cn">毯子</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 6 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>He even comes with me when I have my <b class="vw">bath</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我洗澡的时候，他也要跟着来。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p><b class="vw">Splash</b>, splash! Warm water. Bubbles on my nose. Duck sits on the edge. Safe and dry. Splish!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>哗啦，哗啦！<br>暖暖的水。<br>泡泡沾在我鼻子上。<br>Duck 坐在浴缸边上。<br>又安全，又干爽。<br>哗啦！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">bath</span><span class="cn">洗澡</span></div><div class="vcard"><span class="w">splash</span><span class="cn">哗啦（泼水声）</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 7 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>When Duck’s sad, I hold him tight.<br>When he’s happy, he jumps into the <b class="vw">air</b>.<br>He knows that I’ll <b class="vw">catch</b> him.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>Duck 难过的时候，我紧紧抱住他。<br>他高兴的时候，会跳到半空去。<br>他知道我会接住他。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Whoosh! Up he goes. High, high! Down he comes. Got him! A big squeeze. Warm and soft. Giggle, giggle, giggle.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>嗖！<br>他飞上去了。<br>好高，好高！<br>他掉下来了。<br>接住啦！<br>一个大大的抱抱。<br>暖暖的，软软的。<br>咯咯，咯咯，咯咯。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">catch</span><span class="cn">接住</span></div><div class="vcard"><span class="w">air</span><span class="cn">空中</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 8 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>One day Duck was <b class="vw">gone</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>有一天，Duck 不见了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Empty pillow. No Duck. I blink. I look again.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>枕头空空的。<br>没有 Duck。<br>我眨眨眼。<br>又看了一眼。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">gone</span><span class="cn">不见了</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 9 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I looked <b class="vw">everywhere</b> for him.<br>“He won’t know what to do without me,” I said.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我到处找他。<br>“没有我，他不知道该怎么办呢。”我说。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Hmm. Under the bed? No. <b class="vw">Behind</b> the door? No. Up the tree? No. I scratch my head. Where, oh where?</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>嗯。<br>床底下？没有。<br>门后头？没有。<br>树上头？没有。<br>我挠挠头。<br>到底在哪儿呀？</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">everywhere</span><span class="cn">到处</span></div><div class="vcard"><span class="w">behind</span><span class="cn">后面</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 10 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>“Have you seen Duck?”<br>I asked the <b class="vw">shopkeeper</b>. “He’s yellow and <b class="vw">raggedy</b>.”<br>The shopkeeper had not seen Duck.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“你们看见 Duck 了吗？”<br>我问店主。“他黄黄的，破破烂烂的。”<br>店主没有看见 Duck。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The shop smells of warm bread. Lovely! I ask again. The <b class="vw">shopkeeper</b> shrugs. No Duck here. My shoulders droop.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>店里飘着热面包的香味。<br>真香呀！<br>我又问了一遍。<br>店主耸耸肩。<br>这儿没有 Duck。<br>我的肩膀垂了下来。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">shopkeeper</span><span class="cn">店主</span></div><div class="vcard"><span class="w">raggedy</span><span class="cn">破破烂烂的</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 11 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>“Have you seen Duck?” I asked the <b class="vw">postman</b>. “He smells like a blanket.”<br>The postman had not seen Duck.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“你们看见 Duck 了吗？”我问邮递员。“他闻起来像毯子。”<br>邮递员没有看见 Duck。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Vroom! The red <b class="vw">motorbike</b> zooms past. I sniff the air. Blanket smell? No. Just wind. My nose wrinkles.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>呜——！<br>红色的摩托车开过去了。<br>我闻了闻空气。<br>毯子的味儿？没有。<br>只有风。<br>我的鼻子皱了皱。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">postman</span><span class="cn">邮递员</span></div><div class="vcard"><span class="w">motorbike</span><span class="cn">摩托车</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 12 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art"><img src="print_jpg_ai/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>“Have you seen Duck?” I asked the dog next door.<br>“He <b class="vw">sounds</b> like …”<br>But I don’t know what Duck sounds like.<br>Duck doesn’t make any sound at all.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“你们看见 Duck 了吗？”我问隔壁的小狗。<br>“他听起来像……”<br>可我不知道 Duck 听起来像什么。<br>Duck 一点声音也不出。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I listen. Birds tweet. Leaves flutter. A dog says woof. But Duck? Duck is quiet. Quiet as a sock. Shh. Nothing. Not a <b class="vw">squeak</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我竖起耳朵听。<br>小鸟啾啾叫。<br>叶子沙沙响。<br>小狗汪汪叫。<br>可是 Duck 呢？<br>Duck 安安静静。<br>安静得像一只袜子。<br>嘘。<br>什么也没有。<br>一声也不出。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sound</span><span class="cn">声音</span></div><div class="vcard"><span class="w">squeak</span><span class="cn">吱吱声</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 13 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art"><img src="print_jpg_ai/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>“Have you seen Duck?” I asked the dog next door.<br>“He sounds like …”<br>But I don’t know what Duck sounds like.<br>Duck doesn’t make any sound at all.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“你们看见 Duck 了吗？”我问隔壁的小狗。<br>“他听起来像……”<br>可我不知道 Duck 听起来像什么。<br>Duck 一点声音也不出。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I peek over the <b class="vw">fence</b>. The dog tilts his head. One ear up. One ear down. Is Duck quiet like that? I hold my <b class="vw">breath</b>. Still nothing.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我趴在栅栏上往下看。<br>小狗歪着头。<br>一只耳朵竖着。<br>一只耳朵耷拉着。<br>Duck 也这么安静吗？<br>我屏住气。<br>还是什么也没有。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">fence</span><span class="cn">栅栏</span></div><div class="vcard"><span class="w">breath</span><span class="cn">呼吸</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 14 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-17.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">15<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>That evening, I sat at the table, but couldn’t eat my dinner.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>那天晚上，我坐在餐桌旁，可是吃不下晚饭。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Potatoes. Peas. I push them round and round. My tummy feels funny. The chair beside me is <b class="vw">empty</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>土豆。<br>豌豆。<br>我把它们拨过来，拨过去。<br>我的肚子怪怪的。<br>我旁边的椅子空空的。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">empty</span><span class="cn">空空的</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 15 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-18.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">16<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I had a bath, but didn’t want to splash.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我洗了澡，可是不想玩水。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Warm water. Blue <b class="vw">bubbles</b>. I sit <b class="vw">still</b>. My toes curl. No splashing today. Quiet, quiet. Just me.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>暖暖的水。<br>蓝蓝的泡泡。<br>我坐着不动。<br>脚趾头蜷起来。<br>今天不玩水。<br>安安静静，安安静静。<br>只有我一个人。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">bubble</span><span class="cn">泡泡</span></div><div class="vcard"><span class="w">still</span><span class="cn">一动不动地</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 16 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-19.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">17<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>“I’ll read you a <b class="vw">story</b>,” said my <b class="vw">sister</b>.<br>“Not without Duck,” I said.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“我给你读个故事吧。”姐姐说。<br>“没有 Duck 不行。”我说。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>My <b class="vw">sister</b> holds up a book. Pages whisper. I shake my head. No Duck, no <b class="vw">story</b>. Not today.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>姐姐举起一本书。<br>书页沙沙响。<br>我摇摇头。<br>没有 Duck，就不听故事。<br>今天不听。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sister</span><span class="cn">姐姐</span></div><div class="vcard"><span class="w">story</span><span class="cn">故事</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 17 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-20.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">18<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>“I’ll bake you a <b class="vw">chocolate</b> cake,” said Dad.<br>“Not without Duck.”</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“我给你烤个巧克力蛋糕吧。”爸爸说。<br>“没有 Duck 不行。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Dad holds a wooden <b class="vw">spoon</b>. <b class="vw">Chocolate</b> smells sweet. My tummy rumbles. Rumble, rumble. Not without Duck.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸拿着一把木勺。<br>巧克力香香甜甜的。<br>我的肚子咕噜叫。<br>咕噜，咕噜。<br>没有 Duck，就不吃。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">chocolate</span><span class="cn">巧克力</span></div><div class="vcard"><span class="w">spoon</span><span class="cn">勺子</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 18 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art"><img src="print_jpg_ai/page-21.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">19<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I climbed onto the <b class="vw">couch</b>.<br>I curled up in the corner.<br>I snuggled between the <b class="vw">cushions</b>.<br>I smelt something ... like a blanket.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我爬上沙发。<br>我蜷在角落里。<br>我窝进靠垫中间。<br>我闻到一样东西……像毯子。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p><b class="vw">Couch</b>. Corner. <b class="vw">Cushions</b>. I wiggle down deep. Something smells nice. Warm. Like a blanket. My nose sniffs. I breathe in. Sniff, sniff.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>沙发。<br>角落。<br>靠垫。<br>我往里钻呀钻。<br>有一样东西闻着很香。<br>暖暖的。<br>像一条毯子。<br>我的鼻子嗅了嗅。<br>我吸了一大口气。<br>嗅嗅，嗅嗅。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">couch</span><span class="cn">沙发</span></div><div class="vcard"><span class="w">cushion</span><span class="cn">靠垫</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 19 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art"><img src="print_jpg_ai/page-22.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">20<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>My hand slipped under the cushions.<br>I felt something ... soft and <b class="vw">woolly</b>.<br>I pulled out something yellow and raggedy.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我的手滑到靠垫底下。<br>我摸到一样东西……软软的，毛茸茸的。<br>我拉出来一样东西，黄黄的，破破烂烂的。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>My fingers <b class="vw">pinch</b> something. So soft! So <b class="vw">woolly</b>! I pull it out. Yellow. Raggedy. My heart goes thump, thump.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我的手指捏到一样东西。<br>好软！<br>好毛茸茸！<br>我把它拉出来。<br>黄黄的。<br>破破烂烂的。<br>我的心怦怦跳，怦怦跳。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">woolly</span><span class="cn">毛茸茸的</span></div><div class="vcard"><span class="w">pinch</span><span class="cn">捏</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 20 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art"><img src="print_jpg_ai/page-23.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">21<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>“Duck. How did you get there?”<br>I held him up to make sure he hadn’t been squashed.<br>“Duck, I missed you,” I said as I climbed into bed.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“Duck。你怎么跑到那儿去了？”<br>我把他举起来，看看他有没有被压扁。<br>“Duck，我好想你。”我一边爬上床一边说。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>There you are! I <b class="vw">lift</b> him high. Up, up, up! My arms ache a little. A big hug. A big squeeze. Hug, hug, hug!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>你在这儿呀！<br>我把他高高举起来。<br>举高，举高，再举高！<br>我的胳膊有点酸了。<br>一个大大的抱抱。<br>抱得紧紧的。<br>抱抱，抱抱，抱抱！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">squash</span><span class="cn">压扁</span></div><div class="vcard"><span class="w">lift</span><span class="cn">举起</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 21 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg_ai/page-24.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">22<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>“Goodnight, Duck,” I whispered as I cuddled him tight.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“晚安，Duck。”我小声说着，把他紧紧抱住。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Soft lamp light. Warm blanket. Duck tucked under my chin. Shh. Sleepy time. Goodnight, Duck.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>柔柔的灯光。<br>暖暖的被子。<br>Duck 贴在我的下巴底下。<br>嘘。<br>睡觉时间到了。<br>晚安，Duck。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">whisper</span><span class="cn">小声说</span></div><div class="vcard"><span class="w">cuddle</span><span class="cn">紧紧抱住</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 22 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art"><img src="print_jpg_ai/page-25.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">23<small>/ 26</small></div><div class="bname">DUCK</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>This is Duck.<br>Duck lives at my house.<br>I think Duck’s the greatest.<br>Duck’s my hero.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这是 Duck。<br>Duck 住在我家。<br>我觉得 Duck 最了不起。<br>Duck 是我的大英雄。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>My hero! Soft and squishy. A red cape. Duck sits on the <b class="vw">floor</b>. I sit beside him. Big <b class="vw">smiles</b>. Warm hugs. So happy.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我的大英雄！<br>软软的，一捏就扁。<br>一件红披风。<br>Duck 坐在地板上。<br>我坐在他旁边。<br>笑得大大的。<br>暖暖地抱一抱。<br>好开心呀。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">floor</span><span class="cn">地板</span></div><div class="vcard"><span class="w">smile</span><span class="cn">笑</span></div></div></div>
+</div>
+<div class="foot"><span>Duck</span><span>第 23 页 / 共 26 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist">
+<div class="gitem"><b>air</b> <i>空中</i> <s>p.10</s></div>
+<div class="gitem"><b>bath</b> <i>洗澡</i> <s>p.9</s></div>
+<div class="gitem"><b>behind</b> <i>后面</i> <s>p.12</s></div>
+<div class="gitem"><b>blanket</b> <i>毯子</i> <s>p.8</s></div>
+<div class="gitem"><b>breath</b> <i>呼吸</i> <s>p.16</s></div>
+<div class="gitem"><b>bubble</b> <i>泡泡</i> <s>p.18</s></div>
+<div class="gitem"><b>cape</b> <i>披风</i> <s>p.4</s></div>
+<div class="gitem"><b>catch</b> <i>接住</i> <s>p.10</s></div>
+<div class="gitem"><b>chocolate</b> <i>巧克力</i> <s>p.20</s></div>
+<div class="gitem"><b>couch</b> <i>沙发</i> <s>p.21</s></div>
+<div class="gitem"><b>cuddle</b> <i>紧紧抱住</i> <s>p.24</s></div>
+<div class="gitem"><b>cushion</b> <i>靠垫</i> <s>p.21</s></div>
+<div class="gitem"><b>dinner</b> <i>晚饭</i> <s>p.7</s></div>
+<div class="gitem"><b>empty</b> <i>空空的</i> <s>p.17</s></div>
+<div class="gitem"><b>everywhere</b> <i>到处</i> <s>p.12</s></div>
+<div class="gitem"><b>fence</b> <i>栅栏</i> <s>p.16</s></div>
+<div class="gitem"><b>floor</b> <i>地板</i> <s>p.25</s></div>
+<div class="gitem"><b>fork</b> <i>叉子</i> <s>p.7</s></div>
+<div class="gitem"><b>frightened</b> <i>害怕的</i> <s>p.6</s></div>
+<div class="gitem"><b>gone</b> <i>不见了</i> <s>p.11</s></div>
+<div class="gitem"><b>hero</b> <i>英雄</i> <s>p.4</s></div>
+<div class="gitem"><b>lift</b> <i>举起</i> <s>p.23</s></div>
+<div class="gitem"><b>motorbike</b> <i>摩托车</i> <s>p.14</s></div>
+<div class="gitem"><b>pillow</b> <i>枕头</i> <s>p.8</s></div>
+<div class="gitem"><b>pinch</b> <i>捏</i> <s>p.22</s></div>
+<div class="gitem"><b>postman</b> <i>邮递员</i> <s>p.14</s></div>
+<div class="gitem"><b>raggedy</b> <i>破破烂烂的</i> <s>p.13</s></div>
+<div class="gitem"><b>shopkeeper</b> <i>店主</i> <s>p.13</s></div>
+<div class="gitem"><b>sister</b> <i>姐姐</i> <s>p.19</s></div>
+<div class="gitem"><b>smile</b> <i>笑</i> <s>p.25</s></div>
+<div class="gitem"><b>sound</b> <i>声音</i> <s>p.15</s></div>
+<div class="gitem"><b>splash</b> <i>哗啦（泼水声）</i> <s>p.9</s></div>
+<div class="gitem"><b>spoon</b> <i>勺子</i> <s>p.20</s></div>
+<div class="gitem"><b>squash</b> <i>压扁</i> <s>p.23</s></div>
+<div class="gitem"><b>squeak</b> <i>吱吱声</i> <s>p.15</s></div>
+<div class="gitem"><b>still</b> <i>一动不动地</i> <s>p.18</s></div>
+<div class="gitem"><b>story</b> <i>故事</i> <s>p.19</s></div>
+<div class="gitem"><b>wherever</b> <i>无论哪里</i> <s>p.5</s></div>
+<div class="gitem"><b>whisper</b> <i>小声说</i> <s>p.24</s></div>
+<div class="gitem"><b>woolly</b> <i>毛茸茸的</i> <s>p.22</s></div>
+</div>
+<div class="foot"><span>Duck</span><span>生词表 · 共 40 词</span></div>
+</div></div>
+<div class="sheet back">
+<div class="art"><img src="print_jpg_ai/back.jpg" alt=""></div>
+<div class="bk">
+<div class="sig">小鸭子 · Janet A. Holmes 文 / Jonathan Bentley 图 · 家庭学习使用</div>
+</div></div>
+</body></html>
