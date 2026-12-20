@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Intruder · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#bf3b2c;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">THE INTRUDER</div>
+<div class="cv-t">The Intruder</div>
+<div class="cv-zh">闯入者！</div>
+<div class="cv-sub">原文 + 扩写 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-au">Maria Gianola</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-01.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Everyone in the forest is <b class="vw">upset</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>森林里，大家都闹心了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Something is wrong this morning. The bear hums, &quot;hmm.&quot;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>今天早上有点不对劲。<br>熊低低地哼了一声：&quot;嗯。&quot;</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">upset</span><span class="cn">心里不痛快、闹心</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 1 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-02.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Somebody sneaked in and stole their food.<br>Look, they have left <b class="vw">shells</b> on the ground!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>有人偷偷溜进来，把它们的吃的偷走了。<br>看，它们把壳丢在了地上！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Crunch, crunch — the <b class="vw">shells</b> crack under the bear&#x27;s paw. The squirrel leans down from the branch and points. &quot;Look, look!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>咔嚓，咔嚓——果壳在熊的爪子底下碎开。<br>松鼠从树枝上探下身，指着下面。<br>&quot;看，快看！&quot;</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sneak</span><span class="cn">偷偷溜进来</span></div><div class="vcard"><span class="w">shell</span><span class="cn">果壳</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 2 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Five <b class="vw">juicy</b> blueberries have been picked from the <b class="vw">bush</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>灌木丛上的五颗多汁的蓝莓，被人摘走了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The <b class="vw">bush</b> looks bare and sorry. One, two, three, four, five — the empty twigs sway.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>灌木丛光秃秃的，看着挺可怜。<br>一、二、三、四、五——空空的枝条在风里摇晃。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">juicy</span><span class="cn">多汁的</span></div><div class="vcard"><span class="w">bush</span><span class="cn">灌木丛</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 3 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>They also drank from the <b class="vw">stream</b>, and dropped dirt in the water!<br>There&#x27;s no <b class="vw">doubt</b> about it...</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>它还喝了小溪的水，把泥巴弄进了水里！<br>这事儿没跑了……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The water has gone brown and muddy. Splash, splash — little paw prints ring the bank. &quot;There&#x27;s no <b class="vw">doubt</b> about it,&quot; says the badger.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>水变得又黄又浑。<br>哗啦，哗啦——小小的爪印在岸边围了一圈。<br>&quot;这事儿没跑了，&quot;獾说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">stream</span><span class="cn">小溪</span></div><div class="vcard"><span class="w">doubt</span><span class="cn">怀疑</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 4 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>WATCH OUT! <b class="vw">INTRUDER</b>!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>小心！闯入者来了！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The animals nail a poster to the trunk. The paper flaps — tap, tap, tap.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>动物们把一张海报钉在树干上。<br>纸在风里啪啪响——啪，啪，啪。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">intruder</span><span class="cn">闯进来的家伙</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 5 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Don&#x27;t worry!<br>We&#x27;ll sort it!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>别担心！<br>我们来搞定！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The badger marches out with a wooden tool. &quot;Don&#x27;t worry,&quot; it says. &quot;We&#x27;ll sort it!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>獾扛着一件木工具走了出来。<br>&quot;别担心，&quot;它说，&quot;我们来搞定！&quot;</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sort it out</span><span class="cn">解决、收拾</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 6 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art"><img src="print_jpg/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>We can <b class="vw">handle</b> it.<br>We need to build a fence around the grass, a wall around the stream, and <b class="vw">protect</b> the blueberry bush.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我们能应付。<br>我们得在草地周围修一圈栅栏，在小溪边砌一道墙，还要护住蓝莓丛。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Bang, bang, bang — the posts go into the ground. A fence around the grass, a wall around the stream, and the little blueberry bush safe inside.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>砰，砰，砰——木桩一根根打进地里。<br>草地围上了栅栏，小溪砌上了墙。<br>小蓝莓丛安安稳稳待在里头。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">handle</span><span class="cn">应付得来</span></div><div class="vcard"><span class="w">protect</span><span class="cn">保护</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 7 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Don&#x27;t forget to put <b class="vw">barbed wire</b> around the tree, so they can&#x27;t <b class="vw">hide</b> there!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>别忘了在树上缠上带刺的铁丝，让它没地方躲！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Round and round the trunk goes the wire. Twang, twang — the squirrel pulls it tight. &quot;Now nobody can <b class="vw">hide</b> up there!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>铁丝绕着树干缠了一圈又一圈。<br>嘣，嘣——松鼠把它拉紧。<br>&quot;现在谁也没法躲在上面了！&quot;</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">barbed wire</span><span class="cn">带刺的铁丝</span></div><div class="vcard"><span class="w">hide</span><span class="cn">躲藏</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 8 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Night falls on the forest.<br>Everyone is <b class="vw">safely</b> asleep, protected by the walls and the fences, the barbed wire and the <b class="vw">borders</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>夜幕落在森林上。<br>大家睡得很安稳，有墙、有栅栏、有带刺的铁丝、有边界护着。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The moon comes up. Inside the fence, everyone curls up warm and soft. Hush, hush — the forest is quiet, and nobody is scared.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>月亮升起来了。<br>栅栏里面，大家暖暖地、软软地蜷成一团。<br>嘘，嘘——森林静悄悄的，谁也不害怕。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">safely</span><span class="cn">安全地</span></div><div class="vcard"><span class="w">border</span><span class="cn">边界</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 9 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Then morning comes.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>然后，早晨来了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Drip, drip — <b class="vw">dew</b> runs off the leaves. Everyone wakes up slowly.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>滴答，滴答——露水从叶子上滑下来。<br>大家慢慢醒过来。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">dew</span><span class="cn">露水</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 10 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>It is a special morning.<br>A <b class="vw">glorious</b> song fills the air.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这是一个特别的早晨。<br>空气里响起了美妙的歌声。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Small notes drift down like leaves — tra-la-la. The song is everywhere.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>小小的音符像叶子一样飘下来。<br>啦——啦啦。<br>歌声一下子到处都是。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">glorious</span><span class="cn">美妙的、光辉的</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 11 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>It is sweet and beautiful and <b class="vw">unique</b>.<br>It <b class="vw">sweeps</b> through the forest.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>歌声甜甜的、美美的，独一份。<br>它掠过整片森林。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>It <b class="vw">sweeps</b> over the bushes, under the leaves, up to the tall trees. Everyone stops and listens.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>它掠过灌木丛，钻到叶子底下。<br>一直飘上高高的树顶。<br>大家停下来听着。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sweep</span><span class="cn">掠过、扫过</span></div><div class="vcard"><span class="w">unique</span><span class="cn">独一无二的</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 12 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Silently, the animals <b class="vw">gather</b>.<br>They follow the <b class="vw">mysterious</b> song to find out where it is coming from.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>动物们悄悄地聚在一起。<br>它们跟着神秘的歌声，想看看到底是从哪儿来的。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Nobody says a word. Step by step, they follow the song along the path. Where is it coming from?</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>谁也没说话。<br>一步一步，它们沿着小路跟着歌声走。<br>它是从哪儿来的呢？</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">gather</span><span class="cn">聚拢</span></div><div class="vcard"><span class="w">mysterious</span><span class="cn">神秘的</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 13 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>THE INTRUDER!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>闯入者！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Everyone holds their breath. They peek around the trunk.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>大家都屏住了气。<br>它们从树干后面探出头。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">hold one&#x27;s breath</span><span class="cn">屏住呼吸</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 14 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">15<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Who would have thought?<br>He has a wonderful and special <b class="vw">gift</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>谁能想到呢？<br>它有一份了不起的、特别的礼物。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>It is only a small bird — and what a voice! The notes float up and settle on every branch.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>只是一只小鸟——可那嗓子真了不得！<br>音符飘上去，落在每一根树枝上。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">gift</span><span class="cn">天赋、礼物</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 15 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art"><img src="print_jpg/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">16<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The animals took away the fences and the walls and the borders.<br>Now there are no intruders in the forest any more...</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>动物们拆掉了栅栏、墙和边界。<br>现在，森林里再没有&quot;闯入者&quot;了……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Down come the fences, away go the walls. The pile of posts waits at the edge of the clearing. Now there are no intruders in the forest any more...</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>栅栏拆下来了，墙也搬走了。<br>一堆木桩晾在林间空地的边上。<br>现在，森林里再没有&quot;闯入者&quot;了……</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">take away</span><span class="cn">拆走、拿开</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 16 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art"><img src="print_jpg/page-17.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">17<small>/ 22</small></div><div class="bname">THE INTRUDER</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Just more <b class="vw">visitors</b>, welcomed every time.<br>They bring surprises and gifts and new <b class="vw">talents</b>.<br>Each one has something to offer.<br>Everyone has a special gift to share with their friends.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>只是来了更多客人，每一次都受欢迎。<br>它们带来惊喜、礼物和新的本领。<br>每一个都有自己的拿手好戏。<br>每一个都有一份特别的礼物，愿意和朋友分享。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Whoever walks up the path is welcome. Some bring berries, some bring a song, some bring a new trick. Each one has something to offer.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>谁沿着小路走来都受欢迎。<br>有的带来浆果，有的带来歌声。<br>有的带来一个新戏法。<br>每一个都有自己的拿手好戏。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">visitor</span><span class="cn">来访的客人</span></div><div class="vcard"><span class="w">talent</span><span class="cn">才能</span></div></div></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>第 17 页 / 共 22 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist">
+<div class="gitem"><b>barbed wire</b> <i>带刺的铁丝</i> <s>p.8</s></div>
+<div class="gitem"><b>border</b> <i>边界</i> <s>p.9</s></div>
+<div class="gitem"><b>bush</b> <i>灌木丛</i> <s>p.3</s></div>
+<div class="gitem"><b>dew</b> <i>露水</i> <s>p.10</s></div>
+<div class="gitem"><b>doubt</b> <i>怀疑</i> <s>p.4</s></div>
+<div class="gitem"><b>gather</b> <i>聚拢</i> <s>p.13</s></div>
+<div class="gitem"><b>gift</b> <i>天赋、礼物</i> <s>p.15</s></div>
+<div class="gitem"><b>glorious</b> <i>美妙的、光辉的</i> <s>p.11</s></div>
+<div class="gitem"><b>handle</b> <i>应付得来</i> <s>p.7</s></div>
+<div class="gitem"><b>hide</b> <i>躲藏</i> <s>p.8</s></div>
+<div class="gitem"><b>hold one&#x27;s breath</b> <i>屏住呼吸</i> <s>p.14</s></div>
+<div class="gitem"><b>intruder</b> <i>闯进来的家伙</i> <s>p.5</s></div>
+<div class="gitem"><b>juicy</b> <i>多汁的</i> <s>p.3</s></div>
+<div class="gitem"><b>mysterious</b> <i>神秘的</i> <s>p.13</s></div>
+<div class="gitem"><b>protect</b> <i>保护</i> <s>p.7</s></div>
+<div class="gitem"><b>safely</b> <i>安全地</i> <s>p.9</s></div>
+<div class="gitem"><b>shell</b> <i>果壳</i> <s>p.2</s></div>
+<div class="gitem"><b>sneak</b> <i>偷偷溜进来</i> <s>p.2</s></div>
+<div class="gitem"><b>sort it out</b> <i>解决、收拾</i> <s>p.6</s></div>
+<div class="gitem"><b>stream</b> <i>小溪</i> <s>p.4</s></div>
+<div class="gitem"><b>sweep</b> <i>掠过、扫过</i> <s>p.12</s></div>
+<div class="gitem"><b>take away</b> <i>拆走、拿开</i> <s>p.16</s></div>
+<div class="gitem"><b>talent</b> <i>才能</i> <s>p.17</s></div>
+<div class="gitem"><b>unique</b> <i>独一无二的</i> <s>p.12</s></div>
+<div class="gitem"><b>upset</b> <i>心里不痛快、闹心</i> <s>p.1</s></div>
+<div class="gitem"><b>visitor</b> <i>来访的客人</i> <s>p.17</s></div>
+</div>
+<div class="foot"><span>The Intruder</span><span>生词表 · 共 26 词</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">读后小游戏 · Look and Count（打印版附页）</div>
+<div class="gtxt">数一数：第 7 页一共立了几根栅栏桩？</div>
+<div class="gtxt">找一找：第 5 页的海报上画了哪两样工具？</div>
+<div class="gtxt">想一想：动物们一开始为什么要把森林围起来？后来为什么又拆掉了？</div>
+<div class="gtxt">说一说：你会用什么方式欢迎一个新朋友？中文一句即可。</div>
+<div class="box">在这里画一画 / 写一写</div>
+<div class="foot"><span>The Intruder</span><span>读后游戏</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg notes"><div class="tp-h">Notes · 读后小记</div><div class="nlines"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="foot"><span>The Intruder</span><span>小记</span></div></div></div>
+<div class="sheet back">
+<div class="bk">
+<div class="sig">闯入者！ · Maria Gianola · 家庭学习使用</div>
+</div></div>
+</body></html>
