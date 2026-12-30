@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Bigger World · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#7b4fd6;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+/* 整版页页码角标（保持页码连续，不干扰画面） */
+.sheet.plate .plate-no{position:absolute;right:4mm;bottom:3.5mm;z-index:2;
+  font-size:8pt;color:#6f667c;background:rgba(255,255,255,.78);border-radius:99mm;
+  padding:.5mm 2.6mm;letter-spacing:.4pt}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+
+/* t4 密集档：超长文本页（版权页 / 清单页） */
+.t4 .orig p{font-size:13pt;line-height:1.30}
+.t4 .blk .cn{font-size:10pt;line-height:1.48}
+.t4 .enr p{font-size:10pt;line-height:1.38}
+.t4 .enr .cn{font-size:9.5pt;line-height:1.48}
+.t4 .blk .lab{font-size:6.6pt;margin-bottom:1mm}
+.t4 .blocks{padding:2.4mm 0 1.6mm;gap:2mm}
+.t4 .orig,.t4 .enr,.t4 .blk.cn{padding:2mm 3.4mm 2.4mm}
+.t4 .vcard{padding:1.5mm 3mm;min-height:8.6mm}
+
+/* t5 极密档：超长清单页 */
+.t5 .orig p{font-size:12pt;line-height:1.28}
+.t5 .blk .cn{font-size:9.5pt;line-height:1.45}
+.t5 .enr p{font-size:9.5pt;line-height:1.35}
+.t5 .enr .cn{font-size:9pt;line-height:1.45}
+.t5 .blk .lab{font-size:6.4pt;margin-bottom:.8mm}
+.t5 .blocks{padding:2mm 0 1.4mm;gap:1.8mm}
+.t5 .orig,.t5 .enr,.t5 .blk.cn{padding:1.8mm 3.2mm 2.2mm}
+.t5 .vcard{padding:1.4mm 2.8mm;min-height:8.2mm}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg_ai/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">A BIGGER WORLD</div>
+<div class="cv-t">A Bigger World</div>
+<div class="cv-zh">更大的世界</div>
+<div class="cv-sub">原文 + 扩写 + 双语对照 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-au">Charlotte Middleton / Laura Ellen Anderson</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 18</small></div><div class="bname">A BIGGER WORLD</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>A Bigger World<br>Louison Nielman<br>Sara Ugolotti</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>《更大的世界》<br>Louison Nielman<br>Sara Ugolotti</p></div>
+</div>
+</div>
+<div class="foot"><span>A Bigger World</span><span>第 1 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:110mm"><img src="print_jpg_ai/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 18</small></div><div class="bname">A BIGGER WORLD</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Here you are, newly born, your eyes meet<br>the eyes of your mother and father.<br>Your first look.<br>You <b class="vw">snuggle</b> into the warmth of their love.<br>Your parents will hold you and rock you and then,<br>very gently, will open their arms to let you grow.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>你在这儿呢，刚刚出生，你的眼睛遇上了爸爸妈妈的眼睛。<br>你的第一眼。<br>你依偎进他们爱的温暖里。<br>爸爸妈妈会抱着你，摇着你，然后，轻轻地，张开双臂，让你长大。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Hello, tiny you! A little bird sings: tweet, tweet! Ten little fingers. Ten little toes. One big <b class="vw">yawn</b> — aaah! Your mother&#x27;s eyes are soft as a blanket. Your father&#x27;s eyes are bright as a star. Your first look: blink, blink! You <b class="vw">snuggle</b> in — warm, warm, warm. Rock, rock, rock. And then? Open arms — wide, wide, wide! Off you grow!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>你好呀，小小的你！<br>一只小鸟唱：叽叽，叽叽！<br>十根小手指。<br>十根小脚趾。<br>一个大大的哈欠——啊——！<br>妈妈的眼睛软得像毯子。<br>爸爸的眼睛亮得像星星。<br>你的第一眼：眨，眨！<br>你往里依偎——暖暖的，暖暖的。<br>摇呀，摇呀，摇呀。<br>然后呢？<br>张开双臂——宽宽的，宽宽的！<br>去吧，长大吧！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">snuggle</span><span class="cn">依偎</span></div><div class="vcard"><span class="w">yawn</span><span class="cn">哈欠</span></div></div></div>
+</div>
+<div class="foot"><span>A Bigger World</span><span>第 2 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 18</small></div><div class="bname">A BIGGER WORLD</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Spread your <b class="vw">wings</b> and fly!<br>It&#x27;s time to <b class="vw">explore</b> the world.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>张开你的翅膀，飞吧！<br>该去探索这个世界啦。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Wiggle your <b class="vw">wings</b>. One, two! Whoosh! Up, up, up! Past the clouds. Past the town. Ready? Fly!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>抖抖你的翅膀。<br>一，二！<br>呼——！<br>往上，往上，往上！<br>飞过云朵。<br>飞过小镇。<br>准备好了吗？<br>飞吧！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">wing</span><span class="cn">翅膀</span></div><div class="vcard"><span class="w">explore</span><span class="cn">探索</span></div></div></div>
+</div>
+<div class="foot"><span>A Bigger World</span><span>第 3 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:125mm"><img src="print_jpg_ai/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 18</small></div><div class="bname">A BIGGER WORLD</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>At first, you just watch the other children from a distance.<br>They look like you, but are different in many ways.<br>Then a kind smile or a small <b class="vw">wave</b>, or something that<br>makes you laugh, will encourage you to say hello.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>一开始，你只是远远地看着别的孩子。<br>他们看起来和你一样，可很多地方又不一样。<br>然后，一个友善的笑、一次小小的招手，或者什么逗你笑的事，会让你鼓起勇气去说一声你好。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Peek! You stand a little way off. You peek out — just a bit. So many children! So many smiles! One child has curly hair. One child has <b class="vw">braids</b>. One child laughs — ha, ha, ha! Someone <b class="vw">waves</b>. Wave back! Your hand goes up. &#x27;Hi!&#x27; Your heart goes thump, thump. Hello, new friend!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>偷偷看！<br>你站得有点远。<br>你探出头——就一点点。<br>好多孩子呀！<br>好多个笑脸！<br>一个孩子头发卷卷的。<br>一个孩子扎着小辫。<br>一个孩子哈哈大笑——哈，哈，哈！<br>有人朝你招手。<br>也招招手！<br>你的小手举了起来。<br>‘嗨！’<br>你的心怦怦跳。<br>你好呀，新朋友！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">braids</span><span class="cn">小辫子</span></div><div class="vcard"><span class="w">wave</span><span class="cn">招手</span></div></div></div>
+</div>
+<div class="foot"><span>A Bigger World</span><span>第 4 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 18</small></div><div class="bname">A BIGGER WORLD</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>What fun you have!<br>Playing <b class="vw">hide and seek</b>, racing until you<br>are <b class="vw">out of breath</b>, rolling in the grass …</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>你玩得多开心呀！<br>玩捉迷藏，跑得气喘吁吁，在草地上打滚……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Hide! Count to ten. One, two, three... Found you! Run, run, run! Huff, puff! Tumble, roll, giggle! Grass in your hair. Leaves on your nose. Again! Again!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>藏好！<br>数到十。<br>一，二，三……<br>找到你啦！<br>跑，跑，跑！<br>呼哧，呼哧！<br>滚一圈，打个滚，咯咯笑！<br>头发里都是草。<br>鼻子上沾着叶子。<br>再来！<br>再来！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">hide and seek</span><span class="cn">捉迷藏</span></div><div class="vcard"><span class="w">out of breath</span><span class="cn">气喘吁吁</span></div></div></div>
+</div>
+<div class="foot"><span>A Bigger World</span><span>第 5 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 18</small></div><div class="bname">A BIGGER WORLD</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>sharing <b class="vw">snacks</b>, telling stories,<br>making up adventures where<br>you can be the <b class="vw">hero</b> or the bad guy …</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>分享零食，讲故事，编出一个个冒险——在里面你可以当英雄，也可以当坏蛋……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Crunch, munch! Share a <b class="vw">snack</b>. &#x27;Once upon a time...&#x27; Your own story! You can be the brave <b class="vw">hero</b>. You can be the sneaky bad guy. Ha, ha! What next?</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>咔嚓，吧唧！<br>分一块零食。<br>‘从前从前……’<br>你自己的故事！<br>你可以当勇敢的英雄。<br>你也可以当偷偷使坏的坏蛋。<br>哈哈！<br>接下来呢？</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">snack</span><span class="cn">零食</span></div><div class="vcard"><span class="w">hero</span><span class="cn">英雄</span></div></div></div>
+</div>
+<div class="foot"><span>A Bigger World</span><span>第 6 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t5">
+<div class="art" style="height:125mm"><img src="print_jpg_ai/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 18</small></div><div class="bname">A BIGGER WORLD</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>You also learn how to be kind, and how to share.<br>As you grow, you see how <b class="vw">giving</b> is as much fun<br>as receiving. And then you discover how to be<br>kind to yourself, too. You become strong enough<br>to say “No”, as well as saying “Yes” sometimes.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>你也学会了怎么对人好，怎么分享。<br>你长大一些，会发现送出去和收到一样开心。<br>然后你会发现，也要对自己好。<br>你变得够勇敢，会说“不”，有时候也会说“好”。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>You share. You give. <b class="vw">Giving</b> feels warm. Like a hug! And what about you? Be kind to you, too. &#x27;No, thank you,&#x27; you can say. A big, <b class="vw">brave</b> NO! And &#x27;Yes!&#x27; when you want to. Strong and kind. You&#x27;re learning! That&#x27;s you! Both at once. Wow!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>你分享。<br>你送出去。<br>送出去，暖暖的。<br>像一个抱抱！<br>那你自己呢？<br>也要对自己好一点。<br>‘不用啦，谢谢，’你可以这么说。<br>大大方方、勇敢地说一声‘不’！<br>想说‘好’的时候，就说‘好’！<br>又坚强，又温柔。<br>你在学着呢！<br>这就是你！<br>两样都有！<br>哇！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">giving</span><span class="cn">给予、送出去</span></div><div class="vcard"><span class="w">brave</span><span class="cn">勇敢的</span></div></div></div>
+</div>
+<div class="foot"><span>A Bigger World</span><span>第 7 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:125mm"><img src="print_jpg_ai/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 18</small></div><div class="bname">A BIGGER WORLD</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>As you gaze at the <b class="vw">clouds</b> in the sky, you all see beautiful things.<br>You see an elephant, she sees a whale, someone sees a sheep.<br>No one is right or wrong. Everyone views their world in a different way.<br>These differences are what makes you so special.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>你们仰头看天上的云，各自看见美丽的东西。<br>你看见一头大象，她看见一头鲸鱼，有人看见一只绵羊。<br>没有人对，也没有人错。<br>每个人看世界的方式都不一样。<br>正是这些不一样，让你这么特别。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Look up! Fluffy <b class="vw">clouds</b> go floating by. Round ones. Long ones. Ones like <b class="vw">cotton candy</b>. &#x27;I see an elephant!&#x27; It has big ears. A long trunk. &#x27;I see a whale!&#x27; It goes splash! &#x27;I see a sheep!&#x27; It goes baa! Who is right? Nobody&#x27;s wrong. Everybody&#x27;s right! Your cloud is yours. My cloud is mine. How wonderful — so many skies!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>抬头看！<br>软绵绵的云飘呀飘。<br>圆的。<br>长的。<br>还有像棉花糖的。<br>‘我看见一头大象！’<br>它有两只大耳朵。<br>一根长长的鼻子。<br>‘我看见一头鲸鱼！’<br>它哗啦一下！<br>‘我看见一只绵羊！’<br>它咩咩叫！<br>谁对呢？<br>谁都没错。<br>谁都对！<br>你的云是你的。<br>我的云是我的。<br>多好呀——好多个天空！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">cloud</span><span class="cn">云</span></div><div class="vcard"><span class="w">cotton candy</span><span class="cn">棉花糖</span></div></div></div>
+</div>
+<div class="foot"><span>A Bigger World</span><span>第 8 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 18</small></div><div class="bname">A BIGGER WORLD</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Sometimes, cruel words hurt you.<br>But you surround yourself with people who accept you as you are, and they help to <b class="vw">protect</b> you from the unkindness.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>有时候，刻薄的话会伤到你。<br>可是你把接受你本来样子的人围在身边，他们帮你挡住那些不友善。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Ouch! Sharp words sting. Like <b class="vw">thorns</b>. But look — you are not alone! Friends stand around you. A wall of warm hearts. &#x27;We like you — just as you are!&#x27; The unkind words? Shoo, shoo! You are safe here.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>哎哟！<br>尖尖的话会扎人。<br>像刺。<br>可是你看——你不是一个人！<br>朋友们围在你身边。<br>一堵暖暖的心围成的墙。<br>‘我们喜欢你，就喜欢你现在这样！’<br>那些不友善的话？<br>嘘，嘘，走开！<br>你在这儿很安全。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">protect</span><span class="cn">保护</span></div><div class="vcard"><span class="w">thorn</span><span class="cn">刺</span></div></div></div>
+</div>
+<div class="foot"><span>A Bigger World</span><span>第 9 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:125mm"><img src="print_jpg_ai/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 18</small></div><div class="bname">A BIGGER WORLD</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Life isn&#x27;t always free of troubles. It is easy to feel<br><b class="vw">lost</b> and alone in the <b class="vw">storm</b>. But look around you.<br>There are friends by your side who will help you<br>through the bad times.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>生活不总是一帆风顺。<br>在风雨里，很容易觉得迷了路、只剩自己。<br>可是看看你身边。<br>有朋友就在你身旁，会陪你度过难熬的时刻。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Rain, rain, rain! Wind goes whoosh! The road is dark. Where is the way? You feel small. You feel <b class="vw">lost</b>. You are not alone. Then — a light! A hand! Friends! &#x27;This way! Hold on!&#x27; They walk beside you. Splash, splash. The <b class="vw">storm</b>? It will pass.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>雨，雨，雨！<br>风呼呼地吹！<br>路黑黑的。<br>路在哪儿呢？<br>你觉得自己好小。<br>你觉得迷路了。<br>你不是一个人。<br>然后——一点光！<br>一只手！<br>朋友们！<br>‘这边走！拉住我！’<br>他们走在你身边。<br>哗啦，哗啦。<br>风雨？<br>它会过去的。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">storm</span><span class="cn">暴风雨</span></div><div class="vcard"><span class="w">lost</span><span class="cn">迷路的</span></div></div></div>
+</div>
+<div class="foot"><span>A Bigger World</span><span>第 10 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art" style="height:125mm"><img src="print_jpg_ai/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 18</small></div><div class="bname">A BIGGER WORLD</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Thanks to the kindness of others,<br>you will become strong again.<br>And when the time comes,<br>you will use your <b class="vw">strength</b> to help<br>others through their troubles.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>多亏了别人的善意，你会重新变得坚强。<br>等到那时候，你也会用自己的力量，帮别人度过他们的难处。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>A hand helped you up. Now your legs are strong. You stand tall. You shine! Then you see someone small. Someone sad. You <b class="vw">reach out</b> your hand. &#x27;Come on! I am right here!&#x27; Then, hand in hand. Smile for smile. That&#x27;s how kindness grows.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>一只手把你扶了起来。<br>现在你的腿有劲儿了。<br>你站得直直的。<br>你亮闪闪的！<br>然后你看见一个矮矮的身影。<br>一个难过的人。<br>你伸出手。<br>‘过来吧！我在这儿呢！’<br>然后，手拉着手。<br>笑对着笑。<br>善意就是这么长大的。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">strength</span><span class="cn">力量</span></div><div class="vcard"><span class="w">reach out</span><span class="cn">伸出手</span></div></div></div>
+</div>
+<div class="foot"><span>A Bigger World</span><span>第 11 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 18</small></div><div class="bname">A BIGGER WORLD</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p><b class="vw">Friendship</b> blossoms and grows,<br>and together you find out new things<br>about yourself and other people.<br>You can see the world as a beautiful place.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>友谊像花一样开放、生长，你们一起发现关于自己、关于别人的新事情。<br>你能看见这个世界美美的一面。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Look — a little <b class="vw">deer</b> and its mom! Nose to nose. Friends lean in close. Day by day, you grow too. You share. You listen. You say, &#x27;I didn&#x27;t know that about you!&#x27; The world turns a little brighter. Beautiful!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>看——一只小鹿和它的妈妈！<br>鼻子碰着鼻子。<br>朋友们挨得近近的。<br>一天一天，你也在长大。<br>你分享。<br>你倾听。<br>你说：‘哦，我原来不知道你是这样的呀！’<br>世界变亮了一点点。<br>真美！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">deer</span><span class="cn">小鹿</span></div><div class="vcard"><span class="w">friendship</span><span class="cn">友谊</span></div></div></div>
+</div>
+<div class="foot"><span>A Bigger World</span><span>第 12 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 18</small></div><div class="bname">A BIGGER WORLD</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>We are truly <b class="vw">lucky</b> to live among loved ones.<br>Let&#x27;s <b class="vw">celebrate</b> having friends to help us and care for us!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>能生活在爱我们的人中间，我们真幸运。<br>为身边有朋友帮我们、关心我们，好好庆祝一下吧！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Hooray! Clap, clap! Musical notes float in the air. A big cake with candles. One, two, three — blow! Hooray for friends! Hooray for you! Care and share, share and care. What a <b class="vw">lucky</b>, lucky day!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>太棒啦！<br>拍拍手，拍拍手！<br>音符在空气里飘。<br>一个插着蜡烛的大蛋糕。<br>一，二，三——吹！<br>为朋友们欢呼！<br>为你欢呼！<br>关心，分享，分享，关心。<br>多幸运、多幸运的一天呀！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">lucky</span><span class="cn">幸运的</span></div><div class="vcard"><span class="w">celebrate</span><span class="cn">庆祝</span></div></div></div>
+</div>
+<div class="foot"><span>A Bigger World</span><span>第 13 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 18</small></div><div class="bname">A BIGGER WORLD</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>With friends by your side,<br>you feel stronger to take on the world.<br>You are ready to love, and to be loved.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>有朋友在身边，你会觉得更有力量去闯世界。<br>你准备好去爱，也准备好被爱。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Friends hold your hand — <b class="vw">squeeze</b>! Up, up, up you go! Wave to the sun! &#x27;Hello, world!&#x27; Your heart is full. Full of love. Ready to give it. Ready to get it. You can do <b class="vw">anything</b>!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>朋友牵着你的手——握紧！<br>往上，往上，往上，你飞起来啦！<br>朝太阳挥挥手！<br>‘你好呀，世界！’<br>你的心满满的。<br>装满了爱。<br>准备好给出去。<br>也准备好收到它。<br>你什么都能做到！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">squeeze</span><span class="cn">握紧</span></div><div class="vcard"><span class="w">anything</span><span class="cn">任何事</span></div></div></div>
+</div>
+<div class="foot"><span>A Bigger World</span><span>第 14 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist">
+<div class="gitem"><b>anything</b> <i>任何事</i> <s>p.16</s></div>
+<div class="gitem"><b>braids</b> <i>小辫子</i> <s>p.6</s></div>
+<div class="gitem"><b>brave</b> <i>勇敢的</i> <s>p.9</s></div>
+<div class="gitem"><b>celebrate</b> <i>庆祝</i> <s>p.15</s></div>
+<div class="gitem"><b>cloud</b> <i>云</i> <s>p.10</s></div>
+<div class="gitem"><b>cotton candy</b> <i>棉花糖</i> <s>p.10</s></div>
+<div class="gitem"><b>deer</b> <i>小鹿</i> <s>p.14</s></div>
+<div class="gitem"><b>explore</b> <i>探索</i> <s>p.5</s></div>
+<div class="gitem"><b>friendship</b> <i>友谊</i> <s>p.14</s></div>
+<div class="gitem"><b>giving</b> <i>给予、送出去</i> <s>p.9</s></div>
+<div class="gitem"><b>hero</b> <i>英雄</i> <s>p.8</s></div>
+<div class="gitem"><b>hide and seek</b> <i>捉迷藏</i> <s>p.7</s></div>
+<div class="gitem"><b>lost</b> <i>迷路的</i> <s>p.12</s></div>
+<div class="gitem"><b>lucky</b> <i>幸运的</i> <s>p.15</s></div>
+<div class="gitem"><b>out of breath</b> <i>气喘吁吁</i> <s>p.7</s></div>
+<div class="gitem"><b>protect</b> <i>保护</i> <s>p.11</s></div>
+<div class="gitem"><b>reach out</b> <i>伸出手</i> <s>p.13</s></div>
+<div class="gitem"><b>snack</b> <i>零食</i> <s>p.8</s></div>
+<div class="gitem"><b>snuggle</b> <i>依偎</i> <s>p.4</s></div>
+<div class="gitem"><b>squeeze</b> <i>握紧</i> <s>p.16</s></div>
+<div class="gitem"><b>storm</b> <i>暴风雨</i> <s>p.12</s></div>
+<div class="gitem"><b>strength</b> <i>力量</i> <s>p.13</s></div>
+<div class="gitem"><b>thorn</b> <i>刺</i> <s>p.11</s></div>
+<div class="gitem"><b>wave</b> <i>招手</i> <s>p.6</s></div>
+<div class="gitem"><b>wing</b> <i>翅膀</i> <s>p.5</s></div>
+<div class="gitem"><b>yawn</b> <i>哈欠</i> <s>p.4</s></div>
+</div>
+<div class="foot"><span>A Bigger World</span><span>生词表 · 共 26 词</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg notes"><div class="tp-h">Notes · 读后小记</div><div class="nlines"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="foot"><span>A Bigger World</span><span>小记</span></div></div></div>
+<div class="sheet back">
+<div class="art"><img src="print_jpg_ai/back.jpg" alt=""></div>
+<div class="bk">
+<p>A Bigger World · Charlotte Middleton 文 / Laura Ellen Anderson 图
+原书名：A Bigger World　｜　文字与插图 © Fleurus Éditions
+保留所有权利，包括全部或部分以任何形式复制的权利
+Tricor Suite, 4th Floor, 50 Mark Lane, London, UK EC3R 7QR
+ISBN 978-1-80063-115-4　｜　USD $4.99</p>
+<div class="sig">更大的世界 · Charlotte Middleton / Laura Ellen Anderson · 家庭学习使用</div>
+</div></div>
+</body></html>

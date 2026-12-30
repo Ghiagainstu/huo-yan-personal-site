@@ -1,0 +1,658 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yesterday, When I Was a Baby · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#2f7d86;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+/* 整版页页码角标（保持页码连续，不干扰画面） */
+.sheet.plate .plate-no{position:absolute;right:4mm;bottom:3.5mm;z-index:2;
+  font-size:8pt;color:#6f667c;background:rgba(255,255,255,.78);border-radius:99mm;
+  padding:.5mm 2.6mm;letter-spacing:.4pt}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+
+/* t4 密集档：超长文本页（版权页 / 清单页） */
+.t4 .orig p{font-size:13pt;line-height:1.30}
+.t4 .blk .cn{font-size:10pt;line-height:1.48}
+.t4 .enr p{font-size:10pt;line-height:1.38}
+.t4 .enr .cn{font-size:9.5pt;line-height:1.48}
+.t4 .blk .lab{font-size:6.6pt;margin-bottom:1mm}
+.t4 .blocks{padding:2.4mm 0 1.6mm;gap:2mm}
+.t4 .orig,.t4 .enr,.t4 .blk.cn{padding:2mm 3.4mm 2.4mm}
+.t4 .vcard{padding:1.5mm 3mm;min-height:8.6mm}
+
+/* t5 极密档：超长清单页 */
+.t5 .orig p{font-size:12pt;line-height:1.28}
+.t5 .blk .cn{font-size:9.5pt;line-height:1.45}
+.t5 .enr p{font-size:9.5pt;line-height:1.35}
+.t5 .enr .cn{font-size:9pt;line-height:1.45}
+.t5 .blk .lab{font-size:6.4pt;margin-bottom:.8mm}
+.t5 .blocks{padding:2mm 0 1.4mm;gap:1.8mm}
+.t5 .orig,.t5 .enr,.t5 .blk.cn{padding:1.8mm 3.2mm 2.2mm}
+.t5 .vcard{padding:1.4mm 2.8mm;min-height:8.2mm}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg_ai/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">YESTERDAY, WHEN I WAS A BABY</div>
+<div class="cv-t">Yesterday, When I Was a Baby</div>
+<div class="cv-zh">昨天，我还是个宝宝</div>
+<div class="cv-sub">原文 + 扩写 + 双语对照 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-au">Baptiste Amsallem 文 / Laurent Turcot 图</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– Daddy, yesterday, I was a baby!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“爸爸，昨天我还是个小宝宝！”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p><b class="vw">Crayons</b> roll. A sock flies. Daddy drops the <b class="vw">basket</b>. &#x27;Yesterday?&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>蜡笔滚了一地。<br>一只袜子飞起来。<br>爸爸手里的筐差点掉了。<br>‘昨天？’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">crayon</span><span class="cn">蜡笔</span></div><div class="vcard"><span class="w">basket</span><span class="cn">篮子、筐</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 1 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– Yesterday? Well, no… it was <b class="vw">a while ago</b>.<br>– Yes, yesterday!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“昨天？嗯……不是，那是好久以前的事了。”<br>“就是昨天！”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy <b class="vw">scratches</b> his head. He sits on the floor. &#x27;<b class="vw">A while ago</b>,&#x27; he says.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸挠了挠头。<br>他坐到地板上。<br>‘好久以前的事啦。’他说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">a while ago</span><span class="cn">好久以前</span></div><div class="vcard"><span class="w">scratch</span><span class="cn">挠、抓</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 2 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– Not yesterday. Here, let me show you.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“不是昨天。来，我指给你看。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy picks up a crayon. He <b class="vw">unrolls</b> a <b class="vw">sheet</b> of paper. &#x27;Look here.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸拿起一支蜡笔。<br>他摊开一张大纸。<br>‘看这里。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">unroll</span><span class="cn">摊开、展开</span></div><div class="vcard"><span class="w">sheet</span><span class="cn">一大张（纸）</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 3 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– We have the <b class="vw">past</b> – that&#x27;s everything that happened before today.<br>– And the present – that&#x27;s what you&#x27;re living right now. And…<br>… the <b class="vw">future</b>, which is the things that are going to happen later.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“我们有‘过去’——就是今天以前发生的一切。”<br>“还有‘现在’——就是你现在正过的日子。还有……”<br>“……‘未来’，就是以后将要发生的事。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy draws a long blue line. He points to one end. &#x27;That&#x27;s the <b class="vw">past</b>,&#x27; he says. He points to the middle. &#x27;And this is the present.&#x27; Daddy points to the far end. &#x27;And this is the <b class="vw">future</b>. Way over there.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸画了一条长长的蓝线。<br>他指着一头。<br>‘这是过去。’他说。<br>他指着中间。<br>‘这是现在。’<br>他又指着最远的一头。<br>‘这是未来。’<br>‘在很远很远的地方。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">past</span><span class="cn">过去</span></div><div class="vcard"><span class="w">future</span><span class="cn">未来</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 4 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– Is that clear?<br>– Charlotte, are you even listening to me?</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“听懂了吗？”<br>“Charlotte，你到底有没有在听我说话？”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy looks up. Charlotte is under the table. A toy <b class="vw">dinosaur</b> goes roar. She <b class="vw">giggles</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸抬起头。<br>Charlotte 钻到了桌子底下。<br>一只玩具恐龙嗷嗷叫。<br>她咯咯直笑。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">dinosaur</span><span class="cn">恐龙</span></div><div class="vcard"><span class="w">giggle</span><span class="cn">咯咯笑</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 5 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– No, Daddy. What you are telling me isn&#x27;t <b class="vw">clear</b>.<br><b class="vw">Explain</b> properly, please.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“不行，爸爸。你讲的我不明白。”<br>“请好好讲。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Charlotte hugs the cat. She shakes her head. &#x27;Too fast,&#x27; she says. &#x27;Too many big words. Say it again.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>Charlotte 抱着小猫。<br>她摇摇头。<br>‘你说得太快啦。’她说。<br>‘好多大词，听不懂。’<br>‘再说一遍。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">explain</span><span class="cn">解释</span></div><div class="vcard"><span class="w">clear</span><span class="cn">清楚的、明白的</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 6 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:125mm"><img src="print_jpg_ai/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– Er, no. Do you remember that ice cream that you ate?<br>– <b class="vw">Imagine</b> that time is a long line.<br>– This bit of the line is today. It&#x27;s the present.<br>And these <b class="vw">sections</b> here, they&#x27;re the past.<br>– So, yesterday, I was a baby!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“呃，不是。你还记得你吃的那支冰淇淋吗？”<br>“把时间想象成一条长长的线。”<br>“线上这一小段是今天。也就是‘现在’。”<br>“而这儿这一片，是‘过去’。”<br>“所以，昨天我还是个小宝宝！”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy lies down on the floor. His crayon goes zip, zip, zip. A long line grows across the paper. Yellow, blue, red. He taps one spot. &#x27;This is today.&#x27; The crayon taps another. &#x27;This is the past.&#x27; Daddy smiles. &#x27;So yesterday, you were a baby!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸躺到地板上。<br>他的蜡笔嗖、嗖、嗖地画。<br>一条长长的线在纸上长出来。<br>黄的，蓝的，红的。<br>他点了点一个地方。<br>‘这是今天。’<br>他又点了点另一个地方。<br>‘这是过去。’<br>他笑了。<br>‘所以昨天，你还是个小宝宝！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">imagine</span><span class="cn">想象</span></div><div class="vcard"><span class="w">section</span><span class="cn">一段、部分</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 7 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– Yum, yes!<br>– Good. Well, that was three days ago.<br>TODAY</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“嗯，好吃！”<br>“好。那是三天前的事了。”<br>今天</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy makes a small yellow <b class="vw">mark</b>. &#x27;Three days. Just here.&#x27; The crayon makes a <b class="vw">tiny</b> ice cream. Gulp.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸做了一个小小的黄色记号。<br>‘三天前。就在这儿。’<br>蜡笔画了一个小小的冰淇淋。<br>咕咚。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">mark</span><span class="cn">记号</span></div><div class="vcard"><span class="w">tiny</span><span class="cn">小小的</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 8 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:125mm"><img src="print_jpg_ai/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– And when I was a baby, and I cried. ‘Wah wah wah.’ when was that?<br>– That was here — six years ago.<br>It&#x27;s much further away than when you ate that ice cream, do you see?<br>TODAY</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“那我还是个小宝宝、还哇哇哭的时候呢？‘哇——哇——哇’，那是多久以前？”<br>“那在这儿——六年前。”<br>“那比你吃冰淇淋的时候远多了，你看见了吗？”<br>今天</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy points way back along the line. &#x27;Here. Six years ago.&#x27; The crayon <b class="vw">draws</b> a tiny pink baby. A round head. Two dot eyes. Little fingers. Little toes. One big open mouth. &#x27;Wah! Wah!&#x27; Charlotte <b class="vw">laughs</b>. Then she points back too. &#x27;Where was I before that?&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸指向线的很远那头。<br>‘这儿。六年前。’<br>蜡笔画了一个小小的粉红宝宝。<br>圆圆的头。<br>两个小圆眼睛。<br>小小的手指，小小的脚趾。<br>一张张得大大的嘴。<br>‘哇！哇！’<br>Charlotte 笑了。<br>她也往那头指。<br>‘那在那以前，我在哪儿呢？’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">draw</span><span class="cn">画</span></div><div class="vcard"><span class="w">laugh</span><span class="cn">笑</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 9 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– And what happened before me?</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“那在我以前，都发生过什么呢？”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Charlotte hugs the cat tighter. She waits. The cat <b class="vw">purrs</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>Charlotte 把小猫抱得更紧。<br>她等着。<br>小猫呼噜呼噜。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">purr</span><span class="cn">（猫）呼噜呼噜叫</span></div><div class="vcard"><span class="w">tight</span><span class="cn">紧紧地</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 10 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– I was born, your mom was born, your <b class="vw">grandparents</b> were born, and all kinds of other things.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“我出生了，你妈妈出生了，你的爷爷奶奶、外公外婆出生了，还有各种各样别的事。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy waves a hand at the sideboard. Photos smile from their <b class="vw">frames</b>. A little clock ticks. &#x27;All kinds of things,&#x27; he says.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸朝矮柜挥了挥手。<br>照片在相框里笑着。<br>一只小座钟滴答走。<br>‘各种各样的事。’他说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">grandparents</span><span class="cn">祖父母、外祖父母</span></div><div class="vcard"><span class="w">frame</span><span class="cn">相框</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 11 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– And me?<br>– You arrived after your mom and I met.<br>– When was that?</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“那我呢？”<br>“你是爸爸妈妈认识之后才来的。”<br>“那是什么时候？”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy touches the <b class="vw">round</b> <b class="vw">mirror</b>. Inside it, a crib and a mobile spin. He smiles. &#x27;Long ago. Before you.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸摸了摸那面圆镜子。<br>镜子里，婴儿床和吊着的玩具在转。<br>他笑了。<br>‘很久以前。’<br>‘在你之前。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">mirror</span><span class="cn">镜子</span></div><div class="vcard"><span class="w">round</span><span class="cn">圆的</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 12 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– That was long before you came into this <b class="vw">world</b>.<br>SCRATCH<br>SCRATCH</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“那是在你来到这个世界很久以前。”<br>嚓<br>嚓</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy rubs a crayon on the <b class="vw">wall</b>. Scratch, scratch! A big yellow box grows. Charlotte covers her ears.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸拿蜡笔在墙上画。<br>嚓，嚓！<br>一个大大的黄框长了出来。<br>Charlotte 捂住了耳朵。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">world</span><span class="cn">世界</span></div><div class="vcard"><span class="w">wall</span><span class="cn">墙</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 13 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-17.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– Here, I&#x27;ll show you.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“来，我指给你看。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy lies <b class="vw">flat</b>. His crayon makes long <b class="vw">lines</b>. Blue. Yellow. Blue.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸平躺下来。<br>他的蜡笔画出一条条长线。<br>蓝的。<br>黄的。<br>蓝的。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">line</span><span class="cn">线</span></div><div class="vcard"><span class="w">flat</span><span class="cn">平躺着</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 14 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-18.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">15<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– You and Mommy were in love! Ooooh!<br>– I hope we were in love, for sure! Just like my parents were in love, and Mom&#x27;s parents were too.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“你和妈妈相爱啦！哇哦！”<br>“希望我们真的相爱过，肯定的！就像我爸妈相爱，妈妈她爸妈也相爱一样。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>At a little <b class="vw">café</b>, Mommy and Daddy hold hands. Two cups of coffee. An open book. A bottle of soda. &#x27;Ooooh!&#x27; says Charlotte. She <b class="vw">peeks</b> around the door. Daddy smiles. The cat peeks too.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>在一家小咖啡馆里，妈妈和爸爸牵着手。<br>两杯咖啡。<br>一本摊开的书。<br>一瓶汽水。<br>‘哇哦！’Charlotte 说。<br>她从门边探出头偷看。<br>爸爸笑了。<br>小猫也探头看。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">café</span><span class="cn">小咖啡馆</span></div><div class="vcard"><span class="w">peek</span><span class="cn">探头偷看</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 15 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-19.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">16<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– Before you and Mommy?<br>– Yes, do you want to see?<br>2000</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“在认识妈妈之前？”<br>“对，想不想看？”<br>2000</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy draws a big yellow box. <b class="vw">Inside</b> it, he <b class="vw">writes</b> 2000. Charlotte leans in. &#x27;What&#x27;s that?&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸画了一个大大的黄框。<br>他在里面写下 2000。<br>Charlotte 凑过来。<br>‘那是什么？’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">write</span><span class="cn">写</span></div><div class="vcard"><span class="w">inside</span><span class="cn">在……里面</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 16 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:110mm"><img src="print_jpg_ai/page-20.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">17<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– That&#x27;s Grandma and Grandpa, there?<br>– Yes!<br>– They look different! And strange!<br>– They were much younger, that&#x27;s all.<br>– And before them, what was there?<br>（招牌）SHOP<br>（门牌）OPEN<br>（牌子）BABY PLAY GROUP</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“那是爷爷和奶奶，在那里？”<br>“对！”<br>“他们看起来不一样！好奇怪！”<br>“他们只是年轻了很多，就这样。”<br>“那在他们以前，有什么呢？”<br>（招牌）SHOP（商店）<br>（门牌）OPEN（营业中）<br>（牌子）BABY PLAY GROUP（去游戏小组）</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>A little shop sits on the <b class="vw">corner</b>. Big red letters say SHOP. The door says OPEN. Two young people hurry out. A green car waits. A child holds up a <b class="vw">sign</b>: BABY PLAY GROUP. Daddy and Charlotte watch.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>街角有一家小店。<br>大大的红字写着 SHOP。<br>门上写着 OPEN。<br>两个年轻人匆匆走出来。<br>一辆绿色小车等着。<br>一个孩子举着牌子：BABY PLAY GROUP。<br>爸爸和 Charlotte 看着。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">corner</span><span class="cn">街角</span></div><div class="vcard"><span class="w">sign</span><span class="cn">牌子</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 17 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:125mm"><img src="print_jpg_ai/page-21.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">18<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>We can go all the way back to your great-great-grandpa, Octave, a tram driver, who lived at the end of the nineteenth century.<br>– There were your <b class="vw">ancestors</b>!<br>1890<br>1970</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我们可以一路往回追到你高祖父那辈——Octave，他是有轨电车司机，生活在十九世纪末。<br>“这些就是你的祖先！”<br>1890<br>1970</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy lifts a heavy frame off the wall. Inside is an old photo. A man in a flat cap. A big <b class="vw">mustache</b>. &#x27;His name was Octave.&#x27; Daddy points at the numbers. &#x27;1890. Long, long ago.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸从墙上取下一幅沉甸甸的相框。<br>里面是一张老照片。<br>一个戴鸭舌帽的男人。<br>一大撇胡子。<br>‘他叫 Octave。’<br>爸爸指着那些数字。<br>‘1890。很久很久以前。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">ancestor</span><span class="cn">祖先</span></div><div class="vcard"><span class="w">mustache</span><span class="cn">大胡子、八字胡</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 18 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-22.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">19<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– Look! It&#x27;s Christmas at their house!<br>– Their house is our house! That&#x27;s what our town looked like over a hundred years ago.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“看！他们家里在过圣诞节！”<br>“他们家就是我们家！一百多年前，我们的小镇就是这个样子。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Snow falls on the street. A <b class="vw">tram</b> rolls past, ring, ring! People carry <b class="vw">parcels</b>. A child in a red hat rides on the tram. &#x27;Our house! Right there!&#x27; says Charlotte.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>雪落在街上。<br>一辆有轨电车开过去，叮，叮！<br>人们手里提着包裹。<br>一个戴红帽子的小孩坐在车上。<br>‘我们家！就在那儿！’Charlotte 说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">tram</span><span class="cn">有轨电车</span></div><div class="vcard"><span class="w">parcel</span><span class="cn">包裹</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 19 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-23.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">20<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– Wow! A hundred years! That&#x27;s a long time!<br>– Yes! And we can go back even <b class="vw">further</b>!<br>– Whaaat!?!?<br>1700</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“哇！一百年！好长好长啊！”<br>“对！我们还能往更早以前走呢！”<br>“什么——！？”<br>1700</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Charlotte opens her mouth wide. Her crayon shoots up. &#x27;1700?&#x27; she <b class="vw">shouts</b>. Daddy covers his ears. &#x27;Even <b class="vw">further</b> back!&#x27; he says.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>Charlotte 张大了嘴。<br>她的蜡笔一下举高。<br>‘1700？’她喊。<br>爸爸捂住耳朵。<br>‘还要往更早以前！’他说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">shout</span><span class="cn">喊</span></div><div class="vcard"><span class="w">further</span><span class="cn">更远</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 20 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet plate">
+<div class="art"><img src="print_jpg_ai/page-24.jpg" alt=""></div>
+<div class="plate-no">21</div>
+</div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-25.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">22<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– This was when your great-great-great-grandparents arrived here.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“这就是你的曾曾曾祖父母来到这里的时候。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>A <b class="vw">ship</b> rocks on the sea. Daddy and Charlotte lean on the <b class="vw">rail</b>. &#x27;Here they came,&#x27; says Daddy.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>一艘大船在海上晃着。<br>爸爸和 Charlotte 趴在栏杆上。<br>‘他们就是在这儿来的。’爸爸说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">ship</span><span class="cn">轮船</span></div><div class="vcard"><span class="w">rail</span><span class="cn">栏杆</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 22 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-26.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">23<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– Now, look at the line again.<br>This side is…<br>– The past!<br>– Well done!<br>– And the other side, Daddy, is the future?</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“现在，再看看这条线。”<br>“这一边是……”<br>“过去！”<br>“答对了！”<br>“那另一边呢，爸爸，是未来吗？”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy <b class="vw">crouches</b> down. He taps the line with one finger. Charlotte jumps up. She <b class="vw">points</b> the other way. &#x27;The past!&#x27; she says. &#x27;And this side is the future!&#x27; The cat yawns.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸蹲下来。<br>他用一根手指点着那条线。<br>Charlotte 跳起来。<br>她指向另一头。<br>‘是过去！’她说。<br>‘那这一边是未来！’<br>小猫打了个哈欠。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">crouch</span><span class="cn">蹲下</span></div><div class="vcard"><span class="w">point</span><span class="cn">指（向）</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 23 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-27.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">24<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– In fact, it&#x27;s… ohhhh… look at the <b class="vw">clock</b>!<br>– Yes! The other side doesn&#x27;t even <b class="vw">exist</b> yet — it&#x27;s the future.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“其实，那是……哦哦……你看看钟！”<br>“对！另一边现在还不存在呢——那就是未来。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy looks up at the <b class="vw">clock</b>. His eyes go wide. &#x27;Ohhhh!&#x27; Daddy points to the wall. &#x27;That side isn&#x27;t even here yet. It&#x27;s the future.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸抬头看钟。<br>他的眼睛睁得圆圆的。<br>‘哦哦哦！’<br>他指着墙那边。<br>‘那一边现在还没有呢。’<br>‘那是未来。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">clock</span><span class="cn">钟</span></div><div class="vcard"><span class="w">exist</span><span class="cn">存在</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 24 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-28.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">25<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>1700</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>1700</p></div>
+</div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 25 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-29.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">26<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– We really ought to clear this up before…<br>1890<br>1970<br>2000</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“我们真得趁……之前，把这收拾干净。”<br>1890<br>1970<br>2000</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Daddy stares at the <b class="vw">messy</b> line. A <b class="vw">vacuum</b> hums. &#x27;Before Mom comes home!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>爸爸盯着那条乱糟糟的线。<br>吸尘器嗡嗡响。<br>‘得趁妈妈回来之前！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">messy</span><span class="cn">乱糟糟的</span></div><div class="vcard"><span class="w">vacuum</span><span class="cn">吸尘器</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 26 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-30.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">27<small>/ 30</small></div><div class="bname">YESTERDAY, WHEN I WAS A BABY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>– Mommy! It&#x27;s home time!<br>– Hi guys, I&#x27;m back!<br>SLAM!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“妈妈！该回家啦！”<br>“嗨，我回来啦！”<br>砰！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The door <b class="vw">bangs</b>. Mom steps in. Charlotte runs to her. The cat <b class="vw">hides</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>门砰地一声。<br>妈妈走了进来。<br>Charlotte 朝她跑过去。<br>小猫躲了起来。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">bang</span><span class="cn">砰地响</span></div><div class="vcard"><span class="w">hide</span><span class="cn">躲</span></div></div></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>第 27 页 / 共 30 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist c3">
+<div class="gitem"><b>a while ago</b> <i>好久以前</i> <s>p.5</s></div>
+<div class="gitem"><b>ancestor</b> <i>祖先</i> <s>p.21</s></div>
+<div class="gitem"><b>bang</b> <i>砰地响</i> <s>p.30</s></div>
+<div class="gitem"><b>basket</b> <i>篮子、筐</i> <s>p.4</s></div>
+<div class="gitem"><b>café</b> <i>小咖啡馆</i> <s>p.18</s></div>
+<div class="gitem"><b>clear</b> <i>清楚的、明白的</i> <s>p.9</s></div>
+<div class="gitem"><b>clock</b> <i>钟</i> <s>p.27</s></div>
+<div class="gitem"><b>corner</b> <i>街角</i> <s>p.20</s></div>
+<div class="gitem"><b>crayon</b> <i>蜡笔</i> <s>p.4</s></div>
+<div class="gitem"><b>crouch</b> <i>蹲下</i> <s>p.26</s></div>
+<div class="gitem"><b>dinosaur</b> <i>恐龙</i> <s>p.8</s></div>
+<div class="gitem"><b>draw</b> <i>画</i> <s>p.12</s></div>
+<div class="gitem"><b>exist</b> <i>存在</i> <s>p.27</s></div>
+<div class="gitem"><b>explain</b> <i>解释</i> <s>p.9</s></div>
+<div class="gitem"><b>flat</b> <i>平躺着</i> <s>p.17</s></div>
+<div class="gitem"><b>frame</b> <i>相框</i> <s>p.14</s></div>
+<div class="gitem"><b>further</b> <i>更远</i> <s>p.23</s></div>
+<div class="gitem"><b>future</b> <i>未来</i> <s>p.7</s></div>
+<div class="gitem"><b>giggle</b> <i>咯咯笑</i> <s>p.8</s></div>
+<div class="gitem"><b>grandparents</b> <i>祖父母、外祖父母</i> <s>p.14</s></div>
+<div class="gitem"><b>hide</b> <i>躲</i> <s>p.30</s></div>
+<div class="gitem"><b>imagine</b> <i>想象</i> <s>p.10</s></div>
+<div class="gitem"><b>inside</b> <i>在……里面</i> <s>p.19</s></div>
+<div class="gitem"><b>laugh</b> <i>笑</i> <s>p.12</s></div>
+<div class="gitem"><b>line</b> <i>线</i> <s>p.17</s></div>
+<div class="gitem"><b>mark</b> <i>记号</i> <s>p.11</s></div>
+<div class="gitem"><b>messy</b> <i>乱糟糟的</i> <s>p.29</s></div>
+<div class="gitem"><b>mirror</b> <i>镜子</i> <s>p.15</s></div>
+<div class="gitem"><b>mustache</b> <i>大胡子、八字胡</i> <s>p.21</s></div>
+<div class="gitem"><b>parcel</b> <i>包裹</i> <s>p.22</s></div>
+<div class="gitem"><b>past</b> <i>过去</i> <s>p.7</s></div>
+<div class="gitem"><b>peek</b> <i>探头偷看</i> <s>p.18</s></div>
+<div class="gitem"><b>point</b> <i>指（向）</i> <s>p.26</s></div>
+<div class="gitem"><b>purr</b> <i>（猫）呼噜呼噜叫</i> <s>p.13</s></div>
+<div class="gitem"><b>rail</b> <i>栏杆</i> <s>p.25</s></div>
+<div class="gitem"><b>round</b> <i>圆的</i> <s>p.15</s></div>
+<div class="gitem"><b>scratch</b> <i>挠、抓</i> <s>p.5</s></div>
+<div class="gitem"><b>section</b> <i>一段、部分</i> <s>p.10</s></div>
+<div class="gitem"><b>sheet</b> <i>一大张（纸）</i> <s>p.6</s></div>
+<div class="gitem"><b>ship</b> <i>轮船</i> <s>p.25</s></div>
+<div class="gitem"><b>shout</b> <i>喊</i> <s>p.23</s></div>
+<div class="gitem"><b>sign</b> <i>牌子</i> <s>p.20</s></div>
+<div class="gitem"><b>tight</b> <i>紧紧地</i> <s>p.13</s></div>
+<div class="gitem"><b>tiny</b> <i>小小的</i> <s>p.11</s></div>
+<div class="gitem"><b>tram</b> <i>有轨电车</i> <s>p.22</s></div>
+<div class="gitem"><b>unroll</b> <i>摊开、展开</i> <s>p.6</s></div>
+<div class="gitem"><b>vacuum</b> <i>吸尘器</i> <s>p.29</s></div>
+<div class="gitem"><b>wall</b> <i>墙</i> <s>p.16</s></div>
+<div class="gitem"><b>world</b> <i>世界</i> <s>p.16</s></div>
+<div class="gitem"><b>write</b> <i>写</i> <s>p.19</s></div>
+</div>
+<div class="foot"><span>Yesterday, When I Was a Baby</span><span>生词表 · 共 50 词</span></div>
+</div></div>
+<div class="sheet back">
+<div class="art"><img src="print_jpg_ai/back.jpg" alt=""></div>
+<div class="bk">
+<p>Yesterday, When I Was a Baby · Baptiste Amsallem 文 / Laurent Turcot 图
+原书名：Hier, quand j’étais bébé（法文原版）
+文字版权 © Laurent Turcot, Baptiste Amsallem, and Les Éditions de la Pastèque 2019
+经 Koja Agency 授权出版；本版由 Poodle Doodle Press Limited 于 2024 年出版
+ISBN 978-1-80063-745-0　｜　Printed in China</p>
+<div class="sig">昨天，我还是个宝宝 · Baptiste Amsallem 文 / Laurent Turcot 图 · 家庭学习使用</div>
+</div></div>
+</body></html>

@@ -1,0 +1,581 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winnie and Wilbur: At the Seaside · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#c98a12;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+/* 整版页页码角标（保持页码连续，不干扰画面） */
+.sheet.plate .plate-no{position:absolute;right:4mm;bottom:3.5mm;z-index:2;
+  font-size:8pt;color:#6f667c;background:rgba(255,255,255,.78);border-radius:99mm;
+  padding:.5mm 2.6mm;letter-spacing:.4pt}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+
+/* t4 密集档：超长文本页（版权页 / 清单页） */
+.t4 .orig p{font-size:13pt;line-height:1.30}
+.t4 .blk .cn{font-size:10pt;line-height:1.48}
+.t4 .enr p{font-size:10pt;line-height:1.38}
+.t4 .enr .cn{font-size:9.5pt;line-height:1.48}
+.t4 .blk .lab{font-size:6.6pt;margin-bottom:1mm}
+.t4 .blocks{padding:2.4mm 0 1.6mm;gap:2mm}
+.t4 .orig,.t4 .enr,.t4 .blk.cn{padding:2mm 3.4mm 2.4mm}
+.t4 .vcard{padding:1.5mm 3mm;min-height:8.6mm}
+
+/* t5 极密档：超长清单页 */
+.t5 .orig p{font-size:12pt;line-height:1.28}
+.t5 .blk .cn{font-size:9.5pt;line-height:1.45}
+.t5 .enr p{font-size:9.5pt;line-height:1.35}
+.t5 .enr .cn{font-size:9pt;line-height:1.45}
+.t5 .blk .lab{font-size:6.4pt;margin-bottom:.8mm}
+.t5 .blocks{padding:2mm 0 1.4mm;gap:1.8mm}
+.t5 .orig,.t5 .enr,.t5 .blk.cn{padding:1.8mm 3.2mm 2.2mm}
+.t5 .vcard{padding:1.4mm 2.8mm;min-height:8.2mm}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">WINNIE AND WILBUR: AT THE SEASIDE</div>
+<div class="cv-t">Winnie and Wilbur: At the Seaside</div>
+<div class="cv-zh">温妮和威尔伯：海边</div>
+<div class="cv-sub">原文 + 扩写 + 双语对照 + 生词 · A4 打印版 v2.1</div>
+<div class="cv-au">Valerie Thomas / Korky Paul</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t5">
+<div class="art" style="height:125mm"><img src="print_jpg/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>It was a very hot summer.<br>Winnie the Witch felt hot and tired.<br>Wilbur, her cat, felt hot and tired, too.<br>‘I want a swim, Wilbur,’ Winnie said.<br>‘Let’s go to the <b class="vw">seaside</b>.’<br>Winnie found her beach towel, her beach bag and her beach <b class="vw">umbrella</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>那是一个大热天。女巫温妮又热又累。她的猫威尔伯也又热又累。‘我想去游泳，威尔伯，’温妮说。‘我们去海边吧。’温妮找出了她的沙滩巾、沙滩包和沙滩伞。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Hot, hot, hot! The sun poured down like warm honey. Puff, puff — Winnie fanned her face with her hat. Wilbur lay flat on the cool grass, whiskers drooping. ‘<b class="vw">Seaside</b>!’ said Winnie. Wilbur’s ears pricked up. Flip, flip — towel, bag, <b class="vw">umbrella</b>, all ready. Off to the sea!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>热啊，热啊，热啊！太阳像温热的蜂蜜一样浇下来。呼哧，呼哧——温妮用帽子扇着脸。威尔伯摊平趴在凉草地上，胡须耷拉着。‘去海边！’温妮说。威尔伯竖起耳朵。啪嗒，啪嗒——沙滩巾、沙滩包、遮阳伞，全准备好了。出发去海边！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">seaside</span><span class="cn">海边</span></div><div class="vcard"><span class="w">umbrella</span><span class="cn">伞</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 1 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>She jumped onto her <b class="vw">broomstick</b>,<br>Wilbur jumped onto her <b class="vw">shoulder</b>,<br>and they were off.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>她跳上扫帚，威尔伯跳上她的肩膀，他们就出发了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Ready? Up, up, up! Wind whooshed past her hat. Wilbur dug in his claws. Zoom — away over the rooftops!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>准备好了吗？起，起，起！风呼地掠过她的帽子。威尔伯把爪子嵌紧。嗖——越过屋顶飞走了！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">broomstick</span><span class="cn">扫帚</span></div><div class="vcard"><span class="w">shoulder</span><span class="cn">肩膀</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 2 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art" style="height:140mm"><img src="print_jpg/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>There were lots of people on the <b class="vw">beach</b>,<br>but Winnie found a place for her towel.<br>She put up her beach umbrella<br>and got ready for her swim.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>海滩上人很多，不过温妮还是给她的毛巾找到了一个地方。她撑开沙滩伞，准备去游泳。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>People, people, everywhere! Towels and umbrellas, buckets and cries. Squeeze, squeeze — Winnie hunted for a spot. Ah, here! One little corner of <b class="vw">sand</b>. Up went the umbrella, flap, flap!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>人哪，到处都是人！毛巾、遮阳伞，还有小桶和叫喊声。挤呀挤——温妮找来找去。啊，这儿！就这一小角沙子。伞撑起来了，呼啦啦！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">beach</span><span class="cn">海滩</span></div><div class="vcard"><span class="w">sand</span><span class="cn">沙子</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 3 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>‘Look after my bag and my broomstick, Wilbur,’ Winnie said.<br>She ran into the water.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>‘看好我的包和扫帚，威尔伯，’温妮说。她跑进水里。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>‘<b class="vw">Guard</b> them, Wilbur!’ she said. Tap, tap, tap — her feet hit the <b class="vw">warm</b> sand. Splash! The blue water called her in.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘守好它们，威尔伯！’她说。啪嗒，啪嗒，啪嗒——她的脚踩过温热的沙子。哗啦！蓝色的海水在呼唤她。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">guard</span><span class="cn">看守</span></div><div class="vcard"><span class="w">warm</span><span class="cn">温暖的</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 4 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:110mm"><img src="print_jpg/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>It was lovely in the sea.<br>Winnie splashed through the water,<br>and skipped over the little <b class="vw">waves</b>.<br>She was having a lovely time.<br>Wilbur sat and watched her.<br>He couldn’t swim. He didn’t like water.<br>He hated getting <b class="vw">wet</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>海里真舒服。温妮哗啦哗啦趟过海水，跳过小浪花。她玩得可开心了。威尔伯坐在那儿看着她。他不会游泳。他不喜欢水。他讨厌被打湿。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Coo-ee! The <b class="vw">waves</b> were cool and friendly. Winnie paddled, kicked and wiggled her toes. She laughed out loud. On the sand, Wilbur sat squeezed under the umbrella. <b class="vw">Wet</b>? No, thank you. He shook his whiskers and watched, one eye half shut.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>呦呼！海浪凉丝丝的，怪友好的。温妮划呀、蹬呀，脚趾头扭来扭去。她大声笑。沙地上，威尔伯缩在伞下坐着。湿？不，谢谢。他抖抖胡须，眯着一只眼瞧着。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">wave</span><span class="cn">海浪</span></div><div class="vcard"><span class="w">wet</span><span class="cn">湿的</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 5 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t5">
+<div class="art" style="height:140mm"><img src="print_jpg/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Winnie dived into the water. It was such fun!<br>But the water started to <b class="vw">creep</b> up the sand,<br>up to Winnie’s towel.<br>Wilbur jumped onto Winnie’s beach umbrella.<br>‘Meeow,’ he cried.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>温妮一头扎进水里。真好玩！可海水开始往沙子上爬，爬到了温妮的毛巾上。威尔伯跳上温妮的沙滩伞。‘喵，’他叫道。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>She dived in — plop! What a lovely splash! But then … lap, lap, lap. The sea crept closer. Let me see … wet sand? Tickly toes? Wilbur bounced up — boing! — and clung to the umbrella. ‘Meeow!’</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>她一头扎进去——扑通！水花真好看！可紧接着……啪嗒，啪嗒，啪嗒。大海悄悄凑近了。让我看看……湿沙子？脚趾痒痒的？威尔伯一下蹦起来——吱溜！——紧紧扒住伞。‘喵！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">dive</span><span class="cn">跳水</span></div><div class="vcard"><span class="w">creep</span><span class="cn">悄悄爬</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 6 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet plate">
+<div class="art"><img src="print_jpg/page-14.jpg" alt=""></div>
+<div class="plate-no">07</div>
+</div>
+<div class="sheet t4">
+<div class="art" style="height:125mm"><img src="print_jpg/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Then the sea picked Winnie up, turned her over three times, and dumped her on the sand.<br>The water washed over Winnie’s towel, and came half way up Winnie’s beach bag.<br>‘Meeeeoooww,’ cried Wilbur.<br>He didn’t want to get wet.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>接着大海把温妮托起来，翻了三圈，再把她丢在沙滩上。海水漫过温妮的毛巾，涨到她沙滩包的一半高。‘喵——呜——’威尔伯叫道。他可不想被打湿。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Whoosh! Up went Winnie, heels over head — wheee! — then thump, onto the sand. The water raced after her: shlurp, shlurp! It nibbled the towel and climbed the bag. Drip, drip! Wilbur’s <b class="vw">fur</b> stood on end. ‘Meeeooow!’ he wailed, <b class="vw">paws</b> tucked up high. Wet? Not Wilbur!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>呼——温妮被掀得倒立，脚朝天——哇呀！——然后噗通一声摔在沙上。海水追着她跑：咕噜，咕噜！它啃过毛巾，又爬上沙滩包。滴答，滴答！威尔伯的毛全竖起来了。‘喵——呜——！’他哀叫着，四只爪子高高缩起。湿？才不要湿到威尔伯！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">fur</span><span class="cn">（动物的）毛</span></div><div class="vcard"><span class="w">paw</span><span class="cn">爪子</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 8 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>‘Oh dear,’ said Winnie. She shook some <b class="vw">seaweed</b> out of her hair.<br>‘Don’t worry, Wilbur.<br>We’ll just move further up the beach.’</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>‘哎呀，’温妮说。她把头发里的海草抖掉。‘别担心，威尔伯。我们往海滩高处挪一挪就好。’</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Blub, blub. Winnie sat up and shook her head — flop, flop! Out flew <b class="vw">seaweed</b>. ‘Brrr! Come on, Wilbur. <b class="vw">Dry</b> land, a bit higher up!’</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>咕嘟，咕嘟。温妮坐起来甩甩头——啪嗒，啪嗒！海草飞了出去。‘嘶——！来吧，威尔伯。去干爽的地方，再高一点点！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">seaweed</span><span class="cn">海草</span></div><div class="vcard"><span class="w">dry</span><span class="cn">干的</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 9 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art" style="height:140mm"><img src="print_jpg/page-17.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>She picked up her beach bag and her towel.<br>‘My <b class="vw">broomstick</b>!’ cried Winnie. ‘Where’s my broomstick?’<br>She looked everywhere.<br>No broomstick.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>她捡起沙滩包和毛巾。‘我的扫帚！’温妮叫道，‘我的扫帚在哪儿？’她到处找。没有扫帚。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>It’s <b class="vw">gone</b>! Her bag and towel bulged in her arms. She twirled around — nothing. ‘My <b class="vw">broomstick</b>!’ she cried. ‘Where’s my broomstick?’ She looked high, she looked low. No broomstick.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>不见了！她怀里的沙滩包和毛巾鼓鼓囊囊。她转了一圈——什么也没有。‘我的扫帚！’她喊，‘我的扫帚呢？’她往高处看，往低处看。没有扫帚。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">broomstick</span><span class="cn">扫帚</span></div><div class="vcard"><span class="w">gone</span><span class="cn">不见了</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 10 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-18.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Then she looked out to sea.<br>There was her broomstick, floating away.<br>‘Stop!’ Winnie shouted.<br>But her broomstick didn’t stop.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>然后她朝大海望去。她的扫帚正漂走。‘停下！’温妮大喊。可她的扫帚没有停下。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>There she looked out to sea. The broomstick bobbed on the blue. ‘Stop!’ Whoosh — it drifted farther. ‘Stop, stop!’ she shouted, waving both arms.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>她朝大海望去。扫帚在蓝蓝的海面上一起一伏。‘停下！’呼——它漂得更远了。‘停下，停下！’她挥舞双臂大喊。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">float</span><span class="cn">漂浮</span></div><div class="vcard"><span class="w">wave</span><span class="cn">挥动</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 11 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t5">
+<div class="art" style="height:140mm"><img src="print_jpg/page-19.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>‘How will we get home, Wilbur?’ cried Winnie.<br>Then she had an idea.<br>She grabbed her beach bag, took out her <b class="vw">magic</b> <b class="vw">wand</b>, waved it five times, and shouted,<br>‘Abracadabra!’</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>‘我们怎么回家呀，威尔伯？’温妮大叫。接着她有了个主意。她抓起沙滩包，拿出魔法棒，挥了五下，大喊：‘阿布拉卡达布拉！’</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Think, think! Her eyes went round. Quick, quick — out came her <b class="vw">magic</b> <b class="vw">wand</b>. She shut her eyes tight, spun three times, then waved with all her might. ‘Abracadabra!’</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>想想，快想想！她眼睛瞪得溜圆。快，快——魔法棒拿出来了。她紧紧闭上眼，转了三圈，然后用尽全力一挥。‘阿布拉卡达布拉！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">magic</span><span class="cn">魔法</span></div><div class="vcard"><span class="w">wand</span><span class="cn">魔杖</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 12 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet plate">
+<div class="art"><img src="print_jpg/page-20.jpg" alt=""></div>
+<div class="plate-no">13</div>
+</div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-21.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The broomstick stopped.<br>Then it started to come back.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>扫帚停了。然后它开始往回飞。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then … it stopped! It wobbled in the <b class="vw">air</b>. Back it turned — whoosh! — just like that.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>接着……它停了！它在空中晃了晃。它掉头飞回来——呼！——就这样。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">air</span><span class="cn">空中</span></div><div class="vcard"><span class="w">turn</span><span class="cn">转向</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 14 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art" style="height:140mm"><img src="print_jpg/page-22.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">15<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Whoosh<br>went the broomstick,<br>high up in the air,<br>and it landed on a whale.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>呼的一声，扫帚高高飞上天，落在一头鲸鱼身上。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Up, up! Past the waves, past the <b class="vw">gulls</b> — wheee! — over two squawking birds. Down, down … plop! Onto a big dark back. Who’s there?</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>飞呀，飞呀！越过浪，越过海鸥——哇！——擦过两只嘎嘎叫的鸟。往下，往下……噗通！落在一个又大又黑的背上。那是谁呀？</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">gull</span><span class="cn">海鸥</span></div><div class="vcard"><span class="w">squawk</span><span class="cn">嘎嘎叫</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 15 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-23.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">16<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The <b class="vw">whale</b> didn’t want a broomstick on its back.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>鲸鱼可不想让背上插把扫帚。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Thump! The <b class="vw">whale</b> gave a great <b class="vw">shake</b>. Its back shivered. ‘Hmph! No broomsticks here, thank you!’</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>咚！鲸鱼猛地一抖。它的大背颤了颤。‘哼！这儿可不欢迎扫帚，谢谢！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">whale</span><span class="cn">鲸鱼</span></div><div class="vcard"><span class="w">shake</span><span class="cn">摇晃</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 16 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-24.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">17<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Whoosh<br>went the broomstick, high up in the air,<br>in a great <b class="vw">spout</b> of water.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>呼的一声，扫帚高高飞上天，飞进一大股水柱里。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Whoosh! The whale blew a tall <b class="vw">spout</b> of water — whoosh! — high as a tower. Up it went, twirling in the spray.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>呼——鲸鱼喷出一根高高的水柱——呼！——像塔一样高。它往上飞，在水珠里转着圈。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">spout</span><span class="cn">水柱</span></div><div class="vcard"><span class="w">blow</span><span class="cn">吹、喷</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 17 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet plate">
+<div class="art"><img src="print_jpg/page-25.jpg" alt=""></div>
+<div class="plate-no">18</div>
+</div>
+<div class="sheet t4">
+<div class="art" style="height:110mm"><img src="print_jpg/page-26.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">19<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Splash!<br>Winnie’s broomstick had come back.<br>Winnie was pleased.<br>The other people on the beach were not pleased at all.<br>They were very WET.<br>Wilbur was not pleased either.<br>He was very wet, very sandy, and rather squashed.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>哗啦！温妮的扫帚回来了。温妮很高兴。海滩上的其他人可不高兴。他们全都湿透了。威尔伯也不高兴。他又湿、又满是沙子，还被压得扁扁的。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Splat! Wet sand, wet faces, wet everything! Winnie hugged her broomstick and beamed. The <b class="vw">crowd</b> groaned and shook their fists. ‘Eek!’ cried the children. Poor Wilbur — squashed flat under a heap of wet sand. Only his nose poked out.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>啪嚓！湿沙子、湿脸蛋，什么都湿了！温妮抱紧扫帚咧嘴笑。人群哼哼着挥拳头。‘哎呀！’孩子们叫起来。可怜的威尔伯！他被一堆湿沙子压得扁扁的。只探出个鼻子。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">crowd</span><span class="cn">人群</span></div><div class="vcard"><span class="w">squash</span><span class="cn">压扁</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 19 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-27.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">20<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>‘Oh dear,’ Winnie said. ‘We’d better go home, Wilbur.’<br>She packed everything up.<br>Then Winnie and Wilbur zoomed up into the sky.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>‘哎呀，’温妮说，‘我们最好回家吧，威尔伯。’她把东西都收拾好。然后温妮和威尔伯嗖地飞上了天。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>‘Home it is,’ sighed Winnie. She rolled up the towel, zipped the bag and took one last look at the sea. Then — zoom! — up over the rooftops they flew.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘回家吧，’温妮叹了口气。她卷起毛巾，拉上拉链。又朝大海望了最后一眼。然后——嗖！——他们飞过屋顶。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sigh</span><span class="cn">叹气</span></div><div class="vcard"><span class="w">zip</span><span class="cn">拉上拉链</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 20 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art" style="height:140mm"><img src="print_jpg/page-28.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">21<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>They were soon home again.<br>It was still hot in Winnie’s <b class="vw">garden</b>.<br>Winnie still felt hot and tired.<br>Then she had a wonderful idea.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他们很快就到家了。温妮的花园里还是很热。温妮还是觉得又热又累。然后她有了一个绝妙的主意。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Home again … but still so hot! The <b class="vw">garden</b> baked in the sun. Winnie flopped onto the grass, fanning herself with her hat. Hmm … a twinkle in her eye. Aha!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>到家了……可还是那么热！园子被太阳烤得发烫。温妮扑通趴到草地上，拿帽子给自己扇风。嗯……她眼里闪过一丝光。啊哈！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">garden</span><span class="cn">花园</span></div><div class="vcard"><span class="w">bake</span><span class="cn">烤得发烫</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 21 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art" style="height:140mm"><img src="print_jpg/page-29.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">22<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>She took her magic wand out of her beach bag,<br>shut her eyes, turned around three times,<br>and shouted,<br>‘Abracadabra!’</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>她从沙滩包里拿出魔法棒，闭上眼睛，转了三圈，大喊：‘阿布拉卡达布拉！’</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Out came the wand — swish! Eyes tight shut. One … two … three! Round and round she spun. Deep <b class="vw">breath</b> in. ‘Abracadabra!’ she cried, louder than ever.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>魔法棒拿出来了——唰！眼睛闭得紧紧的。一……二……三！她一圈一圈地转。深深吸一口气。‘阿布拉卡达布拉！’她喊得比哪次都响。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">breath</span><span class="cn">呼吸</span></div><div class="vcard"><span class="w">spin</span><span class="cn">转圈</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 22 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-30.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">23<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>There in her garden was a beautiful swimming <b class="vw">pool</b>.<br>Winnie dived in.<br>She swam up and down, and then she floated on her back.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>她的园子里出现了一个漂亮的游泳池。温妮跳了进去。她游上来又游下去，然后仰面漂在水上。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Whoosh! The dry grass rippled. There stood a <b class="vw">pool</b> — splashy blue and cool. Winnie kicked off her shoes. Plop! Cold water? Lovely! She floated like a leaf, face to the sun.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>呼——干草沙沙地伏下去。那儿出现了一个泳池——水花蓝蓝、凉凉的。温妮踢掉鞋子。扑通！凉水？太舒服啦！她像片叶子一样漂着，脸朝向太阳。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">pool</span><span class="cn">游泳池</span></div><div class="vcard"><span class="w">float</span><span class="cn">漂浮</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 23 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-31.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">24<small>/ 28</small></div><div class="bname">WINNIE AND WILBUR: AT THE SEASIDE</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>‘This is lovely, Wilbur,’ she said.<br>‘It’s much nicer than the seaside.’<br>Anything is nicer than the seaside, thought Wilbur.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>‘这多好呀，威尔伯，’她说，‘比海边舒服多了。’ 威尔伯心想：哪儿都比海边强。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>‘Mmm, this is the life!’ sighed Winnie, toes wiggling in the cool blue. Wilbur sat in the <b class="vw">shade</b> and kept one eye on the water. Much nicer … yes, much safer, too.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘嗯，这才叫日子！’温妮舒了口气，脚趾在凉凉的水里动着。威尔伯坐在阴凉里，眼睛一直盯着水面。好多了……对，也安全多了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">shade</span><span class="cn">阴凉处</span></div><div class="vcard"><span class="w">safe</span><span class="cn">安全的</span></div></div></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>第 24 页 / 共 28 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist">
+<div class="gitem"><b>air</b> <i>空中</i> <s>p.21</s></div>
+<div class="gitem"><b>bake</b> <i>烤得发烫</i> <s>p.28</s></div>
+<div class="gitem"><b>beach</b> <i>海滩</i> <s>p.10</s></div>
+<div class="gitem"><b>blow</b> <i>吹、喷</i> <s>p.24</s></div>
+<div class="gitem"><b>breath</b> <i>呼吸</i> <s>p.29</s></div>
+<div class="gitem"><b>broomstick</b> <i>扫帚</i> <s>p.9</s></div>
+<div class="gitem"><b>creep</b> <i>悄悄爬</i> <s>p.13</s></div>
+<div class="gitem"><b>crowd</b> <i>人群</i> <s>p.26</s></div>
+<div class="gitem"><b>dive</b> <i>跳水</i> <s>p.13</s></div>
+<div class="gitem"><b>dry</b> <i>干的</i> <s>p.16</s></div>
+<div class="gitem"><b>float</b> <i>漂浮</i> <s>p.18</s></div>
+<div class="gitem"><b>fur</b> <i>（动物的）毛</i> <s>p.15</s></div>
+<div class="gitem"><b>garden</b> <i>花园</i> <s>p.28</s></div>
+<div class="gitem"><b>gone</b> <i>不见了</i> <s>p.17</s></div>
+<div class="gitem"><b>guard</b> <i>看守</i> <s>p.11</s></div>
+<div class="gitem"><b>gull</b> <i>海鸥</i> <s>p.22</s></div>
+<div class="gitem"><b>magic</b> <i>魔法</i> <s>p.19</s></div>
+<div class="gitem"><b>paw</b> <i>爪子</i> <s>p.15</s></div>
+<div class="gitem"><b>pool</b> <i>游泳池</i> <s>p.30</s></div>
+<div class="gitem"><b>safe</b> <i>安全的</i> <s>p.31</s></div>
+<div class="gitem"><b>sand</b> <i>沙子</i> <s>p.10</s></div>
+<div class="gitem"><b>seaside</b> <i>海边</i> <s>p.8</s></div>
+<div class="gitem"><b>seaweed</b> <i>海草</i> <s>p.16</s></div>
+<div class="gitem"><b>shade</b> <i>阴凉处</i> <s>p.31</s></div>
+<div class="gitem"><b>shake</b> <i>摇晃</i> <s>p.23</s></div>
+<div class="gitem"><b>shoulder</b> <i>肩膀</i> <s>p.9</s></div>
+<div class="gitem"><b>sigh</b> <i>叹气</i> <s>p.27</s></div>
+<div class="gitem"><b>spin</b> <i>转圈</i> <s>p.29</s></div>
+<div class="gitem"><b>spout</b> <i>水柱</i> <s>p.24</s></div>
+<div class="gitem"><b>squash</b> <i>压扁</i> <s>p.26</s></div>
+<div class="gitem"><b>squawk</b> <i>嘎嘎叫</i> <s>p.22</s></div>
+<div class="gitem"><b>turn</b> <i>转向</i> <s>p.21</s></div>
+<div class="gitem"><b>umbrella</b> <i>伞</i> <s>p.8</s></div>
+<div class="gitem"><b>wand</b> <i>魔杖</i> <s>p.19</s></div>
+<div class="gitem"><b>warm</b> <i>温暖的</i> <s>p.11</s></div>
+<div class="gitem"><b>wave</b> <i>海浪</i> <s>p.12</s></div>
+<div class="gitem"><b>wet</b> <i>湿的</i> <s>p.12</s></div>
+<div class="gitem"><b>whale</b> <i>鲸鱼</i> <s>p.23</s></div>
+<div class="gitem"><b>zip</b> <i>拉上拉链</i> <s>p.27</s></div>
+</div>
+<div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>生词表 · 共 39 词</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg notes"><div class="tp-h">Notes · 读后小记</div><div class="nlines"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="foot"><span>Winnie and Wilbur: At the Seaside</span><span>小记</span></div></div></div>
+<div class="sheet back">
+<div class="art"><img src="print_jpg/back.jpg" alt=""></div>
+<div class="bk">
+<p>ZOOM! Winnie and Wilbur are off to the seaside. Winnie is having a WHALE of a time but Wilbur hates getting wet. He’d much rather go home. So when Winnie’s BROOMSTICK is swept out to sea, will they end up STRANDED on the beach? IT’S AN ACTION-PACKED ADVENTURE!</p>
+<div class="sig">温妮和威尔伯：海边 · Valerie Thomas / Korky Paul · 家庭学习使用</div>
+</div></div>
+</body></html>

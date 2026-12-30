@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>See Hear (Hear side) · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#d4922e;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+/* 整版页页码角标（保持页码连续，不干扰画面） */
+.sheet.plate .plate-no{position:absolute;right:4mm;bottom:3.5mm;z-index:2;
+  font-size:8pt;color:#6f667c;background:rgba(255,255,255,.78);border-radius:99mm;
+  padding:.5mm 2.6mm;letter-spacing:.4pt}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+
+/* t4 密集档：超长文本页（版权页 / 清单页） */
+.t4 .orig p{font-size:13pt;line-height:1.30}
+.t4 .blk .cn{font-size:10pt;line-height:1.48}
+.t4 .enr p{font-size:10pt;line-height:1.38}
+.t4 .enr .cn{font-size:9.5pt;line-height:1.48}
+.t4 .blk .lab{font-size:6.6pt;margin-bottom:1mm}
+.t4 .blocks{padding:2.4mm 0 1.6mm;gap:2mm}
+.t4 .orig,.t4 .enr,.t4 .blk.cn{padding:2mm 3.4mm 2.4mm}
+.t4 .vcard{padding:1.5mm 3mm;min-height:8.6mm}
+
+/* t5 极密档：超长清单页 */
+.t5 .orig p{font-size:12pt;line-height:1.28}
+.t5 .blk .cn{font-size:9.5pt;line-height:1.45}
+.t5 .enr p{font-size:9.5pt;line-height:1.35}
+.t5 .enr .cn{font-size:9pt;line-height:1.45}
+.t5 .blk .lab{font-size:6.4pt;margin-bottom:.8mm}
+.t5 .blocks{padding:2mm 0 1.4mm;gap:1.8mm}
+.t5 .orig,.t5 .enr,.t5 .blk.cn{padding:1.8mm 3.2mm 2.2mm}
+.t5 .vcard{padding:1.4mm 2.8mm;min-height:8.2mm}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg_ai/page-01.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">SEE HEAR (HEAR SIDE)</div>
+<div class="cv-t">See Hear (Hear side)</div>
+<div class="cv-zh">看·听（听的一面）</div>
+<div class="cv-sub">A Beginner&#x27;s book of SENSES · 听的感官启蒙</div>
+<div class="cv-au">Tania McCartney 著 / Jess Racklyeft 绘</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 18</small></div><div class="bname">SEE HEAR (HEAR SIDE)</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>If I stop a moment, and <b class="vw">listen</b> hard,<br>I can hear so many things …</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>只要我停一下，仔细地听，<br>我能听见好多好多声音……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Shh! I stop. I <b class="vw">listen</b>. Hum! Pop! Tweet! Purr! So many <b class="vw">sounds</b>! I love them all!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>嘘！<br>我停一下。<br>我仔细听。<br>哼哼！<br>砰砰！<br>啾啾！<br>呼噜！<br>好多好多声音！<br>我全都喜欢！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">listen</span><span class="cn">听</span></div><div class="vcard"><span class="w">sound</span><span class="cn">声音</span></div></div></div>
+</div>
+<div class="foot"><span>See Hear (Hear side)</span><span>第 1 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 18</small></div><div class="bname">SEE HEAR (HEAR SIDE)</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Happy humming.<br>Mmm hmm hm …</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>快乐的哼唱。<br>嗯，哼哼，嗯……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p><b class="vw">Hum</b>, hum, hum! A happy little <b class="vw">tune</b>!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>哼，哼，哼！<br>一支快乐的小曲子！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">hum</span><span class="cn">哼（歌）</span></div><div class="vcard"><span class="w">tune</span><span class="cn">小曲调</span></div></div></div>
+</div>
+<div class="foot"><span>See Hear (Hear side)</span><span>第 2 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 18</small></div><div class="bname">SEE HEAR (HEAR SIDE)</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Tweets in a <b class="vw">nest</b>.<br>Tweet!<br><b class="vw">Chirp</b>!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>巢里的啾啾声。<br>啾！<br>唧！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Tweet, tweet! <b class="vw">Chirp</b>! Three little birds. Sing along!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>啾，啾！<br>唧！<br>三只小鸟。<br>一起唱吧！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">nest</span><span class="cn">鸟巢</span></div><div class="vcard"><span class="w">chirp</span><span class="cn">啾啾叫</span></div></div></div>
+</div>
+<div class="foot"><span>See Hear (Hear side)</span><span>第 3 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 18</small></div><div class="bname">SEE HEAR (HEAR SIDE)</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Popping <b class="vw">snacks</b>.<br>POPPING<br>KA-POW!<br><b class="vw">Pop</b>! Pop! Pop!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>爆开的零食。<br>砰——<br>咔——砰！<br>砰！砰！砰！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p><b class="vw">Pop</b>! Pop! POP! KA-POW! Pop, pop, pop! Catch!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>砰！<br>砰！<br>砰！<br>咔——砰！<br>砰，砰，砰！<br>接住！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">pop</span><span class="cn">爆开、砰的一声</span></div><div class="vcard"><span class="w">snack</span><span class="cn">零食</span></div></div></div>
+</div>
+<div class="foot"><span>See Hear (Hear side)</span><span>第 4 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 18</small></div><div class="bname">SEE HEAR (HEAR SIDE)</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The <b class="vw">turn</b> of a <b class="vw">page</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>翻书页的声音。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Flick! One <b class="vw">page</b>. Then another.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>唰！<br>一页。<br>又一页。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">turn</span><span class="cn">翻（页）</span></div><div class="vcard"><span class="w">page</span><span class="cn">书页</span></div></div></div>
+</div>
+<div class="foot"><span>See Hear (Hear side)</span><span>第 5 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 18</small></div><div class="bname">SEE HEAR (HEAR SIDE)</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Clattering <b class="vw">beads</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>珠子哗啦哗啦响。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Click, clack! <b class="vw">Beads</b> everywhere! Roll, roll, roll!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>嗒，嗒！<br>珠子撒了一地！<br>滚呀，滚呀，滚呀！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">bead</span><span class="cn">珠子</span></div><div class="vcard"><span class="w">clatter</span><span class="cn">哗啦哗啦响</span></div></div></div>
+</div>
+<div class="foot"><span>See Hear (Hear side)</span><span>第 6 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 18</small></div><div class="bname">SEE HEAR (HEAR SIDE)</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p><b class="vw">Carnival</b> chaos!<br>Toot! Toot!<br>Honk!<br>Bang!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>嘉年华的喧闹！<br>嘟嘟！嘟嘟！<br>叭——！<br>砰！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Toot! Toot! Honk! Bang! Boom-boom <b class="vw">drums</b>!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>嘟嘟！<br>嘟嘟！<br>叭！<br>砰！<br>咚咚的鼓！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">carnival</span><span class="cn">嘉年华</span></div><div class="vcard"><span class="w">drum</span><span class="cn">鼓</span></div></div></div>
+</div>
+<div class="foot"><span>See Hear (Hear side)</span><span>第 7 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 18</small></div><div class="bname">SEE HEAR (HEAR SIDE)</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Hot <b class="vw">pan</b> <b class="vw">sizzles</b>.<br>Sizzle sizzle</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>热锅滋滋响。<br>滋滋，滋滋</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p><b class="vw">Sizzle</b>, sizzle! Hot <b class="vw">pan</b>. Sniff, sniff! Yum!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>滋滋，滋滋！<br>热热的锅。<br>嗅嗅，嗅嗅！<br>真香！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">pan</span><span class="cn">平底锅</span></div><div class="vcard"><span class="w">sizzle</span><span class="cn">滋滋响</span></div></div></div>
+</div>
+<div class="foot"><span>See Hear (Hear side)</span><span>第 8 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 18</small></div><div class="bname">SEE HEAR (HEAR SIDE)</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>A rumbling <b class="vw">purr</b>.<br>Purrr purr</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>咕噜咕噜的呼噜声。<br>呼噜噜，呼噜</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Purrrr, purrrr! Big warm cat. Zzz…</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>呼噜噜，呼噜噜！<br>一只暖暖的大猫。<br>呼……</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">purr</span><span class="cn">呼噜声</span></div><div class="vcard"><span class="w">rumble</span><span class="cn">咕噜咕噜响</span></div></div></div>
+</div>
+<div class="foot"><span>See Hear (Hear side)</span><span>第 9 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 18</small></div><div class="bname">SEE HEAR (HEAR SIDE)</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Buzzing <b class="vw">blossoms</b>.<br>Bzzzzzzz</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>花丛嗡嗡响。<br>嗡嗡嗡嗡——</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Bzzzzz! Bees! Busy, buzzy bees!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>嗡嗡嗡！<br>蜜蜂！<br>忙忙碌碌的小蜜蜂！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">buzz</span><span class="cn">嗡嗡叫</span></div><div class="vcard"><span class="w">blossom</span><span class="cn">花</span></div></div></div>
+</div>
+<div class="foot"><span>See Hear (Hear side)</span><span>第 10 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 18</small></div><div class="bname">SEE HEAR (HEAR SIDE)</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p><b class="vw">Scary</b> clouds!<br>Boom!<br>Cracki!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>可怕的乌云！<br>轰！<br>咔嚓！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Boom! Crack! Rain, rain. Run!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>轰！<br>咔嚓！<br>下雨啦，下雨啦。<br>快跑！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">scary</span><span class="cn">吓人的</span></div><div class="vcard"><span class="w">thunder</span><span class="cn">雷</span></div></div></div>
+</div>
+<div class="foot"><span>See Hear (Hear side)</span><span>第 11 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 18</small></div><div class="bname">SEE HEAR (HEAR SIDE)</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>A song in my <b class="vw">heart</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>心里的一首歌。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>La-la-la! A song! <b class="vw">Heart</b> <b class="vw">sings</b>!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>啦啦啦！<br>一首歌！<br>心也在唱！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sing</span><span class="cn">唱歌</span></div><div class="vcard"><span class="w">heart</span><span class="cn">心</span></div></div></div>
+</div>
+<div class="foot"><span>See Hear (Hear side)</span><span>第 12 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 18</small></div><div class="bname">SEE HEAR (HEAR SIDE)</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p><b class="vw">Happiness</b>.<br><b class="vw">Giggle</b> giggle giggle</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>快乐。<br>咯咯，咯咯，咯咯</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p><b class="vw">Giggle</b>! Giggle! Ha, ha, ha! So happy!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>咯咯！<br>咯咯！<br>哈，哈，哈！<br>好开心呀！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">giggle</span><span class="cn">咯咯笑</span></div><div class="vcard"><span class="w">happiness</span><span class="cn">快乐</span></div></div></div>
+</div>
+<div class="foot"><span>See Hear (Hear side)</span><span>第 13 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg_ai/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 18</small></div><div class="bname">SEE HEAR (HEAR SIDE)</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>And very, very best of all, I can hear …<br>the endless <b class="vw">QUIET</b> of <b class="vw">outer space</b>.<br>Hushhh …</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>还有最好最好的——我能听见……<br>外太空那没有尽头的安静。<br>嘘……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Shh… listen! Up in space, there is no sound. No tweets. No pops. No honks. Just stars, twinkling. Hushhh…</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>嘘……听！<br>在外太空，一点声音也没有。<br>没有啾啾。<br>没有砰砰。<br>没有嘟嘟。<br>只有星星，一闪一闪。<br>嘘……</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">quiet</span><span class="cn">安静</span></div><div class="vcard"><span class="w">outer space</span><span class="cn">外太空</span></div></div></div>
+</div>
+<div class="foot"><span>See Hear (Hear side)</span><span>第 14 页 / 共 18 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist">
+<div class="gitem"><b>bead</b> <i>珠子</i> <s>p.8</s></div>
+<div class="gitem"><b>blossom</b> <i>花</i> <s>p.12</s></div>
+<div class="gitem"><b>buzz</b> <i>嗡嗡叫</i> <s>p.12</s></div>
+<div class="gitem"><b>carnival</b> <i>嘉年华</i> <s>p.9</s></div>
+<div class="gitem"><b>chirp</b> <i>啾啾叫</i> <s>p.5</s></div>
+<div class="gitem"><b>clatter</b> <i>哗啦哗啦响</i> <s>p.8</s></div>
+<div class="gitem"><b>drum</b> <i>鼓</i> <s>p.9</s></div>
+<div class="gitem"><b>giggle</b> <i>咯咯笑</i> <s>p.15</s></div>
+<div class="gitem"><b>happiness</b> <i>快乐</i> <s>p.15</s></div>
+<div class="gitem"><b>heart</b> <i>心</i> <s>p.14</s></div>
+<div class="gitem"><b>hum</b> <i>哼（歌）</i> <s>p.4</s></div>
+<div class="gitem"><b>listen</b> <i>听</i> <s>p.3</s></div>
+<div class="gitem"><b>nest</b> <i>鸟巢</i> <s>p.5</s></div>
+<div class="gitem"><b>outer space</b> <i>外太空</i> <s>p.16</s></div>
+<div class="gitem"><b>page</b> <i>书页</i> <s>p.7</s></div>
+<div class="gitem"><b>pan</b> <i>平底锅</i> <s>p.10</s></div>
+<div class="gitem"><b>pop</b> <i>爆开、砰的一声</i> <s>p.6</s></div>
+<div class="gitem"><b>purr</b> <i>呼噜声</i> <s>p.11</s></div>
+<div class="gitem"><b>quiet</b> <i>安静</i> <s>p.16</s></div>
+<div class="gitem"><b>rumble</b> <i>咕噜咕噜响</i> <s>p.11</s></div>
+<div class="gitem"><b>scary</b> <i>吓人的</i> <s>p.13</s></div>
+<div class="gitem"><b>sing</b> <i>唱歌</i> <s>p.14</s></div>
+<div class="gitem"><b>sizzle</b> <i>滋滋响</i> <s>p.10</s></div>
+<div class="gitem"><b>snack</b> <i>零食</i> <s>p.6</s></div>
+<div class="gitem"><b>sound</b> <i>声音</i> <s>p.3</s></div>
+<div class="gitem"><b>thunder</b> <i>雷</i> <s>p.13</s></div>
+<div class="gitem"><b>tune</b> <i>小曲调</i> <s>p.4</s></div>
+<div class="gitem"><b>turn</b> <i>翻（页）</i> <s>p.7</s></div>
+</div>
+<div class="foot"><span>See Hear (Hear side)</span><span>生词表 · 共 28 词</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg notes"><div class="tp-h">Notes · 读后小记</div><div class="nlines"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="foot"><span>See Hear (Hear side)</span><span>小记</span></div></div></div>
+<div class="sheet back">
+<div class="bk">
+<p>There&#x27;s magic all around you.
+What can you see? What can you hear?
+FLIP THE BOOK!
+See Hear · Hear 面（听的一面）
+Tania McCartney 著 · Jess Racklyeft 绘
+原书 See Hear：A Beginner&#x27;s book of SENSES
+Exisle Publishing 2018 ／ Poodle Doodle Press 2024
+ISBN 978-1-80063-286-4</p>
+<div class="sig">看·听（听的一面） · Tania McCartney 著 / Jess Racklyeft 绘 · 家庭学习使用</div>
+</div></div>
+</body></html>
