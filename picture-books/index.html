@@ -225,12 +225,23 @@ var BOOKS = [
     badge: '双语 · 30 页',
     formats: ['互动阅读', 'A4 打印', 'PDF'],
     url: 'yesterday-baby/'
+  },
+  {
+    id: 'minecraft-series', group: '成套系列',
+    title: '我的世界英文绘本 · 11 册系列',
+    en: 'MINECRAFT YOUNG READERS',
+    desc: '7 册正篇 + 4 部番外/外传，全部双语（原文 + 扩写 + 双中译 + 生词）。每册含互动电子版、A4 网页打印版与 PDF，附建议阅读顺序。',
+    cover: 'minecraft-series/cover.jpg?v=1',
+    emoji: '⛏️',
+    badge: '成套 · 11 册',
+    formats: ['互动阅读', 'A4 打印', 'PDF'],
+    url: 'minecraft-series/'
   }
   // —— 以后新增绘本：复制上面对象，填 id/title/cover/url/group，并把目录放到本目录下 ——
 ];
 
 (function () {
-  var GROUPS = ['全部', '故事冒险', '动物角色', '成长认知'];
+  var GROUPS = ['全部', '成套系列', '故事冒险', '动物角色', '成长认知'];
   var cur = '全部';
   var series = BOOKS.filter(function (b) { return b.series; });
   var rest = BOOKS.filter(function (b) { return !b.series; });

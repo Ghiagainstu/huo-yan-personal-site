@@ -1,0 +1,705 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Survival Mode! · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#7b4fd6;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+/* 整版页页码角标（保持页码连续，不干扰画面） */
+.sheet.plate .plate-no{position:absolute;right:4mm;bottom:3.5mm;z-index:2;
+  font-size:8pt;color:#6f667c;background:rgba(255,255,255,.78);border-radius:99mm;
+  padding:.5mm 2.6mm;letter-spacing:.4pt}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+
+/* t4 密集档：超长文本页（版权页 / 清单页） */
+.t4 .orig p{font-size:13pt;line-height:1.30}
+.t4 .blk .cn{font-size:10pt;line-height:1.48}
+.t4 .enr p{font-size:10pt;line-height:1.38}
+.t4 .enr .cn{font-size:9.5pt;line-height:1.48}
+.t4 .blk .lab{font-size:6.6pt;margin-bottom:1mm}
+.t4 .blocks{padding:2.4mm 0 1.6mm;gap:2mm}
+.t4 .orig,.t4 .enr,.t4 .blk.cn{padding:2mm 3.4mm 2.4mm}
+.t4 .vcard{padding:1.5mm 3mm;min-height:8.6mm}
+
+/* t5 极密档：超长清单页 */
+.t5 .orig p{font-size:12pt;line-height:1.28}
+.t5 .blk .cn{font-size:9.5pt;line-height:1.45}
+.t5 .enr p{font-size:9.5pt;line-height:1.35}
+.t5 .enr .cn{font-size:9pt;line-height:1.45}
+.t5 .blk .lab{font-size:6.4pt;margin-bottom:.8mm}
+.t5 .blocks{padding:2mm 0 1.4mm;gap:1.8mm}
+.t5 .orig,.t5 .enr,.t5 .blk.cn{padding:1.8mm 3.2mm 2.2mm}
+.t5 .vcard{padding:1.4mm 2.8mm;min-height:8.2mm}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">SURVIVAL MODE!</div>
+<div class="cv-t">Survival Mode!</div>
+<div class="cv-zh">生存模式</div>
+<div class="cv-sub">Minecraft Young Readers · Step 3 · 原文 + 扩写 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-au">Scholastic · Minecraft Young Readers</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t3">
+<div class="art" style="height:140mm"><img src="print_jpg/page-01.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 32</small></div><div class="ptitle">A Bright New Morning<i>崭新的早晨</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy blinked and looked around. It was a bright new morning in the Minecraft Overworld. Bees were buzzing. Cows were grazing. Chickens were pecking.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米眨了眨眼，看了看四周。<br>这是 Minecraft 主世界里一个明朗的早晨。<br>蜜蜂嗡嗡叫。<br>牛在吃草。<br>鸡在啄食。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy blinked. She looked around. A bright new morning! The Minecraft Overworld was wide awake. Buzz, buzz went the bees. Cows grazed. Chickens pecked. Peck, peck. Tap, tap. What a day!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米眨了眨眼。<br>她看了看四周。<br>崭新的、明亮的早晨！<br>Minecraft 主世界醒来了。<br>嗡嗡，嗡嗡，蜜蜂在飞。<br>牛在吃草。<br>鸡在啄食。<br>啄，啄。<br>嗒，嗒。<br>多好的一天呀！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">blink</span><span class="cn">眨眼</span></div><div class="vcard"><span class="w">graze</span><span class="cn">吃草</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 1 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-02.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 32</small></div><div class="ptitle">Sunflowers with Byte<i>向日葵与 Byte</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Her <b class="vw">best friend</b>, Birch, was already there, playing in the <b class="vw">sunflowers</b> with his pet wolf, Byte.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>她最好的朋友伯奇已经在那儿了，正和他的宠物狼 Byte 在向日葵丛里玩。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Her <b class="vw">best friend</b> was already there. Birch! He was playing in the <b class="vw">sunflowers</b>. &#x27;Hi, Emmy!&#x27; he called. His pet wolf, Byte, wagged his tail.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>她最好的朋友已经在那儿了。<br>是伯奇！<br>他正在向日葵丛里玩。<br>‘嗨，艾米！’他喊。<br>他的宠物狼 Byte 摇起了尾巴。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sunflower</span><span class="cn">向日葵</span></div><div class="vcard"><span class="w">best friend</span><span class="cn">最好的朋友</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 2 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 32</small></div><div class="ptitle">Let&#x27;s Get Serious<i>认真起来</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>But Emmy knew that when the sun went down, monsters would return. &quot;Let&#x27;s <b class="vw">get serious</b>,&quot; she said. &quot;We don&#x27;t have any time to <b class="vw">waste</b>.&quot; &quot;What&#x27;s your plan?&quot; asked Birch. Emmy always had a plan.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>可是艾米知道，太阳一落下去，怪物就会回来。<br>“我们认真起来吧，”她说。<br>“我们可没时间可浪费。”<br>“你的计划是什么？”伯奇问。<br>艾米总有计划。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>But Emmy knew one thing. When the sun went down, the monsters would come back. &#x27;Let&#x27;s <b class="vw">get serious</b>,&#x27; she said. &#x27;We don&#x27;t have any time to <b class="vw">waste</b>.&#x27; &#x27;What&#x27;s your plan?&#x27; asked Birch. Emmy always had a plan. She smiled. A good one.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>可是艾米知道一件事。<br>太阳一落下去，怪物们就会回来。<br>‘我们认真起来吧。’她说。<br>‘我们可没时间可浪费。’<br>‘你的计划是什么？’伯奇问。<br>艾米总有计划。<br>她笑了。<br>一个好计划。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">get serious</span><span class="cn">认真起来</span></div><div class="vcard"><span class="w">waste</span><span class="cn">浪费</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 3 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 32</small></div><div class="ptitle">Mount Farview<i>远望山</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Today, we will <b class="vw">climb</b> to the very top of Mount Farview,&quot; said Emmy, &quot;and see what we can see!&quot; Birch gasped. Mount Farview was the tallest mountain around.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“今天，我们要爬到远望山的最顶上，”艾米说，“看看能看见什么！”<br>伯奇倒吸了一口气。<br>远望山是周围最高的山。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Today, we will <b class="vw">climb</b> to the very top of Mount Farview,&#x27; said Emmy. &#x27;And see what we can see!&#x27; Birch gasped. <b class="vw">Gasp</b>! Mount Farview was the tallest mountain around. It went way up. Up into the clouds.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘今天，我们要爬到远望山的最顶上。’艾米说。<br>‘看看能看见什么！’<br>伯奇倒吸了一口气。<br>呼——<br>远望山是周围最高的山。<br>它一直往上，往上。<br>高得伸进了云里。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">climb</span><span class="cn">攀登</span></div><div class="vcard"><span class="w">gasp</span><span class="cn">倒吸一口气</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 4 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 32</small></div><div class="ptitle">We Need Supplies<i>需要补给</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy and Birch both knew they would need <b class="vw">supplies</b> to travel so far. Byte barked loudly. He pointed his nose at an oak tree.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米和伯奇都知道，走这么远需要补给。<br>Byte 大声叫了起来。<br>它用鼻子朝一棵橡树指了指。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy and Birch both knew one thing. They would need <b class="vw">supplies</b> to travel so far. A long way needs a lot of supplies. Byte barked loudly. Woof, woof! He pointed his nose at an oak tree.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米和伯奇都知道一件事。<br>走这么远，他们需要补给。<br>路这么长，要带好多东西。<br>Byte 大声叫起来。<br>汪，汪！<br>它用鼻子朝一棵橡树指了指。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">supplies</span><span class="cn">补给</span></div><div class="vcard"><span class="w">point his nose</span><span class="cn">用鼻子指</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 5 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 32</small></div><div class="ptitle">Punch the Tree<i>打树</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Good idea, Byte,&quot; said Emmy. &quot;We should get wood right away.&quot; &quot;I&#x27;ll do it!&quot; said Birch. He punched the tree. The tree broke apart into blocks of wood.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“好主意，Byte，”艾米说。<br>“我们得马上弄木头。”<br>“我来！”伯奇说。<br>他朝树上打了一拳。<br>树裂成了几块木头。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Good idea, Byte,&#x27; said Emmy. &#x27;We need wood right away.&#x27; &#x27;I&#x27;ll do it!&#x27; said Birch. He punched the tree. POW! The tree broke apart. Blocks of wood fell. Clunk, clunk, clunk!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘好主意，Byte。’艾米说。<br>‘我们得马上弄木头。’<br>‘我来！’伯奇说。<br>他朝树上打了一拳。<br>砰！<br>树裂开了。<br>方块木头掉了下来。<br>咚，咚，咚！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">punch</span><span class="cn">用拳打</span></div><div class="vcard"><span class="w">break apart</span><span class="cn">裂开</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 6 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 32</small></div><div class="ptitle">Oak Planks<i>橡木木板</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>When they had enough <b class="vw">logs</b>, Emmy made oak <b class="vw">planks</b>. She used the planks to create a crafting table.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>等他们有了足够的原木，艾米做起了橡木木板。<br>她用木板做了一个合成台。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Soon they had enough <b class="vw">logs</b>. Emmy made oak <b class="vw">planks</b>. Craft, craft, craft. Then she used the planks to create a crafting table. Done!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>很快，他们就有了足够的原木。<br>艾米做起了橡木木板。<br>做呀，做呀，做呀。<br>然后她用木板做了一个合成台。<br>好啦！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">log</span><span class="cn">原木</span></div><div class="vcard"><span class="w">plank</span><span class="cn">木板</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 7 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 32</small></div><div class="ptitle">Make Tools<i>做工具</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Now we can make tools,&quot; Emmy said. &quot;We&#x27;ll craft a <b class="vw">shovel</b>, a <b class="vw">pickaxe</b> and a sword — maybe an axe.&quot; &quot;Make an extra pickaxe for me!&quot; said Birch.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“现在我们可以做工具了，”艾米说。<br>“我们做一把铲子、一把镐和一把剑——也许再来一把斧头。”<br>“给我多做一把镐！”伯奇说。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Now we can make tools,&#x27; Emmy said. &#x27;We&#x27;ll craft a <b class="vw">shovel</b>, a <b class="vw">pickaxe</b> and a sword. Maybe an axe, too.&#x27; &#x27;Make an extra pickaxe for me!&#x27; said Birch. &#x27;Extra?&#x27; Emmy laughed. Clink, clink! She got right to work.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘现在我们可以做工具了。’艾米说。<br>‘做一把铲子，一把镐，一把剑。’<br>‘也许再来一把斧头。’<br>‘给我多做一把镐！’伯奇说。<br>‘多做一把？’艾米笑了。<br>叮，叮！<br>她马上动起手来。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">shovel</span><span class="cn">铲子</span></div><div class="vcard"><span class="w">pickaxe</span><span class="cn">镐</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 8 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 32</small></div><div class="ptitle">Off to the Mountain<i>出发去山上</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Now that they had <b class="vw">wooden</b> tools, Emmy, Birch and Byte started walking <b class="vw">towards</b> the mountain.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>现在有了木制工具，艾米、伯奇和 Byte 动身朝大山走去。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Now they had <b class="vw">wooden</b> tools. Emmy, Birch and Byte started walking <b class="vw">towards</b> the mountain. Step, step, step. It was far away. Off they went.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>现在他们有了木制工具。<br>艾米、伯奇和 Byte 朝大山走去。<br>一步，一步，一步。<br>山还在很远的地方。<br>他们上路了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">wooden</span><span class="cn">木制的</span></div><div class="vcard"><span class="w">towards</span><span class="cn">朝、向</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 9 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 32</small></div><div class="ptitle">The Lurking Spider<i>潜伏的蜘蛛</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>They saw a spider lurking beneath a tree. Birch was ready for it, but the spider would not <b class="vw">attack</b> in daylight. It only watched them with its beady, red eyes.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他们看见一只蜘蛛潜伏在树下。<br>伯奇做好了准备，可是蜘蛛在白天不会攻击。<br>它只是用又小又亮的红眼睛看着他们。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They saw a spider. It was lurking beneath a tree. Birch was ready for it. He held his sword. But the spider would not <b class="vw">attack</b> in daylight. It only watched them. Beady, red eyes. Watch, watch.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他们看见一只蜘蛛。<br>它潜伏在树下。<br>伯奇做好了准备。<br>他握住了剑。<br>可是蜘蛛在白天不会攻击。<br>它只是看着他们。<br>小小的红眼睛。<br>盯着，盯着。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">lurk</span><span class="cn">潜伏</span></div><div class="vcard"><span class="w">attack</span><span class="cn">攻击</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 10 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 32</small></div><div class="ptitle">The Foot of the Mountain<i>山脚下</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Finally, they came to the end of the <b class="vw">plain</b>. They now stood at the foot of the mountain. The mountain was tall; Birch could not see the top. Byte howled — AWOOOO!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>终于，他们走到了平原的尽头。<br>现在他们站在山脚下。<br>山好高，伯奇看不见山顶。<br>Byte 仰头长嚎——嗷呜——！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Finally, they came to the end of the <b class="vw">plain</b>. Now they stood at the foot of the mountain. It was so tall! Birch looked up. He could not see the top. Byte howled — AWOOOO! The sound rolled across the grass.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>终于，他们走到了平原的尽头。<br>现在，他们站在山脚下。<br>山好高啊！<br>伯奇抬头看。<br>他看不见山顶。<br>Byte 仰头长嚎——嗷呜——！<br>声音在草地上滚了过去。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">plain</span><span class="cn">平原</span></div><div class="vcard"><span class="w">howl</span><span class="cn">长嚎</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 11 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 32</small></div><div class="ptitle">Gather More Supplies<i>再收集些补给</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;We should <b class="vw">gather</b> more supplies,&quot; said Emmy. She used her axe to knock apples out of an oak tree. Birch used his pickaxe to gather <b class="vw">cobblestone</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“我们应该多收集些补给，”艾米说。<br>她用斧头把苹果从一棵橡树上敲了下来。<br>伯奇用镐收集圆石。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;We need to <b class="vw">gather</b> more supplies,&#x27; said Emmy. She raised her axe. Knock, knock! Apples fell out of an oak tree. Thump, thump. Birch lifted his pickaxe. Clink, clink, clink! He gathered <b class="vw">cobblestone</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘我们得多收集些补给。’艾米说。<br>她举起斧头。<br>敲，敲！<br>苹果从橡树上掉下来。<br>咚，咚。<br>伯奇举起他的镐。<br>叮，叮，叮！<br>他收集起了圆石。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">gather</span><span class="cn">收集</span></div><div class="vcard"><span class="w">cobblestone</span><span class="cn">圆石</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 12 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 32</small></div><div class="ptitle">Shattered!<i>断了！</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Without warning, Birch&#x27;s pickaxe broke! The wooden tool shattered against the <b class="vw">hard</b> stone mountain.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>毫无征兆地，伯奇的镐断了！<br>木工具撞在坚硬的石头山上，碎了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Without warning, crack! Birch&#x27;s pickaxe broke. The wooden tool shattered against the <b class="vw">hard</b> stone mountain. Snap! Splinters flew.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>毫无征兆地，咔嚓！<br>伯奇的镐断了。<br>木工具撞在坚硬的石头山上，碎了。<br>啪！<br>木屑飞了出去。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">shatter</span><span class="cn">碎裂</span></div><div class="vcard"><span class="w">hard</span><span class="cn">坚硬的</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 13 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 32</small></div><div class="ptitle">Don&#x27;t Be Sad<i>别难过</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Don&#x27;t be <b class="vw">sad</b>, Birch,&quot; said Emmy. &quot;I can use my crafting table to <b class="vw">make</b> a new pickaxe for you.&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“别难过，伯奇，”艾米说。<br>“我可以用我的合成台给你做一把新镐。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Don&#x27;t be <b class="vw">sad</b>, Birch,&#x27; said Emmy. &#x27;I can use my crafting table. I will <b class="vw">make</b> a new pickaxe for you.&#x27; Birch sniffed. &#x27;A new one?&#x27; he asked. &#x27;A new one,&#x27; said Emmy.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘别难过，伯奇。’艾米说。<br>‘我可以用我的合成台。’<br>‘我给你做一把新镐。’<br>伯奇抽了抽鼻子。<br>‘新的？’他问。<br>‘新的。’艾米说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sad</span><span class="cn">难过</span></div><div class="vcard"><span class="w">make</span><span class="cn">制作</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 14 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">15<small>/ 32</small></div><div class="ptitle">A Stone Pickaxe<i>石镐</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Now Birch had a pickaxe made of stone. It was <b class="vw">stronger</b> than his wooden one. &quot;Thanks, Emmy!&quot; said Birch, and he smiled.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>现在伯奇有了一把石头做的镐。<br>它比原来那把木镐结实。<br>“谢谢你，艾米！”伯奇说，他笑了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Now Birch had a pickaxe made of stone. It was <b class="vw">stronger</b> than his wooden one. Much stronger. &#x27;Thanks, Emmy!&#x27; said Birch. He smiled. A big <b class="vw">smile</b>. Tap, tap!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>现在伯奇有了一把石头做的镐。<br>它比原来那把木镐结实多了。<br>结实得多。<br>‘谢谢你，艾米！’伯奇说。<br>他笑了。<br>笑得很开心。<br>敲，敲！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">stronger</span><span class="cn">更结实的</span></div><div class="vcard"><span class="w">smile</span><span class="cn">微笑</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 15 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">16<small>/ 32</small></div><div class="ptitle">Time to Build a Shelter<i>该搭庇护所了</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Together, the friends climbed the mountain until the sun was low in the sky. &quot;<b class="vw">Soon</b> it will be night,&quot; said Emmy. &quot;We should stop and build a <b class="vw">shelter</b> — before the monsters come.&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>朋友们一起往山上爬，一直爬到太阳低低地挂在天边。<br>“很快就天黑了，”艾米说。<br>“我们得停下来搭一个庇护所——赶在怪物来之前。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Together, the friends climbed the mountain. The sun sank low in the sky. &#x27;<b class="vw">Soon</b> it will be night,&#x27; said Emmy. &#x27;We need to stop and build a <b class="vw">shelter</b>. Before the monsters come.&#x27; Birch nodded. Byte looked up. Up, up, up they went.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>大家一起往山上爬。<br>太阳落到天边，低低的。<br>‘很快就天黑了。’艾米说。<br>‘我们得停下来，搭一个庇护所。’<br>‘赶在怪物出来之前。’<br>伯奇点点头。<br>Byte 抬起头来。<br>他们往上走，往上走，往上走。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">shelter</span><span class="cn">庇护所</span></div><div class="vcard"><span class="w">soon</span><span class="cn">很快</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 16 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-17.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">17<small>/ 32</small></div><div class="ptitle">Teamwork<i>一起干活</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>They worked as a team. While Birch mined more cobblestone, Emmy began stacking blocks to make the walls of a house. Byte was no help. He just chased a chicken.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他们分工合作。<br>伯奇挖更多的圆石，艾米则开始把方块叠起来，搭一座房子的墙。<br>Byte 可帮不上忙。<br>它只顾着追一只鸡。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They worked as a team. Birch mined more cobblestone. Clink, clink! Emmy stacked blocks. One, two, three. She began to make the walls of a house. Byte was no help. He just chased a chicken. Flap, flap! Cluck, cluck!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他们一起干活。<br>伯奇挖更多的圆石。<br>叮，叮！<br>艾米把方块叠起来。<br>一，二，三。<br>她开始搭一座房子的墙。<br>Byte 可帮不上忙。<br>它只顾着追一只鸡。<br>扑啦，扑啦！<br>咯咯，咯咯！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">stack</span><span class="cn">堆叠</span></div><div class="vcard"><span class="w">chase</span><span class="cn">追</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 17 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-18.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">18<small>/ 32</small></div><div class="ptitle">THUNK!<i>咚！</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Suddenly, an <b class="vw">arrow</b> whizzed through the air. It landed by Emmy&#x27;s foot — THUNK! It was too late to finish the house!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>突然，一支箭嗖地从空中飞过。<br>它落在艾米的脚边——咚！<br>房子来不及盖好了！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Suddenly, something whizzed through the air. An <b class="vw">arrow</b>! It landed by Emmy&#x27;s foot. THUNK! The arrow stuck in the grass. It was too late to finish the house!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>突然，有个东西嗖地从空中飞过。<br>是一支箭！<br>它落在艾米的脚边。<br>咚！<br>箭扎进了草里。<br>房子来不及盖好了！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">whizz</span><span class="cn">嗖地飞过</span></div><div class="vcard"><span class="w">arrow</span><span class="cn">箭</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 18 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-19.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">19<small>/ 32</small></div><div class="ptitle">It&#x27;s a Skeleton!<i>是骷髅！</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;It&#x27;s a <b class="vw">skeleton</b>!&quot; cried Birch. He raised his pickaxe. He was not going to let a hostile mob <b class="vw">shoot</b> arrows at his friend!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“是骷髅！”伯奇大喊。<br>他举起了镐。<br>他绝不会让一只敌对生物朝他的朋友射箭！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;It&#x27;s a <b class="vw">skeleton</b>!&#x27; cried Birch. He raised his pickaxe high. &#x27;Not my friend!&#x27; he shouted. He was not going to let a hostile mob <b class="vw">shoot</b> arrows at Emmy!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘是骷髅！’伯奇大喊。<br>他把镐高高举起来。<br>‘不许碰我的朋友！’他喊。<br>他绝不会让一只敌对生物朝艾米射箭！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">skeleton</span><span class="cn">骷髅</span></div><div class="vcard"><span class="w">shoot</span><span class="cn">射（箭）</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 19 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-20.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">20<small>/ 32</small></div><div class="ptitle">Charge!<i>冲上去！</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch charged at the skeleton, and Byte dashed after him! Emmy pulled out her sword.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇朝骷髅冲了过去，Byte 紧跟在他后面猛冲！<br>艾米抽出了她的剑。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch charged at the skeleton! &#x27;Come on, Byte!&#x27; Byte dashed after him, paws flying. Emmy pulled out her sword. Shing! She ran too.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇朝骷髅冲了过去！<br>‘上，Byte！’<br>Byte 紧跟在他后面猛冲，四只爪子飞快。<br>艾米抽出了她的剑。<br>锵！<br>她也跑了上去。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">charge</span><span class="cn">冲向</span></div><div class="vcard"><span class="w">dash</span><span class="cn">猛冲</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 20 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-21.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">21<small>/ 32</small></div><div class="ptitle">Byte Bites Back Byte<i>咬住了它</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The skeleton reached for another arrow, but Byte bit him on the leg! The skeleton wobbled as it tried to aim.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>骷髅伸手去拿另一支箭，可是 Byte 一口咬住了它的腿！<br>骷髅摇晃着，想瞄准。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The skeleton reached for another arrow. But Byte bit him on the leg! Chomp! The skeleton wobbled. It tried to aim. <b class="vw">Wobble</b>, wobble. Its arrow went wide.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>骷髅伸手去拿另一支箭。<br>可是 Byte 一口咬住了它的腿！<br>咔哧！<br>骷髅摇晃起来。<br>它想瞄准。<br>晃呀晃。<br>那一箭射偏了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">bite</span><span class="cn">咬</span></div><div class="vcard"><span class="w">wobble</span><span class="cn">摇晃</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 21 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-22.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">22<small>/ 32</small></div><div class="ptitle">The Final Blow<i>最后一击</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch hit it with a <b class="vw">swing</b> of his pickaxe! And Emmy delivered the final blow to the mob.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇挥起镐，一下打在它身上！<br>然后艾米补上了最后一击。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch hit it with a <b class="vw">swing</b> of his pickaxe! Whack! The skeleton staggered. Then Emmy delivered the final blow. Thump! The mob puffed into smoke.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇挥起镐，一下打在它身上！<br>啪！<br>骷髅踉跄了一下。<br>然后艾米补上了最后一击。<br>咚！<br>那只生物噗地变成了一团烟。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">swing</span><span class="cn">挥动</span></div><div class="vcard"><span class="w">stagger</span><span class="cn">踉跄</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 22 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-23.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">23<small>/ 32</small></div><div class="ptitle">Nowhere to Hide<i>没处躲了</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Good job!&quot; said Emmy. &quot;But now there will be more <b class="vw">monsters</b>. And we have <b class="vw">nowhere to hide</b>.&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“干得好！”艾米说。<br>“可是现在会有更多的怪物。”<br>“而我们没地方躲了。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Good job!&#x27; said Emmy. &#x27;But now there will be more <b class="vw">monsters</b>. More and more. And we have <b class="vw">nowhere to hide</b>.&#x27; Birch gripped his pickaxe. Byte growled.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘干得好！’艾米说。<br>‘可是现在会有更多的怪物。’<br>‘越来越多。’<br>‘而我们没地方躲了。’<br>伯奇握紧了镐。<br>Byte 低声呜呜叫。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">monster</span><span class="cn">怪物</span></div><div class="vcard"><span class="w">nowhere to hide</span><span class="cn">没地方躲</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 23 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-24.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">24<small>/ 32</small></div><div class="ptitle">We Can Take Them<i>我们能打赢</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;We can take them,&quot; Birch said. &quot;Fighting monsters is <b class="vw">scary</b> — and <b class="vw">fun</b>!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“我们能打赢它们，”伯奇说。<br>“打怪物又吓人——又好玩！”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;We can take them,&#x27; Birch said. &#x27;Fighting monsters is <b class="vw">scary</b>. And <b class="vw">fun</b>!&#x27; He grinned. Emmy grinned back.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘我们能打赢它们。’伯奇说。<br>‘打怪物又吓人——又好玩！’<br>他咧嘴笑了。<br>艾米也咧嘴笑了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">scary</span><span class="cn">吓人的</span></div><div class="vcard"><span class="w">fun</span><span class="cn">有趣</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 24 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-25.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">25<small>/ 32</small></div><div class="ptitle">A Long Night<i>漫长的一夜</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The night was long, and the path up the mountain was <b class="vw">dangerous</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>夜很长，上山的路很危险。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The night was long. The path up the mountain was <b class="vw">steep</b>. <b class="vw">Dangerous</b>, too. Step, step — careful now.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>夜很长。<br>上山的路又陡又险。<br>一步一步——小心点。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">dangerous</span><span class="cn">危险的</span></div><div class="vcard"><span class="w">steep</span><span class="cn">陡峭的</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 25 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-26.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">26<small>/ 32</small></div><div class="ptitle">Fighting All Night<i>打了一整夜</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy, Birch and Byte fought all the <b class="vw">zombies</b>, skeletons and creepers that spawned in their path.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米、伯奇和 Byte 打退了所有在他们路上生成的僵尸、骷髅和苦力怕。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They fought all night. <b class="vw">Zombies</b> groaned. MOAN. Skeletons rattled. Creepers hissed. Sssss! Emmy, Birch and Byte fought them all. Every one that spawned in their path.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他们打了一整夜。<br>僵尸哼叫着。<br>呜——<br>骷髅咔咔响。<br>苦力怕嘶嘶叫。<br>嘶——！<br>艾米、伯奇和 Byte 把它们全打败了。<br>每一只拦路的怪物。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">spawn</span><span class="cn">生成、出现</span></div><div class="vcard"><span class="w">zombie</span><span class="cn">僵尸</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 26 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-27.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">27<small>/ 32</small></div><div class="ptitle">The Sun Rises<i>太阳升起来了</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>When the sun rose, the final zombie <b class="vw">burst into flames</b>! Now they could finish their <b class="vw">journey</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>太阳升起来的时候，最后一只僵尸燃烧起来！<br>现在他们可以走完这段旅程了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>When the sun rose, the last zombie <b class="vw">burst into flames</b>! Whoosh! It burned. Bright orange. Then it was gone. Now they could finish their <b class="vw">journey</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>太阳升起来了，最后一只僵尸燃烧起来！<br>呼——！<br>它烧着了。<br>亮亮的橙色。<br>然后它没了。<br>现在他们可以走完这段旅程了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">burst into flames</span><span class="cn">燃烧起来</span></div><div class="vcard"><span class="w">journey</span><span class="cn">旅程</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 27 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-28.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">28<small>/ 32</small></div><div class="ptitle">We Made It!<i>我们上来了！</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;We made it,&quot; said Emmy. They stepped onto the snowy <b class="vw">peak</b> of the mountain.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“我们上来了，”艾米说。<br>他们踏上了积雪的山顶。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;We made it,&#x27; said Emmy. They stepped onto the snowy <b class="vw">peak</b>. White snow. Cold wind. &#x27;We made it!&#x27; Birch shouted.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘我们上来了。’艾米说。<br>他们踏上了积着雪的山顶。<br>白白的雪。<br>冷冷的风。<br>‘我们上来了！’伯奇大喊。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">make it</span><span class="cn">成功到达</span></div><div class="vcard"><span class="w">peak</span><span class="cn">山顶</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 28 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-29.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">29<small>/ 32</small></div><div class="ptitle">What a View!<i>好美的风景！</i></div><div class="bname">SURVIVAL MODE!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy and Birch could see a <b class="vw">desert</b>, a <b class="vw">swamp</b>, a forest and an ocean. The Overworld was a big place, and their adventures were just beginning.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米和伯奇能看见沙漠、沼泽、森林和海洋。<br>主世界是个很大的地方，而他们的冒险才刚刚开始。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy and Birch looked around. They could see a <b class="vw">desert</b>, a <b class="vw">swamp</b>, a forest and an ocean. So many places! The Overworld was a big place. And their adventures were just beginning.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米和伯奇往四周看。<br>他们看见了沙漠、沼泽、森林和海洋。<br>这么多地方！<br>主世界真大呀。<br>而他们的冒险才刚刚开始。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">desert</span><span class="cn">沙漠</span></div><div class="vcard"><span class="w">swamp</span><span class="cn">沼泽</span></div></div></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>第 29 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist c3">
+<div class="gitem"><b>arrow</b> <i>箭</i> <s>p.18</s></div>
+<div class="gitem"><b>attack</b> <i>攻击</i> <s>p.10</s></div>
+<div class="gitem"><b>best friend</b> <i>最好的朋友</i> <s>p.2</s></div>
+<div class="gitem"><b>bite</b> <i>咬</i> <s>p.21</s></div>
+<div class="gitem"><b>blink</b> <i>眨眼</i> <s>p.1</s></div>
+<div class="gitem"><b>break apart</b> <i>裂开</i> <s>p.6</s></div>
+<div class="gitem"><b>burst into flames</b> <i>燃烧起来</i> <s>p.27</s></div>
+<div class="gitem"><b>charge</b> <i>冲向</i> <s>p.20</s></div>
+<div class="gitem"><b>chase</b> <i>追</i> <s>p.17</s></div>
+<div class="gitem"><b>climb</b> <i>攀登</i> <s>p.4</s></div>
+<div class="gitem"><b>cobblestone</b> <i>圆石</i> <s>p.12</s></div>
+<div class="gitem"><b>dangerous</b> <i>危险的</i> <s>p.25</s></div>
+<div class="gitem"><b>dash</b> <i>猛冲</i> <s>p.20</s></div>
+<div class="gitem"><b>desert</b> <i>沙漠</i> <s>p.29</s></div>
+<div class="gitem"><b>fun</b> <i>有趣</i> <s>p.24</s></div>
+<div class="gitem"><b>gasp</b> <i>倒吸一口气</i> <s>p.4</s></div>
+<div class="gitem"><b>gather</b> <i>收集</i> <s>p.12</s></div>
+<div class="gitem"><b>get serious</b> <i>认真起来</i> <s>p.3</s></div>
+<div class="gitem"><b>graze</b> <i>吃草</i> <s>p.1</s></div>
+<div class="gitem"><b>hard</b> <i>坚硬的</i> <s>p.13</s></div>
+<div class="gitem"><b>howl</b> <i>长嚎</i> <s>p.11</s></div>
+<div class="gitem"><b>journey</b> <i>旅程</i> <s>p.27</s></div>
+<div class="gitem"><b>log</b> <i>原木</i> <s>p.7</s></div>
+<div class="gitem"><b>lurk</b> <i>潜伏</i> <s>p.10</s></div>
+<div class="gitem"><b>make</b> <i>制作</i> <s>p.14</s></div>
+<div class="gitem"><b>make it</b> <i>成功到达</i> <s>p.28</s></div>
+<div class="gitem"><b>monster</b> <i>怪物</i> <s>p.23</s></div>
+<div class="gitem"><b>nowhere to hide</b> <i>没地方躲</i> <s>p.23</s></div>
+<div class="gitem"><b>peak</b> <i>山顶</i> <s>p.28</s></div>
+<div class="gitem"><b>pickaxe</b> <i>镐</i> <s>p.8</s></div>
+<div class="gitem"><b>plain</b> <i>平原</i> <s>p.11</s></div>
+<div class="gitem"><b>plank</b> <i>木板</i> <s>p.7</s></div>
+<div class="gitem"><b>point his nose</b> <i>用鼻子指</i> <s>p.5</s></div>
+<div class="gitem"><b>punch</b> <i>用拳打</i> <s>p.6</s></div>
+<div class="gitem"><b>sad</b> <i>难过</i> <s>p.14</s></div>
+<div class="gitem"><b>scary</b> <i>吓人的</i> <s>p.24</s></div>
+<div class="gitem"><b>shatter</b> <i>碎裂</i> <s>p.13</s></div>
+<div class="gitem"><b>shelter</b> <i>庇护所</i> <s>p.16</s></div>
+<div class="gitem"><b>shoot</b> <i>射（箭）</i> <s>p.19</s></div>
+<div class="gitem"><b>shovel</b> <i>铲子</i> <s>p.8</s></div>
+<div class="gitem"><b>skeleton</b> <i>骷髅</i> <s>p.19</s></div>
+<div class="gitem"><b>smile</b> <i>微笑</i> <s>p.15</s></div>
+<div class="gitem"><b>soon</b> <i>很快</i> <s>p.16</s></div>
+<div class="gitem"><b>spawn</b> <i>生成、出现</i> <s>p.26</s></div>
+<div class="gitem"><b>stack</b> <i>堆叠</i> <s>p.17</s></div>
+<div class="gitem"><b>stagger</b> <i>踉跄</i> <s>p.22</s></div>
+<div class="gitem"><b>steep</b> <i>陡峭的</i> <s>p.25</s></div>
+<div class="gitem"><b>stronger</b> <i>更结实的</i> <s>p.15</s></div>
+<div class="gitem"><b>sunflower</b> <i>向日葵</i> <s>p.2</s></div>
+<div class="gitem"><b>supplies</b> <i>补给</i> <s>p.5</s></div>
+<div class="gitem"><b>swamp</b> <i>沼泽</i> <s>p.29</s></div>
+<div class="gitem"><b>swing</b> <i>挥动</i> <s>p.22</s></div>
+<div class="gitem"><b>towards</b> <i>朝、向</i> <s>p.9</s></div>
+<div class="gitem"><b>waste</b> <i>浪费</i> <s>p.3</s></div>
+<div class="gitem"><b>whizz</b> <i>嗖地飞过</i> <s>p.18</s></div>
+<div class="gitem"><b>wobble</b> <i>摇晃</i> <s>p.21</s></div>
+<div class="gitem"><b>wooden</b> <i>木制的</i> <s>p.9</s></div>
+<div class="gitem"><b>zombie</b> <i>僵尸</i> <s>p.26</s></div>
+</div>
+<div class="foot"><span>Survival Mode!</span><span>生词表 · 共 58 词</span></div>
+</div></div>
+<div class="sheet back">
+<div class="bk">
+<div class="sig">生存模式 · Scholastic · Minecraft Young Readers · 家庭学习使用</div>
+</div></div>
+</body></html>

@@ -1,0 +1,698 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Dragon Who Waited · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#a63a2e;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+/* 整版页页码角标（保持页码连续，不干扰画面） */
+.sheet.plate .plate-no{position:absolute;right:4mm;bottom:3.5mm;z-index:2;
+  font-size:8pt;color:#6f667c;background:rgba(255,255,255,.78);border-radius:99mm;
+  padding:.5mm 2.6mm;letter-spacing:.4pt}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+
+/* t4 密集档：超长文本页（版权页 / 清单页） */
+.t4 .orig p{font-size:13pt;line-height:1.30}
+.t4 .blk .cn{font-size:10pt;line-height:1.48}
+.t4 .enr p{font-size:10pt;line-height:1.38}
+.t4 .enr .cn{font-size:9.5pt;line-height:1.48}
+.t4 .blk .lab{font-size:6.6pt;margin-bottom:1mm}
+.t4 .blocks{padding:2.4mm 0 1.6mm;gap:2mm}
+.t4 .orig,.t4 .enr,.t4 .blk.cn{padding:2mm 3.4mm 2.4mm}
+.t4 .vcard{padding:1.5mm 3mm;min-height:8.6mm}
+
+/* t5 极密档：超长清单页 */
+.t5 .orig p{font-size:12pt;line-height:1.28}
+.t5 .blk .cn{font-size:9.5pt;line-height:1.45}
+.t5 .enr p{font-size:9.5pt;line-height:1.35}
+.t5 .enr .cn{font-size:9pt;line-height:1.45}
+.t5 .blk .lab{font-size:6.4pt;margin-bottom:.8mm}
+.t5 .blocks{padding:2mm 0 1.4mm;gap:1.8mm}
+.t5 .orig,.t5 .enr,.t5 .blk.cn{padding:1.8mm 3.2mm 2.2mm}
+.t5 .vcard{padding:1.4mm 2.8mm;min-height:8.2mm}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">THE DRAGON WHO WAITED</div>
+<div class="cv-t">The Dragon Who Waited</div>
+<div class="cv-zh">守岛的龙</div>
+<div class="cv-sub">Minecraft 英文绘本 · 本版原创番外（末影龙视角） · 原文 + 扩写 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-au">Scholastic · Minecraft Young Readers</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-01.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 32</small></div><div class="ptitle">I Am the Dragon<i>我是那条龙</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I am the <b class="vw">dragon</b>. I have been on this <b class="vw">island</b> for a very long time.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我是那条龙。<br>我在这座岛上已经待了很久很久。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I am the <b class="vw">dragon</b>. This is my <b class="vw">island</b>. I have been here a very long time. Years and years. Maybe more.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我是那条龙。<br>这是我的岛。<br>我在这儿待了很久很久。<br>一年又一年。<br>也许更久。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">dragon</span><span class="cn">龙</span></div><div class="vcard"><span class="w">island</span><span class="cn">岛</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 1 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-02.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 32</small></div><div class="ptitle">My One Job<i>我只有一件工作</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>My job is only one thing. I <b class="vw">guard</b> this island.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我的工作只有一件事。<br>我守护这座岛。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>My job is only one thing. Just one. I <b class="vw">guard</b> this island. That is all.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我的工作只有一件事。<br>就一件。<br>我守护这座岛。<br>就这些。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">guard</span><span class="cn">守护</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 2 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 32</small></div><div class="ptitle">One Circle a Day<i>每天绕一圈</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Every day I fly one <b class="vw">circle</b> of the island. One, no more.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>每天，我绕着岛飞一圈。<br>一圈，不多飞。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Every day I fly one <b class="vw">circle</b> of the island. One circle. No more. Round and round. Then I <b class="vw">land</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>每天，我绕着岛飞一圈。<br>一圈。<br>不多飞。<br>一圈又一圈。<br>然后我落下。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">circle</span><span class="cn">一圈</span></div><div class="vcard"><span class="w">land</span><span class="cn">降落、落下</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 3 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 32</small></div><div class="ptitle">My Lights<i>我的灯</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>There are lights on the <b class="vw">pillars</b>. While they <b class="vw">glow</b>, I am strong.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>柱子上有灯。<br>只要它们亮着，我就强大。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>There are lights on the <b class="vw">pillars</b>. Tall lights. Bright lights. While they <b class="vw">glow</b>, I am strong. Very strong.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>柱子上有灯。<br>高高的灯。<br>亮亮的灯。<br>只要它们亮着，我就强大。<br>非常强大。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">pillar</span><span class="cn">柱子</span></div><div class="vcard"><span class="w">glow</span><span class="cn">发光</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 4 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 32</small></div><div class="ptitle">The Endermen<i>末影人</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Endermen live here too. They walk around. They do not talk much.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>末影人也住在这儿。<br>它们走来走去。<br>它们话不多。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Endermen live here too. They walk around. Tall and thin. They do not talk much. They <b class="vw">hum</b> a little.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>末影人也住在这儿。<br>它们走来走去。<br>又高又瘦。<br>它们话不多。<br>只是轻轻哼两声。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">enderman</span><span class="cn">末影人</span></div><div class="vcard"><span class="w">hum</span><span class="cn">轻声哼、低鸣</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 5 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 32</small></div><div class="ptitle">What They Think<i>他们以为的事</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>They think I am collecting <b class="vw">end stone</b>. I am not, really. But I have not said.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>它们以为我在收集末地石。<br>其实我没有。<br>只是我没说。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They think I am collecting <b class="vw">end stone</b>. They bring it to me. I am not, really. But I have not said.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>它们以为我在收集末地石。<br>它们把石头搬来给我。<br>其实我没有。<br>只是我没说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">collect</span><span class="cn">收集</span></div><div class="vcard"><span class="w">end stone</span><span class="cn">末地石</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 6 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 32</small></div><div class="ptitle">A Neat Row<i>码成一排</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>So I <b class="vw">arrange</b> the blocks they bring into a <b class="vw">neat</b> row. It makes them happy.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>所以它们搬来的方块，我码成整齐的一排。<br>这样它们就高兴。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>So I <b class="vw">arrange</b> the blocks they bring into a <b class="vw">neat</b> row. Line, line, line. Perfect. It makes them happy.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>所以它们搬来的方块，我码成整齐的一排。<br>一排，一排，一排。<br>整整齐齐。<br>这样它们就高兴。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">arrange</span><span class="cn">摆放、码好</span></div><div class="vcard"><span class="w">neat</span><span class="cn">整齐的</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 7 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 32</small></div><div class="ptitle">I Sit on the Portal<i>我坐在传送门上</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>In the <b class="vw">evenings</b> I sit on the <b class="vw">portal</b> and look at the sky. I am waiting.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>傍晚，我坐在传送门上，望着天空。<br>我在等。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>In the <b class="vw">evenings</b> I sit on the <b class="vw">portal</b>. I look up at the sky. Purple sky. Quiet sky. I am waiting. Every evening.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>傍晚，我坐在传送门上。<br>我抬头看天。<br>紫色的天。<br>安静的天。<br>我在等。<br>每个傍晚都等。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">evening</span><span class="cn">傍晚</span></div><div class="vcard"><span class="w">portal</span><span class="cn">传送门</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 8 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 32</small></div><div class="ptitle">A Voice Once Told Me<i>曾经有个声音</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>A long time ago, a <b class="vw">voice</b> told me something. I have never forgotten it.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>很久以前，有个声音告诉过我一句话。<br>我从来没有忘记过。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>A long time ago, a <b class="vw">voice</b> told me something. Soft and low. I have never forgotten it.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>很久以前，有个声音告诉过我一句话。<br>轻轻的，低低的。<br>我从来没有忘记过。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">voice</span><span class="cn">声音</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 9 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 32</small></div><div class="ptitle">Not Forever<i>不是永远的</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>It said: this job is not <b class="vw">forever</b>. Someone will come for you.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>它说：这份工作不是永远的。<br>会有人来找你的。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>It said: this job is not <b class="vw">forever</b>. Someone will come for you. One day. Someone will come.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>它说：这份工作不是永远的。<br>会有人来找你的。<br>总有一天。<br>会有人来的。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">forever</span><span class="cn">永远</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 10 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 32</small></div><div class="ptitle">So I Wait<i>所以我等</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>So I <b class="vw">wait</b>. Every day. Every year. Every evening on the portal.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>所以我等。<br>每一天。<br>每一年。<br>每个傍晚，坐在传送门上。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>So I <b class="vw">wait</b>. Every day. Every year. Every evening on the portal. <b class="vw">Patient</b>. Still. I am good at waiting.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>所以我等。<br>每一天。<br>每一年。<br>每个傍晚，坐在传送门上。<br>耐心地。<br>静静地。<br>我很会等。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">wait</span><span class="cn">等</span></div><div class="vcard"><span class="w">patient</span><span class="cn">有耐心的</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 11 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 32</small></div><div class="ptitle">Long Enough to Count<i>久到开始数数</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I have waited long enough to <b class="vw">count</b> things. I counted all the <b class="vw">stone</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我等得太久，都开始数东西了。<br>我把石头全数了一遍。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I have waited long enough to <b class="vw">count</b> things. I counted all the <b class="vw">stone</b>. Then I counted the stars. Twice.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我等得太久，都开始数东西了。<br>我把石头全数了一遍。<br>然后我数星星。<br>数了两遍。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">count</span><span class="cn">数</span></div><div class="vcard"><span class="w">stone</span><span class="cn">石头</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 12 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 32</small></div><div class="ptitle">I Know Their Walks<i>我认得他们走路的样子</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I know the way every enderman walks. I have watched them that long.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>每个末影人走路的样子我都认得。<br>我看得太久了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I know the way every enderman walks. Left, right. <b class="vw">Drag</b>, <b class="vw">step</b>. I have watched them that long. Every one.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>每个末影人走路的样子我都认得。<br>左脚，右脚。<br>拖着，迈一步。<br>我看得太久了。<br>每一个都认得。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">drag</span><span class="cn">拖着（脚）</span></div><div class="vcard"><span class="w">step</span><span class="cn">迈步</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 13 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 32</small></div><div class="ptitle">Is It a Memory?<i>那是记忆吗</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Sometimes I am not <b class="vw">sure</b> the voice was ever really there. Maybe I said it myself.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>有时候，我不太确定那个声音真的存在过。<br>也许是我自己说的。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Sometimes I am not <b class="vw">sure</b>. Was the voice ever really there? Maybe it was the <b class="vw">wind</b>. Maybe I said it myself. Maybe.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>有时候，我不太确定。<br>那个声音真的存在过吗？<br>也许那只是风。<br>也许是我自己说的。<br>也许吧。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sure</span><span class="cn">确定</span></div><div class="vcard"><span class="w">wind</span><span class="cn">风</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 14 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">15<small>/ 32</small></div><div class="ptitle">But I Wait Anyway<i>但我还是在等</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>But I wait <b class="vw">anyway</b>. I do not know what else to do with this island.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>可我还是等。<br>我不知道这座岛还能拿来做什么。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>But I wait <b class="vw">anyway</b>. I do not know what else to do with this island. So I wait.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>可我还是等。<br>我不知道这座岛还能拿来做什么。<br>所以我等。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">anyway</span><span class="cn">仍然、还是</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 15 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">16<small>/ 32</small></div><div class="ptitle">Then the Light Came<i>然后光来了</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Then one evening the portal began to glow. It had never glowed before.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>然后，有一天傍晚，传送门开始发光了。<br>它以前从来没亮过。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then one evening the portal began to glow. <b class="vw">Pink</b> and bright. It had never glowed before. Not once.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>然后，有一天傍晚，传送门开始发光了。<br>粉粉的，亮亮的。<br>它以前从来没亮过。<br>一次也没有。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">pink</span><span class="cn">粉红色的</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 16 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-17.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">17<small>/ 32</small></div><div class="ptitle">A Circle of Light<i>一圈又一圈</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The light went round and round. <b class="vw">Faster</b> and faster. I stood very still.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>光转了一圈又一圈。<br>越来越快。<br>我站着一动不动。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The light went round and round. <b class="vw">Faster</b> and faster. Whoosh, whoosh. I stood very still. My <b class="vw">heart</b> went thump.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>光转了一圈又一圈。<br>越来越快。<br>呼，呼。<br>我站着一动不动。<br>我的心怦怦跳。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">faster</span><span class="cn">更快</span></div><div class="vcard"><span class="w">heart</span><span class="cn">心</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 17 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-18.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">18<small>/ 32</small></div><div class="ptitle">Someone Came Out<i>有人走出来了</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Someone came out of the light. Small. <b class="vw">Square</b>. Much smaller than me.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>有个人从光里走了出来。<br>小小的。<br>方方的。<br>比我小多了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Someone came out of the light. Small. <b class="vw">Square</b>. Much smaller than me. A <b class="vw">tiny</b> little figure.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>有个人从光里走了出来。<br>小小的。<br>方方的。<br>比我小多了。<br>一个小小的身影。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">square</span><span class="cn">方方的</span></div><div class="vcard"><span class="w">tiny</span><span class="cn">小小的</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 18 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-19.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">19<small>/ 32</small></div><div class="ptitle">We Looked at Each Other<i>我们对看了很久</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>It stood still and looked at me for a long time. I looked back.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>它一动不动地站着，看了我很久。<br>我也看着它。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>It stood <b class="vw">perfectly</b> still. It looked at me for a long time. A very long time. I looked back.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>它一动不动地站着。<br>它看了我很久。<br>很久很久。<br>我也看着它。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">blink</span><span class="cn">眨眼</span></div><div class="vcard"><span class="w">perfectly</span><span class="cn">完全地、一动不动地</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 19 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-20.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">20<small>/ 32</small></div><div class="ptitle">It Put Down a Box<i>它放下一个箱子</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Then it did something <b class="vw">strange</b>. It took out a <b class="vw">box</b> and put its things inside.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>然后它做了一件奇怪的事。<br>它拿出一个箱子，把它的东西放了进去。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then it did something <b class="vw">strange</b>. It took out a <b class="vw">box</b>. It put its things inside. Everything it had. All in the box.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>然后它做了一件奇怪的事。<br>它拿出一个箱子。<br>把它带的东西都放了进去。<br>它的全部家当。<br>全放进箱子里。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">strange</span><span class="cn">奇怪的</span></div><div class="vcard"><span class="w">box</span><span class="cn">箱子</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 20 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-21.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">21<small>/ 32</small></div><div class="ptitle">It Started to Build<i>它开始往上搭</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Then it began to <b class="vw">build</b>. One block, then another, higher and higher.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>然后它开始往上搭。<br>一块方块，又一块，越搭越高。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then it began to <b class="vw">build</b>. One block. Then another. <b class="vw">Straight</b> up. Higher and higher. Up, up, up.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>然后它开始往上搭。<br>一块方块。<br>又一块。<br>直直往上。<br>越搭越高。<br>上，上，上。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">build</span><span class="cn">建造</span></div><div class="vcard"><span class="w">straight</span><span class="cn">直直地</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 21 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-22.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">22<small>/ 32</small></div><div class="ptitle">It Went for My Lights<i>它朝我的灯去了</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>It was going for my lights. I called out. It was the first time I had ever called.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>它朝我的灯去了。<br>我大声喊了出来。<br>这是我第一次出声喊。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>It was going for my lights. My lights! I called out. A loud <b class="vw">roar</b>. It was the first time I had ever called.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>它朝我的灯去了。<br>我的灯！<br>我大声喊了出来。<br>一声大吼。<br>这是我第一次出声喊。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">strength</span><span class="cn">力量</span></div><div class="vcard"><span class="w">roar</span><span class="cn">吼声</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 22 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-23.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">23<small>/ 32</small></div><div class="ptitle">One Light Went Out<i>一盏灯灭了</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>It broke one of my lights. I felt something in me go <b class="vw">thin</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>它打碎了我的一盏灯。<br>我觉得身体里有一样东西变薄了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>It broke one of my lights. <b class="vw">Crack</b>! I felt something in me go <b class="vw">thin</b>. Thinner. Thinner still.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>它打碎了我的一盏灯。<br>咔嚓！<br>我觉得身体里有一样东西变薄了。<br>更薄了。<br>越来越薄。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">crack</span><span class="cn">咔嚓声</span></div><div class="vcard"><span class="w">thin</span><span class="cn">薄、单薄</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 23 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-24.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">24<small>/ 32</small></div><div class="ptitle">I Went for It<i>我朝它冲过去</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I was <b class="vw">angry</b>. I went straight at it. It dodged.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我生气了。<br>我直直朝它冲过去。<br>它躲开了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I was <b class="vw">angry</b>. Very angry. I went straight at it. I lunged. It dodged.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我生气了。<br>非常生气。<br>我直直朝它冲过去。<br>我猛地一扑。<br>它躲开了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">angry</span><span class="cn">生气的</span></div><div class="vcard"><span class="w">dodge</span><span class="cn">闪身躲开</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 24 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-25.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">25<small>/ 32</small></div><div class="ptitle">We Went On for a Long Time<i>打了很久</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>We went on for a long time. One light after another went out. I grew <b class="vw">lighter</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我们打了很久。<br>一盏灯接着一盏灯灭了。<br>我越来越轻。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>We went on for a long time. One light after another went out. <b class="vw">Fizz</b>, fizz. I grew <b class="vw">lighter</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我们打了很久。<br>一盏灯接着一盏灯灭了。<br>噗，噗。<br>我越来越轻。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">lighter</span><span class="cn">更轻的</span></div><div class="vcard"><span class="w">fizz</span><span class="cn">噗（漏气声）</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 25 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-26.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">26<small>/ 32</small></div><div class="ptitle">I Looked at Its Face<i>我看清了它的脸</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>On my last run I saw its face <b class="vw">properly</b> for the first time.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>在我最后那次冲过去时，我第一次看清了它的脸。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>On my last run I saw its face. <b class="vw">Properly</b>. For the first time. It looked <b class="vw">tired</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>在我最后那次冲过去时，我看清了它的脸。<br>好好看清了。<br>这是第一次。<br>它看起来很累。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">properly</span><span class="cn">好好地、仔细地</span></div><div class="vcard"><span class="w">tired</span><span class="cn">累的</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 26 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-27.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">27<small>/ 32</small></div><div class="ptitle">It Did Not Run<i>它没有跑</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>It was <b class="vw">afraid</b>. But it did not run. It stood there and it looked back at me.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>它害怕了。<br>可是它没有跑。<br>它站在那儿，回头看着我。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>It was <b class="vw">afraid</b>. I could see that. Its hands shook. But it did not run. It stood there. It looked back at me.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>它害怕了。<br>我看得出来。<br>它的手在发抖。<br>可是它没有跑。<br>它站在那儿。<br>它回头看着我。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">afraid</span><span class="cn">害怕的</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 27 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-28.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">28<small>/ 32</small></div><div class="ptitle">Then I Understood<i>然后我明白了</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>And then I understood. It did not come to <b class="vw">kill</b> me. It came to <b class="vw">take my place</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>然后我明白了。<br>它不是来杀我的。<br>它是来接替我的位置的。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>And then I understood. It did not come to <b class="vw">kill</b> me. It came to <b class="vw">take my place</b>. To do my job. To wait for the next one.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>然后我明白了。<br>它不是来杀我的。<br>它是来接替我的位置的。<br>来做我的工作。<br>来等下一个。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">kill</span><span class="cn">杀死</span></div><div class="vcard"><span class="w">take my place</span><span class="cn">接替我的位置</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 28 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-29.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">29<small>/ 32</small></div><div class="ptitle">One Last Circle<i>最后的一圈</i></div><div class="bname">THE DRAGON WHO WAITED</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>So I flew one last circle, <b class="vw">slowly</b>, and then I went up. The job is not forever. I waited, and somebody came.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>于是我飞了最后一圈，慢慢地，然后我飞了上去。<br>这份工作不是永远的。<br>我等了，真的有人来了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>So I flew one last circle. <b class="vw">Slowly</b>. The whole way round, one more time. Then I went up. The job is not forever. I waited, and somebody came.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>于是我飞了最后一圈。<br>慢慢地。<br>整整绕了一圈，再一次。<br>然后我飞了上去。<br>这份工作不是永远的。<br>我等了，真的有人来了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">slowly</span><span class="cn">慢慢地</span></div></div></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>第 29 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist c3">
+<div class="gitem"><b>afraid</b> <i>害怕的</i> <s>p.27</s></div>
+<div class="gitem"><b>angry</b> <i>生气的</i> <s>p.24</s></div>
+<div class="gitem"><b>anyway</b> <i>仍然、还是</i> <s>p.15</s></div>
+<div class="gitem"><b>arrange</b> <i>摆放、码好</i> <s>p.7</s></div>
+<div class="gitem"><b>blink</b> <i>眨眼</i> <s>p.19</s></div>
+<div class="gitem"><b>box</b> <i>箱子</i> <s>p.20</s></div>
+<div class="gitem"><b>build</b> <i>建造</i> <s>p.21</s></div>
+<div class="gitem"><b>circle</b> <i>一圈</i> <s>p.3</s></div>
+<div class="gitem"><b>collect</b> <i>收集</i> <s>p.6</s></div>
+<div class="gitem"><b>count</b> <i>数</i> <s>p.12</s></div>
+<div class="gitem"><b>crack</b> <i>咔嚓声</i> <s>p.23</s></div>
+<div class="gitem"><b>dodge</b> <i>闪身躲开</i> <s>p.24</s></div>
+<div class="gitem"><b>drag</b> <i>拖着（脚）</i> <s>p.13</s></div>
+<div class="gitem"><b>dragon</b> <i>龙</i> <s>p.1</s></div>
+<div class="gitem"><b>end stone</b> <i>末地石</i> <s>p.6</s></div>
+<div class="gitem"><b>enderman</b> <i>末影人</i> <s>p.5</s></div>
+<div class="gitem"><b>evening</b> <i>傍晚</i> <s>p.8</s></div>
+<div class="gitem"><b>faster</b> <i>更快</i> <s>p.17</s></div>
+<div class="gitem"><b>fizz</b> <i>噗（漏气声）</i> <s>p.25</s></div>
+<div class="gitem"><b>forever</b> <i>永远</i> <s>p.10</s></div>
+<div class="gitem"><b>glow</b> <i>发光</i> <s>p.4</s></div>
+<div class="gitem"><b>guard</b> <i>守护</i> <s>p.2</s></div>
+<div class="gitem"><b>heart</b> <i>心</i> <s>p.17</s></div>
+<div class="gitem"><b>hum</b> <i>轻声哼、低鸣</i> <s>p.5</s></div>
+<div class="gitem"><b>island</b> <i>岛</i> <s>p.1</s></div>
+<div class="gitem"><b>kill</b> <i>杀死</i> <s>p.28</s></div>
+<div class="gitem"><b>land</b> <i>降落、落下</i> <s>p.3</s></div>
+<div class="gitem"><b>lighter</b> <i>更轻的</i> <s>p.25</s></div>
+<div class="gitem"><b>neat</b> <i>整齐的</i> <s>p.7</s></div>
+<div class="gitem"><b>patient</b> <i>有耐心的</i> <s>p.11</s></div>
+<div class="gitem"><b>perfectly</b> <i>完全地、一动不动地</i> <s>p.19</s></div>
+<div class="gitem"><b>pillar</b> <i>柱子</i> <s>p.4</s></div>
+<div class="gitem"><b>pink</b> <i>粉红色的</i> <s>p.16</s></div>
+<div class="gitem"><b>portal</b> <i>传送门</i> <s>p.8</s></div>
+<div class="gitem"><b>properly</b> <i>好好地、仔细地</i> <s>p.26</s></div>
+<div class="gitem"><b>roar</b> <i>吼声</i> <s>p.22</s></div>
+<div class="gitem"><b>slowly</b> <i>慢慢地</i> <s>p.29</s></div>
+<div class="gitem"><b>square</b> <i>方方的</i> <s>p.18</s></div>
+<div class="gitem"><b>step</b> <i>迈步</i> <s>p.13</s></div>
+<div class="gitem"><b>stone</b> <i>石头</i> <s>p.12</s></div>
+<div class="gitem"><b>straight</b> <i>直直地</i> <s>p.21</s></div>
+<div class="gitem"><b>strange</b> <i>奇怪的</i> <s>p.20</s></div>
+<div class="gitem"><b>strength</b> <i>力量</i> <s>p.22</s></div>
+<div class="gitem"><b>sure</b> <i>确定</i> <s>p.14</s></div>
+<div class="gitem"><b>take my place</b> <i>接替我的位置</i> <s>p.28</s></div>
+<div class="gitem"><b>thin</b> <i>薄、单薄</i> <s>p.23</s></div>
+<div class="gitem"><b>tiny</b> <i>小小的</i> <s>p.18</s></div>
+<div class="gitem"><b>tired</b> <i>累的</i> <s>p.26</s></div>
+<div class="gitem"><b>voice</b> <i>声音</i> <s>p.9</s></div>
+<div class="gitem"><b>wait</b> <i>等</i> <s>p.11</s></div>
+<div class="gitem"><b>wind</b> <i>风</i> <s>p.14</s></div>
+</div>
+<div class="foot"><span>The Dragon Who Waited</span><span>生词表 · 共 51 词</span></div>
+</div></div>
+<div class="sheet back">
+<div class="bk">
+<div class="sig">守岛的龙 · Scholastic · Minecraft Young Readers · 家庭学习使用</div>
+</div></div>
+</body></html>

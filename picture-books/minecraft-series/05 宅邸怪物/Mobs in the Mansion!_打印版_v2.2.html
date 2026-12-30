@@ -1,0 +1,686 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobs in the Mansion! · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#a63a2e;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+/* 整版页页码角标（保持页码连续，不干扰画面） */
+.sheet.plate .plate-no{position:absolute;right:4mm;bottom:3.5mm;z-index:2;
+  font-size:8pt;color:#6f667c;background:rgba(255,255,255,.78);border-radius:99mm;
+  padding:.5mm 2.6mm;letter-spacing:.4pt}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+
+/* t4 密集档：超长文本页（版权页 / 清单页） */
+.t4 .orig p{font-size:13pt;line-height:1.30}
+.t4 .blk .cn{font-size:10pt;line-height:1.48}
+.t4 .enr p{font-size:10pt;line-height:1.38}
+.t4 .enr .cn{font-size:9.5pt;line-height:1.48}
+.t4 .blk .lab{font-size:6.6pt;margin-bottom:1mm}
+.t4 .blocks{padding:2.4mm 0 1.6mm;gap:2mm}
+.t4 .orig,.t4 .enr,.t4 .blk.cn{padding:2mm 3.4mm 2.4mm}
+.t4 .vcard{padding:1.5mm 3mm;min-height:8.6mm}
+
+/* t5 极密档：超长清单页 */
+.t5 .orig p{font-size:12pt;line-height:1.28}
+.t5 .blk .cn{font-size:9.5pt;line-height:1.45}
+.t5 .enr p{font-size:9.5pt;line-height:1.35}
+.t5 .enr .cn{font-size:9pt;line-height:1.45}
+.t5 .blk .lab{font-size:6.4pt;margin-bottom:.8mm}
+.t5 .blocks{padding:2mm 0 1.4mm;gap:1.8mm}
+.t5 .orig,.t5 .enr,.t5 .blk.cn{padding:1.8mm 3.2mm 2.2mm}
+.t5 .vcard{padding:1.4mm 2.8mm;min-height:8.2mm}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">MOBS IN THE MANSION!</div>
+<div class="cv-t">Mobs in the Mansion!</div>
+<div class="cv-zh">宅邸怪物</div>
+<div class="cv-sub">Minecraft Young Readers · Step 3 · 原文 + 扩写 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-au">Scholastic · Minecraft Young Readers</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-01.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 32</small></div><div class="ptitle">Three Diamonds<i>三颗钻石</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy and Birch were mining deep in the caves. Emmy collected three <b class="vw">diamonds</b> and put them in her inventory.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米和伯奇在洞穴深处挖矿。<br>艾米收集了三颗钻石，把它们放进了背包。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy and Birch were deep in the caves. Mining! Her pickaxe went clink, clink. Three <b class="vw">diamonds</b>! Shiny! She put them in her inventory.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米和伯奇在洞穴深处。<br>挖矿！<br>她的镐叮叮作响。<br>三颗钻石！<br>亮闪闪的！<br>她把钻石放进了背包。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">mine</span><span class="cn">挖矿</span></div><div class="vcard"><span class="w">diamond</span><span class="cn">钻石</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 1 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-02.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 32</small></div><div class="ptitle">A Diamond Pickaxe<i>钻石镐</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Let&#x27;s <b class="vw">craft</b> a diamond pickaxe,&quot; Emmy said. &quot;We could use it to mine anything!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“我们做一把钻石镐吧，”艾米说。<br>“有了它，什么都能挖！”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Let&#x27;s <b class="vw">craft</b> a diamond pickaxe,&#x27; Emmy said. &#x27;A diamond one! We could use it to mine anything!&#x27; Birch whistled.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘我们做一把钻石镐吧。’艾米说。<br>‘钻石的！’<br>‘有了它，什么都能挖！’<br>伯奇吹了一声口哨。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">craft</span><span class="cn">制作</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 2 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 32</small></div><div class="ptitle">Byte Points the Way Byte<i>指路</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Byte pointed his nose at a dark oak tree and barked. &quot;Good point, Byte,&quot; Emmy said. &quot;We need wood to craft the pickaxe!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>Byte 用鼻子朝一棵深色橡树指了指，叫了起来。<br>“指得对，Byte，”艾米说。<br>“我们得用木头来做这把镐！”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Byte pointed his nose at a dark oak tree. Woof, woof! &#x27;Good point, Byte,&#x27; Emmy said. &#x27;We need wood to craft the pickaxe!&#x27; Birch rolled up his sleeves. &#x27;On it!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>Byte 用鼻子朝一棵深色橡树指了指，叫了起来。<br>汪，汪！<br>‘指得对，Byte。’艾米说。<br>‘我们得用木头来做这把镐！’<br>伯奇卷起了袖子。<br>‘交给我！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">point his nose</span><span class="cn">用鼻子指</span></div><div class="vcard"><span class="w">bark</span><span class="cn">吠叫</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 3 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 32</small></div><div class="ptitle">Coming Right Up!<i>马上就来！</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;<b class="vw">Coming right up</b>!&quot; Birch said. He punched the tree. It broke apart into blocks of wood.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“马上就来！”伯奇说。<br>他朝树上打了一拳。<br>树裂成了好几块木头。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;<b class="vw">Coming right up</b>!&#x27; Birch said. He punched the tree. POW! It broke apart into blocks of wood. Bonks and thumps.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘马上就来！’伯奇说。<br>他朝树上打了一拳。<br>砰！<br>树裂成了好几块木头。<br>咚咚地往下掉。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">coming right up</span><span class="cn">马上就来</span></div><div class="vcard"><span class="w">punch</span><span class="cn">用拳打</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 4 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 32</small></div><div class="ptitle">Crafting Table<i>合成台</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy turned the blocks into oak <b class="vw">planks</b> and <b class="vw">sticks</b>. She used the planks to create a crafting table. &quot;Now we can craft the diamond pickaxe!&quot; she said.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米把方块做成了橡木木板和木棍。<br>她用木板做了一个合成台。<br>“现在可以做钻石镐了！”她说。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy turned the blocks into oak <b class="vw">planks</b> and <b class="vw">sticks</b>. Craft, craft, craft. She used the planks to create a crafting table. &#x27;Now we can craft the diamond pickaxe!&#x27; she said. Everything was ready.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米把木头做成了橡木木板和木棍。<br>做呀，做呀，做呀。<br>她用木板做了一个合成台。<br>‘现在可以做钻石镐了！’她说。<br>一切都准备好了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">plank</span><span class="cn">木板</span></div><div class="vcard"><span class="w">stick</span><span class="cn">木棍</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 5 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 32</small></div><div class="ptitle">A Giant Green Roof<i>巨大的绿屋顶</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch looked around. There were dark oak trees <b class="vw">everywhere</b>. Their leaves were like a giant green <b class="vw">roof</b> above them.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇往四周看。<br>到处都是深色橡树。<br>它们的树叶在头顶上像一大片绿屋顶。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch looked around. Dark oak trees were <b class="vw">everywhere</b>. Their leaves spread wide. High above them, the leaves made a giant green <b class="vw">roof</b>. Green and quiet.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇往四周看。<br>到处都是深色橡树。<br>它们的树叶撑得宽宽的。<br>高高的头顶上。<br>树叶搭成了一个巨大的绿屋顶。<br>绿绿的，安安静静的。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">everywhere</span><span class="cn">到处</span></div><div class="vcard"><span class="w">roof</span><span class="cn">屋顶</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 6 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art" style="height:140mm"><img src="print_jpg/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 32</small></div><div class="ptitle">Into the Dark Forest<i>走进黑森林</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;I think we&#x27;ve wandered into a dark forest!&quot; Birch said. &quot;Let&#x27;s go exploring,&quot; Emmy said. Maybe they could gather some useful materials in there!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“我觉得我们逛进了一片黑森林！”伯奇说。<br>“我们去探险吧，”艾米说。<br>也许他们能在里面收集到什么有用的材料！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;I think we&#x27;ve wandered into a dark forest!&#x27; Birch said. &#x27;Let&#x27;s go exploring,&#x27; Emmy said. &#x27;Maybe we can gather some useful materials in there!&#x27; &#x27;Materials?&#x27; Birch shrugged. &#x27;Okay!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘我觉得我们逛进了一片黑森林！’伯奇说。<br>‘我们去探险吧。’艾米说。<br>‘也许能在里面收集到什么有用的材料！’<br>‘材料？’<br>伯奇耸耸肩。<br>‘好吧！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">wander</span><span class="cn">逛进、游荡</span></div><div class="vcard"><span class="w">explore</span><span class="cn">探险</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 7 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 32</small></div><div class="ptitle">The Woodland Mansion<i>林地府邸</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Soon they spotted a strange wooden building. It was so <b class="vw">massive</b>, it poked through the trees. It was a <b class="vw">woodland mansion</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>很快，他们发现了一座奇怪的木头建筑。<br>它大极了，从树丛里探了出来。<br>那是一座林地府邸。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Soon they spotted something strange. A wooden building! It was huge. So <b class="vw">massive</b> that it poked right through the trees. &#x27;Look!&#x27; said Emmy. &#x27;A <b class="vw">woodland mansion</b>!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>很快，他们发现了一个奇怪的东西。<br>一座木头房子！<br>它好大。<br>大得从树丛里直直探了出来。<br>‘看！’艾米说。<br>‘一座林地府邸！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">massive</span><span class="cn">巨大的</span></div><div class="vcard"><span class="w">woodland mansion</span><span class="cn">林地府邸</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 8 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 32</small></div><div class="ptitle">Can&#x27;t Resist<i>忍不住进去</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The building looked <b class="vw">scary</b>, but Emmy and Birch couldn&#x27;t <b class="vw">resist</b> stepping inside.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这座建筑看起来很吓人，可艾米和伯奇还是走了进去。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The building looked <b class="vw">scary</b>. Dark windows. Creaking wood. But Emmy and Birch couldn&#x27;t <b class="vw">resist</b>. They stepped inside.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>这座房子看起来很吓人。<br>黑洞洞的窗户。<br>吱呀作响的木头。<br>可艾米和伯奇还是想进去。<br>他们走了进去。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">scary</span><span class="cn">吓人的</span></div><div class="vcard"><span class="w">resist</span><span class="cn">忍住不做</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 9 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 32</small></div><div class="ptitle">The Evoker!<i>唤魔者！</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>On the first floor, the <b class="vw">hallways</b> were long and twisty. The red carpet on the floor looked so fancy. But on the second floor, they ran into an <b class="vw">evoker</b>!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>在一楼，走廊又长又弯。<br>地上的红地毯看起来真气派。<br>可是到了二楼，他们撞上了一只唤魔者！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>On the first floor, the <b class="vw">hallways</b> were long and twisty. Turn, turn, turn. A red carpet lay on the floor. So fancy! But on the second floor, they ran into an <b class="vw">evoker</b>! Oh no!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>在一楼，走廊又长又弯。<br>拐，拐，拐。<br>地上铺着红地毯。<br>真气派！<br>可是到了二楼，他们撞上了唤魔者！<br>哦不！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">hallway</span><span class="cn">走廊</span></div><div class="vcard"><span class="w">evoker</span><span class="cn">唤魔者</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 10 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 32</small></div><div class="ptitle">Conjured!<i>召唤出来的！</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The evoker conjured three little flying mobs called <b class="vw">vexes</b>. Each had an iron sword. They flew down the hall at top speed!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>唤魔者召唤出三只会飞的小怪，叫恼鬼。<br>每只都拿着一把铁剑。<br>它们全速沿着走廊飞了过来！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The evoker conjured three little flying mobs. <b class="vw">Vexes</b>! Three of them! Each one had a little iron sword. Zoom! They flew down the hall at top speed!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>唤魔者召唤出三只会飞的小怪。<br>恼鬼！<br>一共三只！<br>每只都拿着一把小小的铁剑。<br>嗖！<br>它们全速沿着走廊飞了过来！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">conjure</span><span class="cn">召唤</span></div><div class="vcard"><span class="w">vex</span><span class="cn">恼鬼</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 11 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 32</small></div><div class="ptitle">Vexes Defeated<i>打退恼鬼</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy tried to hit the vexes. Byte chased them. Soon the vexes were defeated!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米想办法去打恼鬼。<br>Byte 追着它们。<br>很快，恼鬼就被打败了！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy tried to hit the vexes. Swish, swish! Byte chased them. Bark, bark! Soon the vexes fizzled and were defeated!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米抡起剑去打恼鬼。<br>唰，唰！<br>Byte 追着它们跑。<br>汪，汪！<br>很快，恼鬼们噗地消失了，被打败啦！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">defeat</span><span class="cn">打败</span></div><div class="vcard"><span class="w">chase</span><span class="cn">追赶</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 12 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 32</small></div><div class="ptitle">The Fang Attack<i>尖牙来袭</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>But the evoker was still there! Birch swung the diamond pickaxe. Just then, the evoker summoned a <b class="vw">fang</b> attack! A line of fangs came for Emmy, Birch and Byte! They jumped just in time.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>可是唤魔者还在！<br>伯奇挥起钻石镐。<br>就在这时，唤魔者召唤出了尖牙攻击！<br>一排尖牙朝艾米、伯奇和 Byte 冲过来！<br>他们刚好跳了起来。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>But the evoker was still there! Birch swung the diamond pickaxe. Just then, the evoker summoned a <b class="vw">fang</b> attack! Rumble, rumble! A line of fangs came for Emmy, Birch and Byte. Snap, snap! They jumped just in time. Close!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>可是唤魔者还在！<br>伯奇挥起钻石镐。<br>就在这时，唤魔者召唤出了尖牙攻击！<br>轰隆，轰隆！<br>一排尖牙朝艾米、伯奇和 Byte 咬过来！<br>咔，咔！<br>他们刚好跳了起来！<br>好险！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">fang</span><span class="cn">尖牙</span></div><div class="vcard"><span class="w">summon</span><span class="cn">召唤</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 13 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 32</small></div><div class="ptitle">Make a Break for It<i>得冲出去</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;We&#x27;ve got to <b class="vw">make a break for it</b>,&quot; Emmy decided. &quot;Let&#x27;s search every inch of this mansion for something that will help us <b class="vw">battle</b> that evoker.&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“我们得冲出去，”艾米下了决心。<br>“把这府邸的每一寸都搜一遍，找找能帮我们对付唤魔者的东西。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;We&#x27;ve got to <b class="vw">make a break for it</b>,&#x27; Emmy decided. &#x27;Let&#x27;s search every inch of this mansion! We need something to help us <b class="vw">battle</b> that evoker.&#x27; Birch nodded. &#x27;Every inch!&#x27; he said.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘我们得冲出去。’艾米下了决心。<br>‘把这府邸的每一寸都搜一遍！’<br>‘找到能帮我们对付唤魔者的东西。’<br>伯奇点点头。<br>‘每一寸！’他说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">make a break for it</span><span class="cn">赶紧逃</span></div><div class="vcard"><span class="w">battle</span><span class="cn">与……战斗</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 14 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">15<small>/ 32</small></div><div class="ptitle">Fighting Their Way Out<i>一路打出去</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch nodded. The three friends fought their way out of the hall and kept going.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇点点头。<br>三个朋友一路打出了走廊，继续往前。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch nodded. They fought their way out of the hall. <b class="vw">Dodge</b>, swing, run! Everything was blurry. They kept going.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇点点头。<br>他们一路打出了走廊。<br>闪，挥剑，跑！<br>四周一片模糊。<br>他们继续往前。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">fight their way</span><span class="cn">一路打出去</span></div><div class="vcard"><span class="w">dodge</span><span class="cn">闪避</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 15 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">16<small>/ 32</small></div><div class="ptitle">The Jail Cell<i>牢房</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>When they saw a <b class="vw">jail cell</b>, Emmy opened the door. There was an allay inside, but there was also a <b class="vw">vindicator</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他们看见一间牢房，艾米打开了门。<br>里面有一只鼓舞灵，可是里面还有一只卫道士。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then they saw a <b class="vw">jail cell</b>. Emmy opened the door. Creak! Inside was a little blue allay. But inside, too, was a <b class="vw">vindicator</b>! Uh-oh. Big and angry!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>这时，他们看见了一间牢房。<br>艾米打开了门。<br>吱呀！<br>里面有一只蓝色的小鼓舞灵。<br>可是里面还有一个卫道士！<br>哦不！<br>又高又凶！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">jail cell</span><span class="cn">牢房</span></div><div class="vcard"><span class="w">vindicator</span><span class="cn">卫道士</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 16 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-17.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">17<small>/ 32</small></div><div class="ptitle">The Vindicator&#x27;s Axe<i>卫道士的斧头</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The vindicator lunged at Birch with an iron axe. Birch fought <b class="vw">bravely</b>, but the pickaxe wasn&#x27;t as good to use in battle as a sword. He couldn&#x27;t defeat the vindicator, so the buddies ran away as fast as they could.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>卫道士举着铁斧朝伯奇猛扑过来。<br>伯奇勇敢地应战，可是镐在战斗里远不如剑好用。<br>他打不过卫道士，于是伙伴们拼命逃跑。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The vindicator lunged at Birch with an iron axe. Swish! Birch fought <b class="vw">bravely</b>. He swung his pickaxe. Clink, clink! But a pickaxe was not as good in battle as a sword. He could not defeat the vindicator. So the friends ran away. Fast! Run, run, run!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>卫道士举着铁斧朝伯奇猛扑过来。<br>唰！<br>伯奇勇敢地打。<br>他挥起镐。<br>叮，叮！<br>可是在战斗里，镐远不如剑好用。<br>他打不过卫道士。<br>于是朋友们撒腿就跑。<br>快！<br>跑呀，跑呀，跑呀！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">lunge</span><span class="cn">猛扑</span></div><div class="vcard"><span class="w">bravely</span><span class="cn">勇敢地</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 17 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-18.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">18<small>/ 32</small></div><div class="ptitle">Cornered!<i>被堵住了！</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The vindicator was still behind them. Birch and Emmy gasped. Oh no! The evoker had caught up to them, too!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>卫道士还在他们后面。<br>伯奇和艾米倒吸一口气。<br>哦不！唤魔者也追上来了！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The vindicator was still behind them! Birch and Emmy gasped. Gasp! Oh no! The evoker had caught up to them, too! Cornered!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>卫道士还在他们后面！<br>伯奇和艾米倒吸一口气。<br>呼！<br>哦不！<br>唤魔者也追上来了！<br>他们被堵住了！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">catch up</span><span class="cn">追上来</span></div><div class="vcard"><span class="w">trapped</span><span class="cn">被困住的</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 18 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-19.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">19<small>/ 32</small></div><div class="ptitle">Birch&#x27;s Plan Birch<i>的计划</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy and Birch needed to <b class="vw">escape</b>, but there was a big, wide wall in their way. Birch had a plan. While he distracted the hostile mobs, Emmy would mine her way through the wall. It was a good plan!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米和伯奇得逃出去，可是面前挡着一堵又大又宽的墙。<br>伯奇有了计划。<br>他引开那些敌对生物，艾米则挖穿那堵墙。<br>这计划真好！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy and Birch needed to <b class="vw">escape</b>. But a big, wide wall stood in their way. Birch had a plan! &#x27;I&#x27;ll <b class="vw">distract</b> them,&#x27; he said. &#x27;You mine through the wall!&#x27; While he distracted the hostile mobs, Emmy would mine her way through. It was a good plan!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米和伯奇得逃出去。<br>可是面前挡着一堵又大又宽的墙。<br>伯奇有主意了！<br>‘我来引开它们。’他说。<br>‘你把墙挖穿！’<br>他引开敌对生物的时候，艾米就挖墙。<br>这主意真好！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">escape</span><span class="cn">逃出去</span></div><div class="vcard"><span class="w">distract</span><span class="cn">引开（注意）</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 19 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art" style="height:140mm"><img src="print_jpg/page-20.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">20<small>/ 32</small></div><div class="ptitle">The Secret Room<i>密室</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Using the pickaxe, Emmy hacked away at the wall. Behind it was a <b class="vw">secret room</b>! Emmy and Byte entered the room. Inside, Emmy found a clump of <b class="vw">obsidian</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米用镐去挖那堵墙。<br>墙后面是一间密室！<br>艾米和 Byte 走进了房间。<br>在里面，艾米发现了一块黑曜石。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Using the pickaxe, Emmy hacked away at the wall. Hack, hack, hack! Behind it was a <b class="vw">secret room</b>! Emmy and Byte slipped inside. Inside, Emmy found a clump of dark <b class="vw">obsidian</b>. &#x27;Look at this!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米用镐去挖那堵墙。<br>挖，挖，挖！<br>墙后面是一间密室！<br>艾米和 Byte 溜了进去。<br>在里面，艾米发现了一块黑曜石。<br>‘看这个！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">secret room</span><span class="cn">密室</span></div><div class="vcard"><span class="w">obsidian</span><span class="cn">黑曜石</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 20 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-21.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">21<small>/ 32</small></div><div class="ptitle">Mining the Obsidian<i>挖黑曜石</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy used the diamond pickaxe to mine the obsidian. &quot;This pickaxe didn&#x27;t seem very <b class="vw">useful</b> before,&quot; she said. &quot;But <b class="vw">without</b> it, I couldn&#x27;t do this!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米用钻石镐去挖黑曜石。<br>“这把镐以前看着没什么用，”她说。<br>“可是没有它，我就做不到这个！”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy used the diamond pickaxe to mine the obsidian. Clink, clink! Slowly, slowly. &#x27;This pickaxe didn&#x27;t seem very <b class="vw">useful</b> before,&#x27; she said. &#x27;But <b class="vw">without</b> it, I couldn&#x27;t do this!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米用钻石镐去挖黑曜石。<br>叮，叮！<br>慢慢地，慢慢地。<br>‘这把镐以前看着没什么用。’她说。<br>‘可是没有它，我就做不到这个！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">useful</span><span class="cn">有用的</span></div><div class="vcard"><span class="w">without</span><span class="cn">没有、如果没有</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 21 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-22.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">22<small>/ 32</small></div><div class="ptitle">A Block of Diamond<i>一块钻石</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>There was a <b class="vw">block</b> of diamond inside the obsidian. Emmy used her crafting table to break the diamond block into little diamonds.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>黑曜石里面有一块钻石。<br>艾米用合成台把钻石块敲成了许多小钻石。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Inside the obsidian was a <b class="vw">block</b> of diamond! &#x27;A diamond block!&#x27; Emmy set up her crafting table. She broke the block into little diamonds. One, two, three, four... so many!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>黑曜石里面有一块钻石！<br>‘一块钻石！’<br>艾米摆好了合成台。<br>她把钻石块敲成了许多小钻石。<br>一、二、三、四……这么多！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">block</span><span class="cn">块、方块</span></div><div class="vcard"><span class="w">break into</span><span class="cn">敲成（几块）</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 22 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-23.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">23<small>/ 32</small></div><div class="ptitle">Diamond Swords<i>钻石剑</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Then she used those diamonds to craft diamond <b class="vw">swords</b> for herself and Birch!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>然后她用这些钻石，给自己和伯奇各做了一把钻石剑！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then she used those diamonds to craft diamond <b class="vw">swords</b>. One for herself. One for Birch. Shing! Shing!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>然后她用这些钻石做了钻石剑。<br>一把给自己。<br>一把给伯奇。<br>锵！<br>锵！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sword</span><span class="cn">剑</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 23 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-24.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">24<small>/ 32</small></div><div class="ptitle">Finally Protected<i>终于能保护自己了</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The swords would finally <b class="vw">protect</b> them against the hostile mobs.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这些剑终于能保护他们对抗那些敌对生物了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The swords would finally <b class="vw">protect</b> them. Against the hostile mobs! Shiny and sharp. Ready for a fight.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>这些剑终于能保护他们了。<br>对抗那些敌对生物！<br>又亮又锋利。<br>准备好战斗了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">protect</span><span class="cn">保护</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 24 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-25.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">25<small>/ 32</small></div><div class="ptitle">The Final Battle<i>最后一战</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The vindicator and evoker charged at them. Emmy hit the vindicator with her new sword. Birch swung his sword at the evoker.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>卫道士和唤魔者朝他们冲了过来。<br>艾米用新剑击中了卫道士。<br>伯奇挥剑砍向唤魔者。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The vindicator and the evoker charged at them! Emmy swung her new sword. Clang! She hit the vindicator. Birch swung his sword at the evoker. Swish! Clang!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>卫道士和唤魔者朝他们冲了过来！<br>艾米挥起新剑。<br>铛！<br>她击中了卫道士。<br>伯奇挥剑砍向唤魔者。<br>唰！<br>铛！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">charge</span><span class="cn">冲向</span></div><div class="vcard"><span class="w">swing</span><span class="cn">挥动</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 25 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-26.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">26<small>/ 32</small></div><div class="ptitle">The Totem of Undying<i>不死图腾</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy and Birch had won! The evoker fell to the ground and dropped a <b class="vw">totem of undying</b>. Birch picked it up.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米和伯奇赢了！<br>唤魔者倒在地上，掉下了一个不死图腾。<br>伯奇把它捡了起来。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy and Birch had won! The evoker fell to the ground. Thud! It dropped a little golden figure — a <b class="vw">totem of undying</b>. Birch picked it up.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米和伯奇赢了！<br>唤魔者倒在地上。<br>咚！<br>它掉下了一个小小的金色小人——不死图腾。<br>伯奇把它捡了起来。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">drop</span><span class="cn">掉落</span></div><div class="vcard"><span class="w">totem of undying</span><span class="cn">不死图腾</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 26 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-27.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">27<small>/ 32</small></div><div class="ptitle">Off the Cliff!<i>掉下悬崖！</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy, Birch and Byte left the woodland mansion. The allay came with them. Birch was tired from the battle. Because of that, he wasn&#x27;t looking where he was going ... and he walked off a <b class="vw">cliff</b>!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米、伯奇和 Byte 离开了林地府邸。<br>鼓舞灵也跟着他们。<br>伯奇打完仗，累坏了。<br>因为这样，他没看脚下的路……结果走出了悬崖！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy, Birch and Byte left the woodland mansion. The little allay came with them, fluttering along. Birch was tired from the battle. So tired! He was not looking where he was going... and he walked right off a <b class="vw">cliff</b>! Whoa!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米、伯奇和 Byte 离开了林地府邸。<br>小鼓舞灵也跟着他们，扑扇着飞在旁边。<br>伯奇打完仗，累坏了。<br>太累了！<br>他没看脚下的路……一边走，一边就掉下了悬崖！<br>哇啊！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">leave</span><span class="cn">离开</span></div><div class="vcard"><span class="w">cliff</span><span class="cn">悬崖</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 27 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-28.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">28<small>/ 32</small></div><div class="ptitle">A Perfect Picnic<i>完美的野餐</i></div><div class="bname">MOBS IN THE MANSION!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>To celebrate their victory, the friends had a <b class="vw">picnic</b> in the <b class="vw">meadow</b>. The allay even brought them food. It was a perfect way to end the day!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>为了庆祝胜利，朋友们在草地上野餐。<br>鼓舞灵甚至给他们送来了吃的。<br>这是给这一天收尾的完美方式！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>To celebrate their victory, the friends had a <b class="vw">picnic</b> in the <b class="vw">meadow</b>. The allay even brought them food. Yum! Sandwiches, apples, cake. It was a perfect way to end the day!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>为了庆祝胜利，朋友们在草地上野餐。<br>鼓舞灵还给他们送来了吃的。<br>真香！<br>三明治、苹果、蛋糕。<br>这是给这一天收尾的完美方式！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">picnic</span><span class="cn">野餐</span></div><div class="vcard"><span class="w">meadow</span><span class="cn">草地</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>第 28 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist c3">
+<div class="gitem"><b>bark</b> <i>吠叫</i> <s>p.3</s></div>
+<div class="gitem"><b>battle</b> <i>与……战斗</i> <s>p.14</s></div>
+<div class="gitem"><b>block</b> <i>块、方块</i> <s>p.22</s></div>
+<div class="gitem"><b>bravely</b> <i>勇敢地</i> <s>p.17</s></div>
+<div class="gitem"><b>break into</b> <i>敲成（几块）</i> <s>p.22</s></div>
+<div class="gitem"><b>catch up</b> <i>追上来</i> <s>p.18</s></div>
+<div class="gitem"><b>charge</b> <i>冲向</i> <s>p.25</s></div>
+<div class="gitem"><b>chase</b> <i>追赶</i> <s>p.12</s></div>
+<div class="gitem"><b>cliff</b> <i>悬崖</i> <s>p.27</s></div>
+<div class="gitem"><b>coming right up</b> <i>马上就来</i> <s>p.4</s></div>
+<div class="gitem"><b>conjure</b> <i>召唤</i> <s>p.11</s></div>
+<div class="gitem"><b>craft</b> <i>制作</i> <s>p.2</s></div>
+<div class="gitem"><b>defeat</b> <i>打败</i> <s>p.12</s></div>
+<div class="gitem"><b>diamond</b> <i>钻石</i> <s>p.1</s></div>
+<div class="gitem"><b>distract</b> <i>引开（注意）</i> <s>p.19</s></div>
+<div class="gitem"><b>dodge</b> <i>闪避</i> <s>p.15</s></div>
+<div class="gitem"><b>drop</b> <i>掉落</i> <s>p.26</s></div>
+<div class="gitem"><b>escape</b> <i>逃出去</i> <s>p.19</s></div>
+<div class="gitem"><b>everywhere</b> <i>到处</i> <s>p.6</s></div>
+<div class="gitem"><b>evoker</b> <i>唤魔者</i> <s>p.10</s></div>
+<div class="gitem"><b>explore</b> <i>探险</i> <s>p.7</s></div>
+<div class="gitem"><b>fang</b> <i>尖牙</i> <s>p.13</s></div>
+<div class="gitem"><b>fight their way</b> <i>一路打出去</i> <s>p.15</s></div>
+<div class="gitem"><b>hallway</b> <i>走廊</i> <s>p.10</s></div>
+<div class="gitem"><b>jail cell</b> <i>牢房</i> <s>p.16</s></div>
+<div class="gitem"><b>leave</b> <i>离开</i> <s>p.27</s></div>
+<div class="gitem"><b>lunge</b> <i>猛扑</i> <s>p.17</s></div>
+<div class="gitem"><b>make a break for it</b> <i>赶紧逃</i> <s>p.14</s></div>
+<div class="gitem"><b>massive</b> <i>巨大的</i> <s>p.8</s></div>
+<div class="gitem"><b>meadow</b> <i>草地</i> <s>p.28</s></div>
+<div class="gitem"><b>mine</b> <i>挖矿</i> <s>p.1</s></div>
+<div class="gitem"><b>obsidian</b> <i>黑曜石</i> <s>p.20</s></div>
+<div class="gitem"><b>picnic</b> <i>野餐</i> <s>p.28</s></div>
+<div class="gitem"><b>plank</b> <i>木板</i> <s>p.5</s></div>
+<div class="gitem"><b>point his nose</b> <i>用鼻子指</i> <s>p.3</s></div>
+<div class="gitem"><b>protect</b> <i>保护</i> <s>p.24</s></div>
+<div class="gitem"><b>punch</b> <i>用拳打</i> <s>p.4</s></div>
+<div class="gitem"><b>resist</b> <i>忍住不做</i> <s>p.9</s></div>
+<div class="gitem"><b>roof</b> <i>屋顶</i> <s>p.6</s></div>
+<div class="gitem"><b>scary</b> <i>吓人的</i> <s>p.9</s></div>
+<div class="gitem"><b>secret room</b> <i>密室</i> <s>p.20</s></div>
+<div class="gitem"><b>stick</b> <i>木棍</i> <s>p.5</s></div>
+<div class="gitem"><b>summon</b> <i>召唤</i> <s>p.13</s></div>
+<div class="gitem"><b>swing</b> <i>挥动</i> <s>p.25</s></div>
+<div class="gitem"><b>sword</b> <i>剑</i> <s>p.23</s></div>
+<div class="gitem"><b>totem of undying</b> <i>不死图腾</i> <s>p.26</s></div>
+<div class="gitem"><b>trapped</b> <i>被困住的</i> <s>p.18</s></div>
+<div class="gitem"><b>useful</b> <i>有用的</i> <s>p.21</s></div>
+<div class="gitem"><b>vex</b> <i>恼鬼</i> <s>p.11</s></div>
+<div class="gitem"><b>vindicator</b> <i>卫道士</i> <s>p.16</s></div>
+<div class="gitem"><b>wander</b> <i>逛进、游荡</i> <s>p.7</s></div>
+<div class="gitem"><b>without</b> <i>没有、如果没有</i> <s>p.21</s></div>
+<div class="gitem"><b>woodland mansion</b> <i>林地府邸</i> <s>p.8</s></div>
+</div>
+<div class="foot"><span>Mobs in the Mansion!</span><span>生词表 · 共 53 词</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg notes"><div class="tp-h">Notes · 读后小记</div><div class="nlines"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="foot"><span>Mobs in the Mansion!</span><span>小记</span></div></div></div>
+<div class="sheet back">
+<div class="bk">
+<div class="sig">宅邸怪物 · Scholastic · Minecraft Young Readers · 家庭学习使用</div>
+</div></div>
+</body></html>

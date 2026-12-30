@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ink&#x27;s First Lesson! · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#2f7d86;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+/* 整版页页码角标（保持页码连续，不干扰画面） */
+.sheet.plate .plate-no{position:absolute;right:4mm;bottom:3.5mm;z-index:2;
+  font-size:8pt;color:#6f667c;background:rgba(255,255,255,.78);border-radius:99mm;
+  padding:.5mm 2.6mm;letter-spacing:.4pt}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+
+/* t4 密集档：超长文本页（版权页 / 清单页） */
+.t4 .orig p{font-size:13pt;line-height:1.30}
+.t4 .blk .cn{font-size:10pt;line-height:1.48}
+.t4 .enr p{font-size:10pt;line-height:1.38}
+.t4 .enr .cn{font-size:9.5pt;line-height:1.48}
+.t4 .blk .lab{font-size:6.6pt;margin-bottom:1mm}
+.t4 .blocks{padding:2.4mm 0 1.6mm;gap:2mm}
+.t4 .orig,.t4 .enr,.t4 .blk.cn{padding:2mm 3.4mm 2.4mm}
+.t4 .vcard{padding:1.5mm 3mm;min-height:8.6mm}
+
+/* t5 极密档：超长清单页 */
+.t5 .orig p{font-size:12pt;line-height:1.28}
+.t5 .blk .cn{font-size:9.5pt;line-height:1.45}
+.t5 .enr p{font-size:9.5pt;line-height:1.35}
+.t5 .enr .cn{font-size:9pt;line-height:1.45}
+.t5 .blk .lab{font-size:6.4pt;margin-bottom:.8mm}
+.t5 .blocks{padding:2mm 0 1.4mm;gap:1.8mm}
+.t5 .orig,.t5 .enr,.t5 .blk.cn{padding:1.8mm 3.2mm 2.2mm}
+.t5 .vcard{padding:1.4mm 2.8mm;min-height:8.2mm}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">INK&#x27;S FIRST LESSON!</div>
+<div class="cv-t">Ink&#x27;s First Lesson!</div>
+<div class="cv-zh">Ink 的第一课</div>
+<div class="cv-sub">Minecraft 英文绘本 · 本版原创外传 · 原文 + 扩写 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-au">Scholastic · Minecraft Young Readers</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-01.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 16</small></div><div class="ptitle">One Thing She Had Not Learned<i>还有一样没学</i></div><div class="bname">INK&#x27;S FIRST LESSON!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Ink had been home for a week. She could walk, and <b class="vw">trot</b>, and <b class="vw">gallop</b>, and she knew exactly what an apple was. But there was one thing she had not learned yet: words.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>Ink 来到家里已经一个星期了。<br>它会走，会小跑，会飞奔，还清清楚楚地知道苹果是什么。<br>可是还有一样东西它没学会：词。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Ink had been home for a week. One whole week. She could walk. She could <b class="vw">trot</b>. She could <b class="vw">gallop</b> across the field. She knew exactly what an apple was. Crunch! Yum! But there was one thing she had not learned yet: words.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>Ink 来到家里已经一个星期了。<br>整整一个星期。<br>它会走。<br>它会小跑。<br>它还会在草地上飞奔。<br>它清清楚楚地知道苹果是什么。<br>咔嚓！真香！<br>可是还有一样东西它没学会：词。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">trot</span><span class="cn">小跑</span></div><div class="vcard"><span class="w">gallop</span><span class="cn">飞奔、疾驰</span></div></div></div>
+</div>
+<div class="foot"><span>Ink&#x27;s First Lesson!</span><span>第 1 页 / 共 16 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-02.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 16</small></div><div class="ptitle">Byte Knew Words Byte<i>听得懂</i></div><div class="bname">INK&#x27;S FIRST LESSON!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Byte knew words. &quot;Sit!&quot; said Birch, and Byte sat. &quot;Come!&quot; and Byte came. Ink watched all of this from behind the <b class="vw">fence</b> and swished her tail.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>Byte 听得懂词。<br>“坐下！”伯奇说，Byte 就坐下了。<br>“过来！”Byte 就过来了。<br>Ink 在栅栏后面看着这一切，甩了甩尾巴。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Byte knew words. &#x27;Sit!&#x27; said Birch. Down went Byte. &#x27;Come!&#x27; said Birch. Up ran Byte. Ink watched all of this from behind the <b class="vw">fence</b>. She swished her tail. <b class="vw">Swish</b>, swish. Hmm. She wanted to learn, too.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>Byte 听得懂词。<br>‘坐下！’伯奇说。<br>Byte 就坐下了。<br>‘过来！’伯奇说。<br>Byte 就跑过来了。<br>Ink 在栅栏后面看着这一切。<br>它甩了甩尾巴。<br>唰，唰。<br>嗯。<br>它也想学。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">swish</span><span class="cn">唰地甩动</span></div><div class="vcard"><span class="w">fence</span><span class="cn">栅栏</span></div></div></div>
+</div>
+<div class="foot"><span>Ink&#x27;s First Lesson!</span><span>第 2 页 / 共 16 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 16</small></div><div class="ptitle">Tomorrow, You Learn<i>明天，你学一个词</i></div><div class="bname">INK&#x27;S FIRST LESSON!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Tomorrow we go to the <b class="vw">brook</b> on the other side of the <b class="vw">woods</b>,&quot; said Birch. &quot;That is a long way.&quot; Emmy looked at Ink. &quot;Then tomorrow,&quot; she said, &quot;Ink learns her first word.&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“明天我们去树林另一边的小溪，”伯奇说。<br>“那可是一段远路。”<br>艾米看了看 Ink。<br>“那么明天，”她说，“Ink 要学它的第一个词。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Tomorrow we go to the <b class="vw">brook</b> on the other side of the <b class="vw">woods</b>,&#x27; said Birch. &#x27;That is a long way.&#x27; Emmy looked at Ink. Ink looked back at her. &#x27;Then tomorrow,&#x27; said Emmy, &#x27;Ink learns her first word.&#x27; Birch grinned. Byte wagged his tail.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘明天我们去树林另一边的小溪。’伯奇说。<br>‘那可是一段远路。’<br>艾米看了看 Ink。<br>Ink 也回望着她。<br>‘那么明天，’艾米说，‘Ink 要学它的第一个词。’<br>伯奇咧嘴笑了。<br>Byte 摇了摇尾巴。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">brook</span><span class="cn">小溪</span></div><div class="vcard"><span class="w">woods</span><span class="cn">树林</span></div></div></div>
+</div>
+<div class="foot"><span>Ink&#x27;s First Lesson!</span><span>第 3 页 / 共 16 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 16</small></div><div class="ptitle">The First Word<i>第一个词</i></div><div class="bname">INK&#x27;S FIRST LESSON!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The first word was Whoa. That means stop. Emmy said it, and pulled <b class="vw">gently</b> on the <b class="vw">reins</b>. Ink kept walking. So Emmy said it again, and gave her an apple.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>第一个词是 Whoa。<br>意思就是“停”。<br>艾米说了出来，轻轻拉了拉缰绳。<br>Ink 还在往前走。<br>于是艾米又说了一遍，然后给了它一个苹果。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The first word was Whoa. That means stop. Emmy said it. &#x27;Whoa!&#x27; She pulled <b class="vw">gently</b> on the <b class="vw">reins</b>. Ink kept walking. Clip-clop, clip-clop. So Emmy said it again. &#x27;Whoa!&#x27; Then she gave Ink an apple. Crunch!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>第一个词是 Whoa。<br>意思就是“停”。<br>艾米说了出来。<br>‘Whoa！’<br>她轻轻拉了拉缰绳。<br>Ink 还在往前走。<br>嗒嗒，嗒嗒。<br>于是艾米又说了一遍。<br>‘Whoa！’<br>然后她给了 Ink 一个苹果。<br>咔嚓！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">rein</span><span class="cn">缰绳</span></div><div class="vcard"><span class="w">gently</span><span class="cn">轻轻地</span></div></div></div>
+</div>
+<div class="foot"><span>Ink&#x27;s First Lesson!</span><span>第 4 页 / 共 16 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 16</small></div><div class="ptitle">Three Days<i>练了三天</i></div><div class="bname">INK&#x27;S FIRST LESSON!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>They practiced every day. Whoa. Whoa. Whoa. On the first day Ink did not stop at all. On the second day she slowed down. On the third day — she stopped.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他们每天都练。<br>Whoa。Whoa。Whoa。<br>第一天，Ink 根本不停。<br>第二天，它慢了下来。<br>第三天——它停住了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They practiced every day. Whoa. Whoa. Whoa. On the first day, Ink did not stop at all. Not even a little. On the second day, she slowed down. On the third day — she stopped! &#x27;Whoa!&#x27; said Emmy. &#x27;Yes!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他们每天都练。<br>Whoa。<br>Whoa。<br>Whoa。<br>第一天，Ink 根本不停。<br>一点也不停。<br>第二天，它慢了下来。<br>第三天——它停住了！<br>‘Whoa！’艾米说。<br>‘太好了！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">practice</span><span class="cn">练习</span></div><div class="vcard"><span class="w">slow down</span><span class="cn">慢下来</span></div></div></div>
+</div>
+<div class="foot"><span>Ink&#x27;s First Lesson!</span><span>第 5 页 / 共 16 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 16</small></div><div class="ptitle">Into the Woods<i>走进树林</i></div><div class="bname">INK&#x27;S FIRST LESSON!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>So the next morning they <b class="vw">set off</b> into the woods — Emmy on Ink, Birch on foot, and Byte trotting in front. And that was when Ink saw the trees.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>于是第二天早上，他们出发进了树林——艾米骑着 Ink，伯奇步行，Byte 小跑着走在前面。<br>就在这时，Ink 看见了那些树。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>So the next morning they <b class="vw">set off</b> into the woods. Emmy was on Ink. Birch walked on foot. Byte trotted in front, tail high. Clip-clop, clip-clop. And that was when Ink saw the trees. <b class="vw">Tall</b> trees. Dark trees.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>于是第二天早上，他们出发进了树林。<br>艾米骑在 Ink 背上。<br>伯奇步行。<br>Byte 小跑着走在前面，尾巴翘得高高的。<br>嗒嗒，嗒嗒。<br>就在这时，Ink 看见了那些树。<br>高高的树。<br>黑压压的树。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">set off</span><span class="cn">出发</span></div><div class="vcard"><span class="w">tall</span><span class="cn">高高的</span></div></div></div>
+</div>
+<div class="foot"><span>Ink&#x27;s First Lesson!</span><span>第 6 页 / 共 16 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 16</small></div><div class="ptitle">She Would Not Take Another Step<i>她不肯再走一步</i></div><div class="bname">INK&#x27;S FIRST LESSON!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Big dark trees. Long <b class="vw">shadows</b>. A branch creaking somewhere above. Ink stopped still and would not take another step. Her ears went back. &quot;It&#x27;s all right,&quot; said Emmy quietly. &quot;Walk on.&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>又大又黑的树。<br>长长的影子。<br>头顶什么地方，有根树枝吱呀响。<br>Ink 站住了，一动不动，一步也不肯再走。<br>它的耳朵往后贴。<br>“没事的，”艾米轻轻地说，“往前走。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Big, dark trees. Long <b class="vw">shadows</b> on the path. A branch creaked somewhere above. <b class="vw">Creak</b>... Ink stopped still. She would not take another step. Her ears went back. &#x27;It&#x27;s all right,&#x27; said Emmy quietly. &#x27;Walk on.&#x27; Emmy waited. Clip-clop? No. Ink did not move.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>又大又黑的树。<br>路上长长的影子。<br>头顶什么地方，一根树枝吱呀响了一声。<br>吱呀……<br>Ink 站住了，一动不动。<br>它一步也不肯再走。<br>它的耳朵往后贴。<br>‘没事的，’艾米轻轻地说，‘往前走。’<br>艾米等了等。<br>嗒嗒？<br>没有。<br>Ink 没有动。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">shadow</span><span class="cn">影子</span></div><div class="vcard"><span class="w">creak</span><span class="cn">吱呀响</span></div></div></div>
+</div>
+<div class="foot"><span>Ink&#x27;s First Lesson!</span><span>第 7 页 / 共 16 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 16</small></div><div class="ptitle">Byte Came Back Byte<i>走回来</i></div><div class="bname">INK&#x27;S FIRST LESSON!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Then Byte came back and stood right beside Ink&#x27;s front leg, with his tail up, waiting. And <b class="vw">somehow</b> that helped. Ink took one step. Then another. She followed the little wolf in.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这时，Byte 走了回来，站到 Ink 的前腿旁边，尾巴翘得高高的，等着。<br>不知怎么的，这样就有了用。<br>Ink 迈出了一步。<br>又迈了一步。<br>它跟着这只小狼走了进去。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then Byte came back. He stood right beside Ink&#x27;s front leg. His tail was up. He waited. He did not <b class="vw">bark</b>. He just waited. And <b class="vw">somehow</b> that helped. Ink took one step. Then another. She followed the little wolf in.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>这时，Byte 走了回来。<br>它站到 Ink 的前腿旁边。<br>尾巴翘得高高的。<br>它等着。<br>它没有叫。<br>它只是等着。<br>不知怎么的，这样就有了用。<br>Ink 迈出了一步。<br>又迈了一步。<br>它跟着这只小狼走了进去。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">bark</span><span class="cn">吠叫</span></div><div class="vcard"><span class="w">somehow</span><span class="cn">不知怎么地</span></div></div></div>
+</div>
+<div class="foot"><span>Ink&#x27;s First Lesson!</span><span>第 8 页 / 共 16 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 16</small></div><div class="ptitle">Splash!<i>扑通！</i></div><div class="bname">INK&#x27;S FIRST LESSON!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>They reached the brook, and the water was higher than they expected. Birch slipped on a wet stone and sat down in the water with a splash — and his <b class="vw">basket</b> floated away! &quot;Whoa!&quot; shouted Emmy.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他们到了小溪边，水比他们想的要高。<br>伯奇踩在一块湿石头上，滑了一跤，扑通一声坐进了水里——他的篮子也漂走了！<br>“Whoa！”艾米大喊。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They reached the brook. The water was higher than they expected. Higher and faster. Whoosh! Birch stepped on a wet stone. <b class="vw">Slip</b>! He sat right down in the water. Splash! Cold water! Wet Birch! His <b class="vw">basket</b> floated away! Bobbing, turning... &#x27;Whoa!&#x27; shouted Emmy.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他们到了小溪边。<br>水比他们想的要高。<br>更高，也更急。<br>哗——！<br>伯奇踩上一块湿石头。<br>一滑！<br>他一屁股坐进了水里。<br>扑通！<br>水好凉！<br>伯奇湿透了！<br>他的篮子漂走了！<br>一沉一浮，打着转……<br>‘Whoa！’艾米大喊。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">basket</span><span class="cn">篮子</span></div><div class="vcard"><span class="w">slip</span><span class="cn">滑倒</span></div></div></div>
+</div>
+<div class="foot"><span>Ink&#x27;s First Lesson!</span><span>第 9 页 / 共 16 页</span></div>
+</div></div>
+<div class="sheet t5">
+<div class="art" style="height:140mm"><img src="print_jpg/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 16</small></div><div class="ptitle">Standing Very Still<i>停下，然后走进水里</i></div><div class="bname">INK&#x27;S FIRST LESSON!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Ink did not run. She stood exactly where she was told while Birch climbed up, and then — without being asked — she picked her way down into the water and stood over him, so he could <b class="vw">hold on to</b> her and pull himself out.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>Ink 没有跑。<br>它站在被告知站着的地方，一动不动，看着伯奇从水里爬起来。<br>然后——谁也没叫它——它小心地迈步走进水里，站到伯奇上方，好让他抓住它，把自己拉出来。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Ink did not run. She stood exactly where she was told. Not a step. Birch climbed up out of the water. He was <b class="vw">dripping</b> wet. Then — nobody asked her — Ink picked her way down into the brook. Step, step, step. She stood over Birch. He held on to her. He pulled himself up. &#x27;Good girl,&#x27; he said.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>Ink 没有跑。<br>它站在被告知站着的地方，一动不动。<br>一步也没挪。<br>伯奇从水里爬了起来。<br>他浑身滴着水。<br>然后——谁也没叫它——Ink 小心地迈步走进小溪。<br>一步，一步，一步。<br>它站到了伯奇上方。<br>他抓住它。<br>把自己拉了上去。<br>‘好样的。’他说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">dripping</span><span class="cn">滴着水</span></div><div class="vcard"><span class="w">hold on to</span><span class="cn">抓住、靠着</span></div></div></div>
+</div>
+<div class="foot"><span>Ink&#x27;s First Lesson!</span><span>第 10 页 / 共 16 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 16</small></div><div class="ptitle">Her First Lesson<i>你的第一课</i></div><div class="bname">INK&#x27;S FIRST LESSON!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;You did it,&quot; said Emmy. &quot;You learned your first word — and you did it right when it mattered.&quot; She said &quot;Walk on&quot;, and Ink walked on. All the way home, she did not put a <b class="vw">hoof</b> wrong.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“你做到了，”艾米说。<br>“你学会了第一个词——而且在要紧的时候，你用得一点没错。”<br>她说了声“Walk on”，Ink 就往前走了。<br>一路回到家，它一步也没走错。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;You did it,&#x27; said Emmy. &#x27;You learned your first word. And you did it right when it mattered.&#x27; Emmy patted Ink&#x27;s neck. &#x27;Walk on.&#x27; Ink walked on. Clip-clop, clip-clop. Steady and sure. All the way home, she did not put a <b class="vw">hoof</b> wrong. Not once.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘你做到了。’艾米说。<br>‘你学会了第一个词。’<br>‘而且在要紧的时候，你用得一点没错。’<br>艾米拍了拍 Ink 的脖子。<br>‘往前走。’<br>Ink 往前走了。<br>嗒嗒，嗒嗒。<br>稳稳当当。<br>一路回到家，它一步也没走错。<br>一次也没有。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">matter</span><span class="cn">要紧、重要</span></div><div class="vcard"><span class="w">hoof</span><span class="cn">蹄子</span></div></div></div>
+</div>
+<div class="foot"><span>Ink&#x27;s First Lesson!</span><span>第 11 页 / 共 16 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 16</small></div><div class="ptitle">Whoa<i>停</i></div><div class="bname">INK&#x27;S FIRST LESSON!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>That night Birch painted a little <b class="vw">sign</b> for the stable door. Whoa, it said. Ink&#x27;s first word. Byte read it, or pretended to, and Ink put her head over the fence and snorted at both of them.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>那天晚上，伯奇给马厩门刷了一块小牌子。<br>上面写着：Whoa。<br>这是 Ink 的第一个词。<br>Byte 读了出来，或者假装读了出来；Ink 把脑袋探出栅栏，冲他们俩打了个响鼻。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>That night, Birch painted a little <b class="vw">sign</b>. It was for the stable door. WHOA, it said. Ink&#x27;s first word. What a word! Byte looked at it. He read it — or pretended to. Ink put her head over the fence. <b class="vw">Snort</b>! She snorted at both of them.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>那天晚上，伯奇刷了一块小牌子。<br>是给马厩门挂的。<br>上面写着：WHOA。<br>这是 Ink 的第一个词。<br>好一个词！<br>Byte 看了看牌子。<br>它读了出来——或者假装读了出来。<br>Ink 把脑袋探出栅栏。<br>哼！<br>它冲他们俩打了个响鼻。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sign</span><span class="cn">牌子</span></div><div class="vcard"><span class="w">snort</span><span class="cn">（马）打响鼻</span></div></div></div>
+</div>
+<div class="foot"><span>Ink&#x27;s First Lesson!</span><span>第 12 页 / 共 16 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist">
+<div class="gitem"><b>bark</b> <i>吠叫</i> <s>p.8</s></div>
+<div class="gitem"><b>basket</b> <i>篮子</i> <s>p.9</s></div>
+<div class="gitem"><b>brook</b> <i>小溪</i> <s>p.3</s></div>
+<div class="gitem"><b>creak</b> <i>吱呀响</i> <s>p.7</s></div>
+<div class="gitem"><b>dripping</b> <i>滴着水</i> <s>p.10</s></div>
+<div class="gitem"><b>fence</b> <i>栅栏</i> <s>p.2</s></div>
+<div class="gitem"><b>gallop</b> <i>飞奔、疾驰</i> <s>p.1</s></div>
+<div class="gitem"><b>gently</b> <i>轻轻地</i> <s>p.4</s></div>
+<div class="gitem"><b>hold on to</b> <i>抓住、靠着</i> <s>p.10</s></div>
+<div class="gitem"><b>hoof</b> <i>蹄子</i> <s>p.11</s></div>
+<div class="gitem"><b>matter</b> <i>要紧、重要</i> <s>p.11</s></div>
+<div class="gitem"><b>practice</b> <i>练习</i> <s>p.5</s></div>
+<div class="gitem"><b>rein</b> <i>缰绳</i> <s>p.4</s></div>
+<div class="gitem"><b>set off</b> <i>出发</i> <s>p.6</s></div>
+<div class="gitem"><b>shadow</b> <i>影子</i> <s>p.7</s></div>
+<div class="gitem"><b>sign</b> <i>牌子</i> <s>p.12</s></div>
+<div class="gitem"><b>slip</b> <i>滑倒</i> <s>p.9</s></div>
+<div class="gitem"><b>slow down</b> <i>慢下来</i> <s>p.5</s></div>
+<div class="gitem"><b>snort</b> <i>（马）打响鼻</i> <s>p.12</s></div>
+<div class="gitem"><b>somehow</b> <i>不知怎么地</i> <s>p.8</s></div>
+<div class="gitem"><b>swish</b> <i>唰地甩动</i> <s>p.2</s></div>
+<div class="gitem"><b>tall</b> <i>高高的</i> <s>p.6</s></div>
+<div class="gitem"><b>trot</b> <i>小跑</i> <s>p.1</s></div>
+<div class="gitem"><b>woods</b> <i>树林</i> <s>p.3</s></div>
+</div>
+<div class="foot"><span>Ink&#x27;s First Lesson!</span><span>生词表 · 共 24 词</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg notes"><div class="tp-h">Notes · 读后小记</div><div class="nlines"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="foot"><span>Ink&#x27;s First Lesson!</span><span>小记</span></div></div></div>
+<div class="sheet back">
+<div class="bk">
+<div class="sig">Ink 的第一课 · Scholastic · Minecraft Young Readers · 家庭学习使用</div>
+</div></div>
+</body></html>

@@ -1,0 +1,689 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape from the Nether! · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#d99a26;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+/* 整版页页码角标（保持页码连续，不干扰画面） */
+.sheet.plate .plate-no{position:absolute;right:4mm;bottom:3.5mm;z-index:2;
+  font-size:8pt;color:#6f667c;background:rgba(255,255,255,.78);border-radius:99mm;
+  padding:.5mm 2.6mm;letter-spacing:.4pt}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+
+/* t4 密集档：超长文本页（版权页 / 清单页） */
+.t4 .orig p{font-size:13pt;line-height:1.30}
+.t4 .blk .cn{font-size:10pt;line-height:1.48}
+.t4 .enr p{font-size:10pt;line-height:1.38}
+.t4 .enr .cn{font-size:9.5pt;line-height:1.48}
+.t4 .blk .lab{font-size:6.6pt;margin-bottom:1mm}
+.t4 .blocks{padding:2.4mm 0 1.6mm;gap:2mm}
+.t4 .orig,.t4 .enr,.t4 .blk.cn{padding:2mm 3.4mm 2.4mm}
+.t4 .vcard{padding:1.5mm 3mm;min-height:8.6mm}
+
+/* t5 极密档：超长清单页 */
+.t5 .orig p{font-size:12pt;line-height:1.28}
+.t5 .blk .cn{font-size:9.5pt;line-height:1.45}
+.t5 .enr p{font-size:9.5pt;line-height:1.35}
+.t5 .enr .cn{font-size:9pt;line-height:1.45}
+.t5 .blk .lab{font-size:6.4pt;margin-bottom:.8mm}
+.t5 .blocks{padding:2mm 0 1.4mm;gap:1.8mm}
+.t5 .orig,.t5 .enr,.t5 .blk.cn{padding:1.8mm 3.2mm 2.2mm}
+.t5 .vcard{padding:1.4mm 2.8mm;min-height:8.2mm}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">ESCAPE FROM THE NETHER!</div>
+<div class="cv-t">Escape from the Nether!</div>
+<div class="cv-zh">逃离下界</div>
+<div class="cv-sub">Minecraft Young Readers · Level 2 · 原文 + 扩写 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-au">Scholastic · Minecraft Young Readers</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t3">
+<div class="art" style="height:140mm"><img src="print_jpg/page-01.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 32</small></div><div class="ptitle">Ready for Adventure!<i>整装待发</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy and Birch were ready for adventure! Emmy had a <b class="vw">brand new</b> helmet and <b class="vw">matching</b> boots made of yellow gold. Birch had a brand new sword made of iron.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米和伯奇准备去冒险啦！艾米有一顶全新的金头盔，还有一双相配的金靴子。伯奇有一把全新的铁剑。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy tapped her shiny gold helmet. Clang, clang! Birch swung his iron sword. Whoosh! Byte, their grey-and-white wolf, wagged his tail — thump, thump! Fresh gear, big grins. Ready, set, go!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米拍拍亮闪闪的金头盔。铛，铛！伯奇挥了挥铁剑。嗖！他们的灰白狼 Byte 使劲摇尾巴——咚，咚！新装备，笑开花。预备，出发！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">brand new</span><span class="cn">全新的</span></div><div class="vcard"><span class="w">matching</span><span class="cn">相配的</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 1 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-02.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 32</small></div><div class="ptitle">Let&#x27;s Play Fetch!<i>扔树枝游戏</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Byte, their <b class="vw">loyal</b> wolf, just wanted to play. &quot;We can play <b class="vw">fetch</b>,&quot; said Emmy. &quot;Ready, boy?&quot; asked Birch.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他们忠心的狼 Byte 只想玩。‘我们可以玩捡树枝，’艾米说。‘准备好了吗，小家伙？’伯奇问。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Byte just wanted to play. ‘Let’s play <b class="vw">fetch</b>!’ said Emmy. Birch held a stick high. Byte’s ears pricked up. Swish, swish went his tail.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>Byte 只想玩。‘咱们玩捡树枝吧！’艾米说。伯奇高高举起一根树枝。Byte 竖起耳朵。唰，唰——尾巴扫个不停。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">loyal</span><span class="cn">忠诚的</span></div><div class="vcard"><span class="w">fetch</span><span class="cn">捡回来（游戏）</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 2 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 32</small></div><div class="ptitle">FETCH!<i>接住！</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;FETCH!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>‘去捡回来！’</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>‘FETCH!’ called Birch. Zoom! Byte dashed across the <b class="vw">meadow</b>, paws flying.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘去捡回来！’伯奇喊。嗖！Byte 飞冲过草地，四爪生风。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">dash</span><span class="cn">猛冲</span></div><div class="vcard"><span class="w">meadow</span><span class="cn">草地</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 3 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 32</small></div><div class="ptitle">Where Is Byte? Byte<i>去哪了</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Byte ran after the stick. But he did not <b class="vw">return</b>. &quot;Where did he go?&quot; asked Birch. They both called him.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>Byte 追着树枝跑了。可它没有回来。‘它去哪儿了？’伯奇问。他们俩一起喊它。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Byte ran after the stick. But he did not <b class="vw">return</b>. ‘Byte! Byte!’ they called. Only the wind answered: whoo, whoo. Their smiles faded.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>Byte 追着树枝跑了。可它没有回来。‘Byte！Byte！’他们喊。只有风呼呼地回答：呼，呼。他们的笑容慢慢没了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">return</span><span class="cn">回来</span></div><div class="vcard"><span class="w">fade</span><span class="cn">渐渐消失</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 4 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 32</small></div><div class="ptitle">The Strange Black Blocks<i>神秘的黑色方块</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>They did not find Byte, but they saw something strange. Beneath the trees, they found a <b class="vw">rectangle</b> of blocks made of black <b class="vw">obsidian</b>. The air glowed purple inside it.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他们没有找到 Byte，却看见了些奇怪的东西。在树下，他们发现了一个用黑色黑曜石方块搭成的长方形。里面的空气发出紫色的光。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They did not find Byte. Under the trees, something strange stood: a <b class="vw">rectangle</b> of black <b class="vw">obsidian</b>. Purple light glowed inside it. Shimmer, shimmer. ‘Look!’ whispered Emmy. Paw prints led right in.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他们没找到 Byte。树下立着个奇怪的东西。一个黑曜石做的长方形。里面有紫光在发亮。闪呀，闪呀。‘看！’艾米低声说。一串爪印一直通到里面。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">obsidian</span><span class="cn">黑曜石</span></div><div class="vcard"><span class="w">rectangle</span><span class="cn">长方形</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 5 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 32</small></div><div class="ptitle">Into the Portal<i>探秘传送门</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;It&#x27;s a <b class="vw">portal</b> to the Nether,&quot; said Emmy. She put her hand into the purple light. Her hand disappeared!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>‘这是通往下界的传送门，’艾米说。她把手伸进紫光里。她的手消失了！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>‘It’s a <b class="vw">portal</b> to the Nether,’ said Emmy. She reached into the purple light. Her hand disappeared! Bzzz! She pulled it back — warm and tingly.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘这是通往下界的传送门，’艾米说。她把手伸进紫光。手不见了！滋滋！她赶紧缩回来——暖乎乎的，还发麻。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">portal</span><span class="cn">传送门</span></div><div class="vcard"><span class="w">disappear</span><span class="cn">消失</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 6 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 32</small></div><div class="ptitle">Through the Portal?<i>要进去吗？</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Do you think Byte went <b class="vw">through</b> the portal?&quot; asked Birch. &quot;There is only one way to <b class="vw">find out</b>,&quot; said Emmy. &quot;Come on!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>‘你觉得 Byte 穿过传送门了吗？’伯奇问。‘只有一个办法能弄清楚，’艾米说。‘走吧！’</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>‘Do you think Byte went <b class="vw">through</b> the portal?’ asked Birch. ‘There is only one way to <b class="vw">find out</b>,’ said Emmy. ‘Come on!’ She held out her hand. Birch nodded.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘你觉得 Byte 进传送门了吗？’伯奇问。‘只有进去才知道，’艾米说，‘来吧！’她伸出手。伯奇点点头。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">through</span><span class="cn">穿过</span></div><div class="vcard"><span class="w">find out</span><span class="cn">弄清楚</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 7 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 32</small></div><div class="ptitle">A Whole New World<i>全新的世界</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The two friends leaped into the portal. At first, Birch thought they were still in the forest.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>两个朋友跳进了传送门。一开始，伯奇以为他们还在森林里。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Whoosh! Purple light swirled. Thud! They landed on soft ground. Birch blinked and looked around. Trees. Grass. ‘Still in the forest!’ he said.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>呼！紫光打着转。咚！他们落在软软的地上。伯奇眨眨眼，四下看。树。草。‘还在森林里！’他说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">swirl</span><span class="cn">打转</span></div><div class="vcard"><span class="w">land</span><span class="cn">落地</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 8 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 32</small></div><div class="ptitle">Blue-Green Trees<i>蓝绿色的树</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Then he saw that the trees were <b class="vw">blue-green</b>. So was the grass.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>然后他看见，那些树是蓝绿色的。草也是。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p><b class="vw">Blue-green</b> trees. Blue-green grass. The sky was dark red! Birch grabbed Emmy’s arm. ‘Not our forest,’ he whispered.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>蓝绿色的树。蓝绿色的草。天空是暗红色的！伯奇抓住艾米的胳膊。‘这不是我们的森林，’他小声说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">blue-green</span><span class="cn">蓝绿色的</span></div><div class="vcard"><span class="w">whisper</span><span class="cn">低声说</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 9 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 32</small></div><div class="ptitle">The View from the Vines<i>藤蔓上的风景</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch and Emmy climbed a pair of vines to get a better view of the Nether. Birch gasped in surprise.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇和艾米爬上一对藤蔓，想看得更清楚些下界的样子。伯奇惊讶得倒吸一口气。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Hand over hand, Birch and Emmy climbed a pair of thick vines. Up and up they went. At the top, the Nether opened out. Birch gasped. ‘Whoa!’</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇和艾米一手接一手，攀着粗藤往上爬。爬呀爬。到了顶上，整个下界铺开在眼前。伯奇倒吸一口气。‘哇！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">climb</span><span class="cn">攀爬</span></div><div class="vcard"><span class="w">gasp</span><span class="cn">倒吸一口气</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 10 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 32</small></div><div class="ptitle">A Grey Desert and a Lava Ocean<i>灰色沙漠与岩浆海</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>He saw a grey <b class="vw">desert</b>. He saw a red woodland. And he saw an ocean of <b class="vw">lava</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他看见一片灰色沙漠。他看见一片红色林地。他还看见一片岩浆的海洋。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>A grey <b class="vw">desert</b>. A red woodland, swaying in the hot wind. Beyond it all, an ocean of <b class="vw">lava</b> glowed orange and gold.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>一片灰色沙漠。一片红色林地，在热风里摇晃。远处，一片岩浆海洋闪着橙金色的光。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">desert</span><span class="cn">沙漠</span></div><div class="vcard"><span class="w">lava</span><span class="cn">岩浆</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 11 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 32</small></div><div class="ptitle">Strange Mushrooms<i>怪蘑菇</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch had never seen any place like this in Minecraft. &quot;Even the mushrooms are strange!&quot; Emmy told him with a laugh. She put two blue-green <b class="vw">fungi</b> in her <b class="vw">inventory</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇在《我的世界》里从没见过这样的地方。‘连蘑菇都好奇怪！’艾米笑着告诉他。她把两朵蓝绿色的真菌放进了物品栏。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch had never seen a place like this in Minecraft. Tall <b class="vw">fungi</b> with little orange spots stood everywhere. ‘Even the mushrooms are strange!’ Emmy laughed. She picked two blue-green fungi and tucked them into her pack. ‘Just in case!’</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇在《我的世界》里从没见过这样的地方。长着橙色小点的高大真菌到处都是。‘连蘑菇都好奇怪！’艾米笑着说。她采了两朵蓝绿色真菌，塞进背包。‘以防万一！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">fungi</span><span class="cn">真菌（蘑菇类）</span></div><div class="vcard"><span class="w">inventory</span><span class="cn">物品栏</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 12 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 32</small></div><div class="ptitle">Into the Red Forest<i>走进红色森林</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Setting out to find Byte, they started walking. The strange blue-green forest became a strange red forest.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>为了找 Byte，他们出发了。那片奇怪的蓝绿色森林，变成了奇怪的红色森林。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They set off to find Byte. The blue-green forest turned red. Red <b class="vw">fog</b>. Emmy held her sword <b class="vw">tight</b>. They felt very small.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他们出发去找 Byte。蓝绿色的森林变成了红色。红雾。艾米紧紧握住剑。他们觉得自己好小。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">fog</span><span class="cn">雾</span></div><div class="vcard"><span class="w">tight</span><span class="cn">紧紧的</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 13 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 32</small></div><div class="ptitle">Piglins!<i>猪灵来了！</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch raised his hand. They were being watched. Birch&#x27;s warning was too late. Strange <b class="vw">mobs</b> surrounded them. &quot;Piglins!&quot; cried Emmy.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇抬起手。他们被盯上了。伯奇的警告来得太晚。奇怪的怪物围住了他们。‘猪灵！’艾米喊道。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch raised his hand. ‘Wait.’ Two golden eyes blinked in the red fog. Too late. Strange <b class="vw">mobs</b> stepped out and surrounded them. ‘Piglins!’ cried Emmy.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇抬起手。‘等等。’红雾里有金色的眼睛在眨。太迟了。奇怪的怪物走出来，把他们围住。‘猪灵！’艾米喊。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">mob</span><span class="cn">生物、怪物</span></div><div class="vcard"><span class="w">surround</span><span class="cn">包围</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 14 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">15<small>/ 32</small></div><div class="ptitle">They Liked Her Gold<i>它们喜欢她的金子</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The piglins attacked Birch! But they left Emmy <b class="vw">alone</b>. They liked her gold helmet and gold boots.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>猪灵攻击了伯奇！可它们没去碰艾米。它们喜欢她的金头盔和金靴子。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Piglins attacked Birch! Clang! His iron sword blocked theirs. Emmy? They left her <b class="vw">alone</b>. They stared at her gold helmet and gold boots.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>猪灵攻击了伯奇！铛！他的铁剑挡住了它们的剑。艾米呢？它们没碰她。它们盯着她的金头盔和金靴子。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">attack</span><span class="cn">攻击</span></div><div class="vcard"><span class="w">alone</span><span class="cn">独自、不被打扰</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 15 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">16<small>/ 32</small></div><div class="ptitle">The Golden Helmet Idea<i>金头盔妙计</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy had an idea! She took off her gold helmet and put it on Birch&#x27;s head. The piglins stopped fighting Birch.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米有了个主意！她摘下金头盔，戴在伯奇头上。猪灵们停下了打伯奇的手。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy had an idea! She took off her gold helmet and put it on Birch’s head. Click! It slid over his eyes. The piglins stopped. They blinked. It worked!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米有主意了！她摘下金头盔，戴到伯奇头上。咔！头盔滑下来，盖住了他的眼睛。猪灵不打了。它们眨眨眼。成了！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">slide</span><span class="cn">滑落</span></div><div class="vcard"><span class="w">blink</span><span class="cn">眨眨眼</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 16 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-17.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">17<small>/ 32</small></div><div class="ptitle">To the Fortress<i>去堡垒</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The mobs oinked with happiness. Emmy and Birch followed them to a huge <b class="vw">fortress</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>怪物们高兴地哼哼叫着。艾米和伯奇跟着它们来到一座巨大的堡垒。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>‘<b class="vw">Oink</b>, oink!’ Piglins waved them on. Emmy and Birch followed through the red trees. Ahead stood a huge, dark <b class="vw">fortress</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘哼哼！’猪灵挥手让他们跟上。艾米和伯奇跟着穿过红树林。前面立着一座又大又黑的堡垒。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">oink</span><span class="cn">哼哼（猪叫声）</span></div><div class="vcard"><span class="w">fortress</span><span class="cn">堡垒</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 17 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-18.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">18<small>/ 32</small></div><div class="ptitle">The Treasure Room<i>藏宝室</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>In the fortress, they found a <b class="vw">treasure</b> room filled with gold. Birch opened a <b class="vw">chest</b>. The piglins drew their swords and made angry noises!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>在堡垒里，他们发现一间装满黄金的藏宝室。伯奇打开一个箱子。猪灵们拔出剑，发出愤怒的声音！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Inside the fortress was a <b class="vw">treasure</b> room full of gold. Gold blocks! Big golden carrots! Birch opened a <b class="vw">chest</b>. Creak! Every piglin turned. Their smiles were gone. They drew their swords!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>堡垒里有一间装满黄金的藏宝室。金块！金胡萝卜！伯奇打开一个箱子。嘎吱！每个猪灵都转过头。笑容不见了。它们拔出剑！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">treasure</span><span class="cn">财宝</span></div><div class="vcard"><span class="w">chest</span><span class="cn">箱子</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 18 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-19.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">19<small>/ 32</small></div><div class="ptitle">Smash!<i>砸墙逃跑</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy and Birch escaped the mobs by smashing a big hole in the wall. On the other side was a desert.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米和伯奇在墙上砸出一个大洞，从怪物手里逃了出来。墙的另一边是一片沙漠。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>‘This way!’ cried Emmy. Together they smashed the wall — crack, crumble! A hole opened. They dived through. Behind them, the angry noises faded. Ahead lay a pale grey desert.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘这边！’艾米喊。他们一起砸墙——咔嚓，哗啦！墙破了个洞。他们钻过去。身后愤怒的叫声渐渐远了。前面是一片灰白色的沙漠。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">smash</span><span class="cn">砸</span></div><div class="vcard"><span class="w">escape</span><span class="cn">逃跑</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 19 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-20.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">20<small>/ 32</small></div><div class="ptitle">Soul Sand!<i>灵魂沙！</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Piglins chased them. It was very difficult to run. &quot;This is not ordinary sand,&quot; said Emmy. &quot;It is soul sand!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>猪灵追着他们。跑起来非常困难。‘这不是普通的沙子，’艾米说。‘这是灵魂沙！’</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Piglins chased them! But running was hard. Their feet sank into the brown sand. Slurp, slurp. ‘This is not ordinary sand,’ panted Emmy. ‘It is soul sand!’</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>猪灵追来了！可跑起来好难。他们的脚陷进棕色沙子里。咕吱，咕吱。‘这不是普通的沙子，’艾米喘着气说。‘这是灵魂沙！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">chase</span><span class="cn">追赶</span></div><div class="vcard"><span class="w">sink</span><span class="cn">下沉</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 20 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-21.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">21<small>/ 32</small></div><div class="ptitle">Arrows!<i>箭雨！</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p><b class="vw">Skeletons</b> also started firing <b class="vw">arrows</b> at them! Emmy and Birch ran faster. They could see a portal on the other side of a river of lava!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>骷髅也开始朝他们射箭！艾米和伯奇跑得更快了。他们能看到，在一条岩浆河的对面，有一座传送门！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Twang! Twang! <b class="vw">Skeletons</b> lifted their bows and fired. <b class="vw">Arrows</b> hissed past. ‘Run faster!’ cried Emmy. Legs aching, hearts pounding, on they ran. And there, across a river of lava, stood a portal!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>嘣！嘣！骷髅举起弓射出箭来。箭嗖嗖地飞过。‘快跑！’艾米喊。腿也酸了，心也怦怦跳，他们拼命跑。穿过一条岩浆河，对岸出现了一道传送门！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">skeleton</span><span class="cn">骷髅</span></div><div class="vcard"><span class="w">arrow</span><span class="cn">箭</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 21 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-22.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">22<small>/ 32</small></div><div class="ptitle">Striders to the Rescue<i>炽足兽来帮忙</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;We&#x27;re <b class="vw">trapped</b>,&quot; said Birch. Emmy pointed at two <b class="vw">striders</b> with red skin and stringy hair. &quot;We can&#x27;t cross the lava,&quot; said Emmy, &quot;but striders can!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>‘我们被困住了，’伯奇说。艾米指了指两只炽足兽，它们有红色的皮肤和一缕一缕的毛。‘我们过不去岩浆，’艾米说，‘但炽足兽可以！’</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>‘We’re <b class="vw">trapped</b>,’ said Birch. Then Emmy pointed. There, on top of the lava, stood two <b class="vw">striders</b> — red skin, long thin legs, stringy hair. ‘We can’t cross the lava,’ said Emmy, ‘but striders can!’</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘我们被困住了，’伯奇说。艾米一指。岩浆上站着两只炽足兽。红皮肤、细长腿、一缕一缕的毛。‘我们过不去，’艾米说，‘可炽足兽能过去！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">trapped</span><span class="cn">被困住的</span></div><div class="vcard"><span class="w">strider</span><span class="cn">炽足兽</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 22 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-23.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">23<small>/ 32</small></div><div class="ptitle">Saddle Up<i>骑上去</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy saddled the striders. She and Birch climbed onto the passive mobs, but the striders stood there, chirping.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米给炽足兽装上了马鞍。她和伯奇爬到这两只温顺的生物背上，可炽足兽只是站在那里啾啾叫。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy put <b class="vw">saddles</b> on the striders. ‘Up you get!’ She and Birch climbed on. But the striders just stood there, chirping. ‘Move, please?’ said Birch.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米给炽足兽装上马鞍。‘上去吧！’她和伯奇爬上去。可炽足兽只是站着，啾啾叫。‘动一动呀，求你了？’伯奇说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">saddle</span><span class="cn">马鞍</span></div><div class="vcard"><span class="w">chirp</span><span class="cn">啾啾叫</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 23 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-24.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">24<small>/ 32</small></div><div class="ptitle">The Fungi Trick<i>诡异菌妙计</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy offered them <b class="vw">carrots</b>. They just kept chirping. Birch had an idea. Carrots did not grow in the Nether. Maybe striders did not eat them.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米把胡萝卜递给它们。它们只顾着啾啾叫。伯奇有了个主意。下界不长胡萝卜。也许炽足兽不吃胡萝卜。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy offered them <b class="vw">carrots</b>. Chirp, chirp. They turned away. Birch had an idea. ‘Carrots don’t grow in the Nether,’ he said. ‘Maybe striders don’t eat them!’</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米把胡萝卜递给它们。啾啾。它们把头扭开了。伯奇有了个主意。‘下界又不长胡萝卜，’他说。‘也许炽足兽不吃这个！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">carrot</span><span class="cn">胡萝卜</span></div><div class="vcard"><span class="w">offer</span><span class="cn">递给</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 24 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-25.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">25<small>/ 32</small></div><div class="ptitle">&quot;Offer Them the Fungi!&quot;<i>喂它们蘑菇！</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Quick! Offer them the blue-green fungi,&quot; Birch shouted, as a floating <b class="vw">ghast</b> joined the skeletons and piglins.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>‘快！把蓝绿色真菌给它们！’伯奇喊道，这时一只飘浮的恶魂加入了骷髅和猪灵那边。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>‘Quick! Offer them the blue-green fungi!’ shouted Birch. Emmy held them out. A huge white <b class="vw">ghast</b> drifted down, crying like a baby. Waaah!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘快！把蓝绿色真菌给它们！’伯奇喊。艾米把真菌递过去。一只巨大的白色恶魂飘下来。它像娃娃一样哭着。哇——！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">ghast</span><span class="cn">恶魂</span></div><div class="vcard"><span class="w">drift</span><span class="cn">飘</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 25 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-26.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">26<small>/ 32</small></div><div class="ptitle">The Great Lava Race<i>岩浆大冲刺</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>When the striders saw the fungi, they started running! Emmy and Birch raced toward the portal.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>炽足兽一看到真菌，就撒腿跑了起来！艾米和伯奇朝着传送门飞奔。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The striders saw the fungi and ran! Long legs blurred. Emmy and Birch held tight. Ahead, the portal grew bigger and bigger!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>炽足兽一看见真菌就跑了！长腿快成了一道影子。艾米和伯奇抓紧了。前面，传送门越来越大！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">race</span><span class="cn">飞奔</span></div><div class="vcard"><span class="w">blur</span><span class="cn">模糊不清</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 26 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-27.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">27<small>/ 32</small></div><div class="ptitle">Byte Was Waiting Byte<i>在等他们</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>On the other side of the portal, they could see Byte. He was waiting for them. He had his stick in his mouth. They were going to <b class="vw">make it</b>!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>在传送门的另一边，他们能看见 Byte。他在等着他们。他嘴里叼着那根树枝。他们就要成功了！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then, through the purple shimmer, they saw him. Byte! He sat right there on the other side, waiting — his stick still in his mouth. ‘BYTE!’ they shouted. They were going to <b class="vw">make it</b>!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>接着，透过紫色的闪光，他们看见了他。Byte！它就坐在另一边等着——嘴里还叼着那根树枝。‘Byte！’他们一起喊。他们要成功啦！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">wait</span><span class="cn">等待</span></div><div class="vcard"><span class="w">make it</span><span class="cn">成功到达</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 27 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-28.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">28<small>/ 32</small></div><div class="ptitle">Home Sweet Home<i>回家真好</i></div><div class="bname">ESCAPE FROM THE NETHER!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p><b class="vw">Safe</b> in the Overworld, Emmy threw the stick. Byte fetched it, and then Birch threw it. Playing with Byte was a great end to a great adventure!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>安全回到主世界，艾米扔出树枝。Byte 把它叼了回来，接着伯奇又扔了出去。和 Byte 一起玩，为这次大冒险画上了完美的句号！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Back in the Overworld, they tumbled onto soft green grass. Byte licked their faces — <b class="vw">lick</b>, lick! Emmy laughed and threw the stick. ‘FETCH!’ Off ran Byte, tail wagging. A great end to a great adventure!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>回到主世界，他们跌在软软的绿草地上。Byte 扑上来舔他们的脸——舔舔！艾米笑着扔出树枝。‘去捡！’Byte 摇着尾巴跑走了。一次大冒险的完美收尾！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">lick</span><span class="cn">舔</span></div><div class="vcard"><span class="w">safe</span><span class="cn">安全的</span></div></div></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>第 28 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist c3">
+<div class="gitem"><b>alone</b> <i>独自、不被打扰</i> <s>p.15</s></div>
+<div class="gitem"><b>arrow</b> <i>箭</i> <s>p.21</s></div>
+<div class="gitem"><b>attack</b> <i>攻击</i> <s>p.15</s></div>
+<div class="gitem"><b>blink</b> <i>眨眨眼</i> <s>p.16</s></div>
+<div class="gitem"><b>blue-green</b> <i>蓝绿色的</i> <s>p.9</s></div>
+<div class="gitem"><b>blur</b> <i>模糊不清</i> <s>p.26</s></div>
+<div class="gitem"><b>brand new</b> <i>全新的</i> <s>p.1</s></div>
+<div class="gitem"><b>carrot</b> <i>胡萝卜</i> <s>p.24</s></div>
+<div class="gitem"><b>chase</b> <i>追赶</i> <s>p.20</s></div>
+<div class="gitem"><b>chest</b> <i>箱子</i> <s>p.18</s></div>
+<div class="gitem"><b>chirp</b> <i>啾啾叫</i> <s>p.23</s></div>
+<div class="gitem"><b>climb</b> <i>攀爬</i> <s>p.10</s></div>
+<div class="gitem"><b>dash</b> <i>猛冲</i> <s>p.3</s></div>
+<div class="gitem"><b>desert</b> <i>沙漠</i> <s>p.11</s></div>
+<div class="gitem"><b>disappear</b> <i>消失</i> <s>p.6</s></div>
+<div class="gitem"><b>drift</b> <i>飘</i> <s>p.25</s></div>
+<div class="gitem"><b>escape</b> <i>逃跑</i> <s>p.19</s></div>
+<div class="gitem"><b>fade</b> <i>渐渐消失</i> <s>p.4</s></div>
+<div class="gitem"><b>fetch</b> <i>捡回来（游戏）</i> <s>p.2</s></div>
+<div class="gitem"><b>find out</b> <i>弄清楚</i> <s>p.7</s></div>
+<div class="gitem"><b>fog</b> <i>雾</i> <s>p.13</s></div>
+<div class="gitem"><b>fortress</b> <i>堡垒</i> <s>p.17</s></div>
+<div class="gitem"><b>fungi</b> <i>真菌（蘑菇类）</i> <s>p.12</s></div>
+<div class="gitem"><b>gasp</b> <i>倒吸一口气</i> <s>p.10</s></div>
+<div class="gitem"><b>ghast</b> <i>恶魂</i> <s>p.25</s></div>
+<div class="gitem"><b>inventory</b> <i>物品栏</i> <s>p.12</s></div>
+<div class="gitem"><b>land</b> <i>落地</i> <s>p.8</s></div>
+<div class="gitem"><b>lava</b> <i>岩浆</i> <s>p.11</s></div>
+<div class="gitem"><b>lick</b> <i>舔</i> <s>p.28</s></div>
+<div class="gitem"><b>loyal</b> <i>忠诚的</i> <s>p.2</s></div>
+<div class="gitem"><b>make it</b> <i>成功到达</i> <s>p.27</s></div>
+<div class="gitem"><b>matching</b> <i>相配的</i> <s>p.1</s></div>
+<div class="gitem"><b>meadow</b> <i>草地</i> <s>p.3</s></div>
+<div class="gitem"><b>mob</b> <i>生物、怪物</i> <s>p.14</s></div>
+<div class="gitem"><b>obsidian</b> <i>黑曜石</i> <s>p.5</s></div>
+<div class="gitem"><b>offer</b> <i>递给</i> <s>p.24</s></div>
+<div class="gitem"><b>oink</b> <i>哼哼（猪叫声）</i> <s>p.17</s></div>
+<div class="gitem"><b>portal</b> <i>传送门</i> <s>p.6</s></div>
+<div class="gitem"><b>race</b> <i>飞奔</i> <s>p.26</s></div>
+<div class="gitem"><b>rectangle</b> <i>长方形</i> <s>p.5</s></div>
+<div class="gitem"><b>return</b> <i>回来</i> <s>p.4</s></div>
+<div class="gitem"><b>saddle</b> <i>马鞍</i> <s>p.23</s></div>
+<div class="gitem"><b>safe</b> <i>安全的</i> <s>p.28</s></div>
+<div class="gitem"><b>sink</b> <i>下沉</i> <s>p.20</s></div>
+<div class="gitem"><b>skeleton</b> <i>骷髅</i> <s>p.21</s></div>
+<div class="gitem"><b>slide</b> <i>滑落</i> <s>p.16</s></div>
+<div class="gitem"><b>smash</b> <i>砸</i> <s>p.19</s></div>
+<div class="gitem"><b>strider</b> <i>炽足兽</i> <s>p.22</s></div>
+<div class="gitem"><b>surround</b> <i>包围</i> <s>p.14</s></div>
+<div class="gitem"><b>swirl</b> <i>打转</i> <s>p.8</s></div>
+<div class="gitem"><b>through</b> <i>穿过</i> <s>p.7</s></div>
+<div class="gitem"><b>tight</b> <i>紧紧的</i> <s>p.13</s></div>
+<div class="gitem"><b>trapped</b> <i>被困住的</i> <s>p.22</s></div>
+<div class="gitem"><b>treasure</b> <i>财宝</i> <s>p.18</s></div>
+<div class="gitem"><b>wait</b> <i>等待</i> <s>p.27</s></div>
+<div class="gitem"><b>whisper</b> <i>低声说</i> <s>p.9</s></div>
+</div>
+<div class="foot"><span>Escape from the Nether!</span><span>生词表 · 共 56 词</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg notes"><div class="tp-h">Notes · 读后小记</div><div class="nlines"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="foot"><span>Escape from the Nether!</span><span>小记</span></div></div></div>
+<div class="sheet back">
+<div class="bk">
+<div class="sig">逃离下界 · Scholastic · Minecraft Young Readers · 家庭学习使用</div>
+</div></div>
+</body></html>

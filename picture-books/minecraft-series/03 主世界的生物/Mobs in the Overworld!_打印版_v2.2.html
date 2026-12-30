@@ -1,0 +1,723 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobs in the Overworld! · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#4f8a2f;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+/* 整版页页码角标（保持页码连续，不干扰画面） */
+.sheet.plate .plate-no{position:absolute;right:4mm;bottom:3.5mm;z-index:2;
+  font-size:8pt;color:#6f667c;background:rgba(255,255,255,.78);border-radius:99mm;
+  padding:.5mm 2.6mm;letter-spacing:.4pt}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+
+/* t4 密集档：超长文本页（版权页 / 清单页） */
+.t4 .orig p{font-size:13pt;line-height:1.30}
+.t4 .blk .cn{font-size:10pt;line-height:1.48}
+.t4 .enr p{font-size:10pt;line-height:1.38}
+.t4 .enr .cn{font-size:9.5pt;line-height:1.48}
+.t4 .blk .lab{font-size:6.6pt;margin-bottom:1mm}
+.t4 .blocks{padding:2.4mm 0 1.6mm;gap:2mm}
+.t4 .orig,.t4 .enr,.t4 .blk.cn{padding:2mm 3.4mm 2.4mm}
+.t4 .vcard{padding:1.5mm 3mm;min-height:8.6mm}
+
+/* t5 极密档：超长清单页 */
+.t5 .orig p{font-size:12pt;line-height:1.28}
+.t5 .blk .cn{font-size:9.5pt;line-height:1.45}
+.t5 .enr p{font-size:9.5pt;line-height:1.35}
+.t5 .enr .cn{font-size:9pt;line-height:1.45}
+.t5 .blk .lab{font-size:6.4pt;margin-bottom:.8mm}
+.t5 .blocks{padding:2mm 0 1.4mm;gap:1.8mm}
+.t5 .orig,.t5 .enr,.t5 .blk.cn{padding:1.8mm 3.2mm 2.2mm}
+.t5 .vcard{padding:1.4mm 2.8mm;min-height:8.2mm}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">MOBS IN THE OVERWORLD!</div>
+<div class="cv-t">Mobs in the Overworld!</div>
+<div class="cv-zh">主世界的生物</div>
+<div class="cv-sub">Minecraft Young Readers · Step 3 · 原文 + 扩写 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-au">Scholastic · Minecraft Young Readers</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-01.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 34</small></div><div class="ptitle">A Stick in the Air<i>抛向空中的树枝</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch threw a stick high into the air. It flew above the houses of a Minecraft <b class="vw">village</b>. His pet wolf, Byte, ran after the stick.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇把一根树枝高高抛向空中。<br>它飞过了一个 Minecraft 村庄的房屋。<br>他的宠物狼 Byte 追着树枝跑了出去。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Whoosh! The stick spun up and up. It sailed over the blocky rooftops. &#x27;Go on, Byte!&#x27; laughed Birch. Their grey-and-white wolf shot after it, ears flying in the wind. His red <b class="vw">collar</b> glowed bright.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>呼——！<br>树枝转着圈，往上飞，往上飞。<br>它飞过方块房子的屋顶。<br>‘去呀，Byte！’伯奇哈哈大笑。<br>他们灰白色的狼追了上去。<br>风灌进它的耳朵里。<br>它的红项圈亮闪闪的。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">village</span><span class="cn">村庄</span></div><div class="vcard"><span class="w">collar</span><span class="cn">项圈</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 1 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-02.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 34</small></div><div class="ptitle">Emmy Has a Plan Emmy<i>的计划</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>His friend Emmy did not have a <b class="vw">pet</b>. But she had a <b class="vw">plan</b> to find one.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他的朋友艾米没有宠物。<br>可是她有个计划，要去找一只。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Byte trotted back with the stick. Emmy patted his head. &#x27;I want a <b class="vw">pet</b>, too,&#x27; she said. She tapped her chin and smiled.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>Byte 叼着树枝跑了回来。<br>艾米拍了拍它的头。<br>‘我也想要一只宠物。’她说。<br>她点了点下巴，笑了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">pet</span><span class="cn">宠物</span></div><div class="vcard"><span class="w">plan</span><span class="cn">计划</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 2 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 34</small></div><div class="ptitle">Let&#x27;s Go Exploring!<i>出发去探险</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Let&#x27;s go exploring,&quot; said Emmy. &quot;Somewhere in the <b class="vw">Overworld</b>, I will find my <b class="vw">perfect</b> pet.&quot; Byte wagged his tail. They liked exploring.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“我们去探险吧，”艾米说。<br>“在主世界的某个地方，我会找到最完美的宠物。”<br>Byte 摇了摇尾巴。<br>他们喜欢探险。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Let&#x27;s go exploring!&#x27; said Emmy. She pulled on her boots. &#x27;Somewhere in the <b class="vw">Overworld</b>, I will find my <b class="vw">perfect</b> pet.&#x27; Byte wagged his tail so fast it blurred. Off they went!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘出发去探险喽！’艾米说。<br>她蹬上了靴子。<br>‘我会在主世界找到最完美的宠物。’<br>Byte 尾巴摇得飞快，都看不清了。<br>他们出发了！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">perfect</span><span class="cn">完美的</span></div><div class="vcard"><span class="w">Overworld</span><span class="cn">主世界</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 3 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 34</small></div><div class="ptitle">What Are Mobs?<i>什么是 mob</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The <b class="vw">creatures</b> of Minecraft were called mobs. Emmy and Birch knew that some mobs were peaceful and some mobs were <b class="vw">hostile</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>Minecraft 里的生物叫作 mob。<br>艾米和伯奇知道，有些 mob 是和平的，有些 mob 是有敌意的。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Mobs,&#x27; said Emmy, &#x27;are all the <b class="vw">creatures</b> of Minecraft.&#x27; &#x27;Some peaceful, like sheep. Some <b class="vw">hostile</b>, like skeletons.&#x27; Birch nodded. &#x27;Then we look for the peaceful ones.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘Mob，’艾米说，‘就是 Minecraft 里的各种生物。’<br>‘有些是和平的，比如羊。’<br>‘有些是有敌意的，比如骷髅。’<br>伯奇点点头。<br>‘那我们找和平的。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">creature</span><span class="cn">生物</span></div><div class="vcard"><span class="w">hostile</span><span class="cn">有敌意的</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 4 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 34</small></div><div class="ptitle">The Village Mobs<i>村庄里的生物</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>There were many <b class="vw">passive</b> mobs in the village. Emmy saw sheep and chickens, a pig and a cow.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>村子里有很多温顺的 mob。<br>艾米看见了绵羊和鸡，还有一头猪和一头奶牛。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The village was full of <b class="vw">passive</b> mobs. Baa! Cluck, cluck! Oink! Moo! A <b class="vw">fluffy</b> sheep, two brown chickens, a round pink pig and a big cow. &#x27;So happy!&#x27; said Emmy.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>村子里到处都是温顺的生物。<br>咩！<br>咯咯，咯咯！<br>哼哧！<br>哞！<br>一只毛茸茸的绵羊。<br>两只棕色的鸡，一只圆滚滚的粉红猪。<br>还有一头大奶牛。<br>‘它们好开心呀！’艾米说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">passive</span><span class="cn">温顺的（不主动攻击）</span></div><div class="vcard"><span class="w">fluffy</span><span class="cn">毛茸茸的</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 5 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 34</small></div><div class="ptitle">They Belong to the Villagers<i>它们属于村民</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;These mobs <b class="vw">belong to</b> the <b class="vw">villagers</b>,&quot; Birch said. Emmy agreed, so they went looking elsewhere for a mob to tame.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“这些生物都属于村民，”伯奇说。<br>艾米同意了，于是他们到别处去找可以驯服的 mob。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Careful,&#x27; said Birch. &#x27;These mobs <b class="vw">belong to</b> the <b class="vw">villagers</b>.&#x27; A villager with a big nose waved. Emmy waved back. &#x27;Then let&#x27;s look somewhere else,&#x27; she said, &#x27;for a mob I can tame.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘小心。’伯奇说。<br>‘这些生物都是村民的。’<br>一个长着大鼻子的村民朝他们挥挥手。<br>艾米也挥挥手。<br>‘那我们换个地方找找。’她说。<br>‘找一只我能驯服的。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">belong to</span><span class="cn">属于</span></div><div class="vcard"><span class="w">villager</span><span class="cn">村民</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 6 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 34</small></div><div class="ptitle">The Taiga<i>针叶林</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>In a <b class="vw">chilly</b> forest called a <b class="vw">taiga</b>, they found three rabbits. Emmy thought they were very cute.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>在一片名叫针叶林的寒冷森林里，他们找到了三只兔子。<br>艾米觉得它们非常可爱。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They walked a long way. The air grew cold and smelled of pine. Snow dusted the dark green trees. &#x27;Look!&#x27; whispered Emmy. Three little rabbits nibbled the grass.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他们走了好远。<br>空气变冷了，还有松树的味儿。<br>白雪薄薄地盖在深绿的树上。<br>‘看！’艾米小声说。<br>三只小兔子在啃草。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">chilly</span><span class="cn">冷飕飕的</span></div><div class="vcard"><span class="w">taiga</span><span class="cn">针叶林</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 7 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 34</small></div><div class="ptitle">A Bunny Needs a Family<i>小兔子需要家人</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>But she did not want to take a <b class="vw">bunny</b> from its family. Byte scared a <b class="vw">fox</b> away. GRRRR!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>可是她不想把一只小兔子从它家人身边带走。<br>Byte 把一只狐狸吓跑了。<br>嗷呜——！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Do we take one home?&#x27; asked Birch. Emmy shook her head. &#x27;No. A <b class="vw">bunny</b> needs its family.&#x27; Soon an orange <b class="vw">fox</b> crept close. GRRRR! Byte charged and chased it away.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘我们要带一只回家吗？’伯奇问。<br>艾米摇摇头。<br>‘不行。小兔子需要它的家人。’<br>就在这时，一只橙色的狐狸悄悄凑了过来。<br>嗷呜——！<br>Byte 冲上去，把它赶跑了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">bunny</span><span class="cn">小兔子</span></div><div class="vcard"><span class="w">fox</span><span class="cn">狐狸</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 8 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 34</small></div><div class="ptitle">What Luck!<i>好运气！</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch spotted a bees&#x27; <b class="vw">nest</b>. What luck! Emmy could keep the bees, and he could collect the <b class="vw">honey</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇发现了一个蜂窝。<br>运气真好！<br>艾米可以留下蜜蜂，他可以收蜂蜜。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then Birch looked up. &#x27;A bees&#x27; <b class="vw">nest</b>!&#x27; he shouted. A golden nest hung from a branch, buzzing softly. &#x27;You keep the bees,&#x27; he said. &#x27;I&#x27;ll collect the <b class="vw">honey</b>!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>然后伯奇抬起了头。<br>‘一个蜂窝！’他大叫。<br>一个金色的蜂窝挂在树枝上，嗡嗡地响。<br>‘蜜蜂归你养，’他说。<br>‘蜂蜜我来收！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">nest</span><span class="cn">蜂窝、巢</span></div><div class="vcard"><span class="w">honey</span><span class="cn">蜂蜜</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 9 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 34</small></div><div class="ptitle">&quot;Wait!&quot; 「<i>等一下！」</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Wait!&quot; cried Emmy. Birch only wanted to <b class="vw">knock</b> the nest out of the tree, but he had forgotten to build a <b class="vw">campfire</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“等一下！”艾米喊。<br>伯奇只想把蜂窝从树上打下来，可他忘了先搭一堆篝火。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Wait!&#x27; cried Emmy. Too late! Birch had already grabbed a long stick. He only wanted to <b class="vw">knock</b> the nest down. But he had forgotten to build a <b class="vw">campfire</b> first!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘等一下！’艾米喊。<br>太晚了！<br>伯奇已经抓起了一根长树枝。<br>他只想把蜂窝捅下来。<br>可是他忘了先点一堆篝火！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">knock</span><span class="cn">敲、打落</span></div><div class="vcard"><span class="w">campfire</span><span class="cn">篝火</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 10 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 34</small></div><div class="ptitle">Angry Bees<i>愤怒的蜜蜂</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Now the bees were <b class="vw">angry</b>. BUZZZZZZ! The bees chased Emmy, Birch and Byte out of the woods.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>现在蜜蜂生气了。<br>嗡——！<br>蜜蜂把艾米、伯奇和 Byte 一路追出了树林。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>BUZZZZZZ! Out swarmed the whole nest! The bees chased Emmy, Birch and Byte out of the woods. &#x27;Not the bees!&#x27; yelled Birch.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>嗡——！<br>整窝蜜蜂一下子全飞了出来！<br>蜜蜂追着艾米、伯奇和 Byte 一直追出树林。<br>‘别追啦，蜜蜂！’伯奇大喊。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">angry</span><span class="cn">生气的</span></div><div class="vcard"><span class="w">chase</span><span class="cn">追</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 11 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 34</small></div><div class="ptitle">No Bugs, Please<i>不要虫子</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Bugs do not make good pets,&quot; said Emmy. &quot;No bees, please. And no <b class="vw">spiders</b>.&quot; &quot;And no <b class="vw">silverfish</b>!&quot; said Birch. &quot;Yuck!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“虫子可当不了好宠物，”艾米说。<br>“不要蜜蜂，谢谢。也不要蜘蛛。”<br>“还要加上蠹虫！”伯奇说。<br>“太恶心了！”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They flopped down on the grass. &#x27;Bugs do not make good pets,&#x27; said Emmy. &#x27;No bees, please. And no <b class="vw">spiders</b>.&#x27; &#x27;And no <b class="vw">silverfish</b>!&#x27; said Birch. &#x27;Yuck!&#x27; They burst out laughing.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他们一屁股坐在草地上。<br>‘虫子可当不了好宠物。’艾米说。<br>‘不要蜜蜂，谢谢。也不要蜘蛛。’<br>‘还要加上蠹虫！’伯奇说。<br>‘太恶心了！’<br>他们对看了一眼，哈哈大笑起来。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">spider</span><span class="cn">蜘蛛</span></div><div class="vcard"><span class="w">silverfish</span><span class="cn">蠹虫</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 12 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 34</small></div><div class="ptitle">Into the Cave<i>走进洞穴</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The friends entered a <b class="vw">cave</b>. It was a <b class="vw">shortcut</b> through the mountain. They saw some bats sleeping high above.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>朋友们走进了一个洞穴。<br>这是一条穿过大山的近路。<br>他们看见高高的洞顶上有一些蝙蝠在睡觉。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The mountain was in the way. They took a <b class="vw">shortcut</b> — straight into a <b class="vw">cave</b>. Drip, drip. High above them, a little group of bats hung upside down, fast asleep.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>大山挡在前面。<br>他们抄了个近路——直接走进一个洞穴。<br>滴答，滴答。<br>高高的洞顶上，一小群蝙蝠倒挂着，睡得正香。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">cave</span><span class="cn">洞穴</span></div><div class="vcard"><span class="w">shortcut</span><span class="cn">近路</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 13 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 34</small></div><div class="ptitle">Something in the Dark<i>黑暗中的东西</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>But there were other mobs living in the <b class="vw">dark</b> — hostile mobs!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>可是黑暗里还住着别的 mob——有敌意的 mob！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They were not alone down here. Something moved in the <b class="vw">dark</b>. &#x27;Hostile mobs,&#x27; whispered Emmy. &#x27;Stay close.&#x27; Byte growled low.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>下面不止他们几个。<br>暗处有什么东西动了一下。<br>‘敌对生物。’艾米小声说。<br>‘跟紧我。’<br>Byte 低声呜呜叫。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">dark</span><span class="cn">黑暗</span></div><div class="vcard"><span class="w">growl</span><span class="cn">低吼</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 14 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">15<small>/ 34</small></div><div class="ptitle">Movement in the Shadows<i>暗影里动了</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy and Birch saw movement in the shadows. A <b class="vw">slime</b> bounced. A skeleton rode towards them on a spider&#x27;s back. A <b class="vw">zombie</b> shuffled.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米和伯奇看见暗影里有东西在动。<br>一只史莱姆弹了过来。<br>一具骷髅骑在蜘蛛背上朝他们冲来。<br>一只僵尸拖着脚走。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then they saw them all at once. Boing — a green <b class="vw">slime</b> bounced! A skeleton rode toward them on a big spider&#x27;s back. A <b class="vw">zombie</b> shuffled along, arms out. &#x27;Here they come!&#x27; said Emmy.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>然后，他们一下子全看见了。<br>嘣——一只绿色的史莱姆弹了过来！<br>一具骷髅骑在一只大蜘蛛背上，朝他们奔来。<br>一只僵尸拖着脚走来，伸着胳膊。<br>‘它们来了！’艾米说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">slime</span><span class="cn">史莱姆</span></div><div class="vcard"><span class="w">zombie</span><span class="cn">僵尸</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 15 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">16<small>/ 34</small></div><div class="ptitle">The Battle<i>洞中大战</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Byte leapt at the skeleton, while Birch fought the spider. Emmy used her bow to send <b class="vw">arrows</b> flying at the zombie and the slime.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>Byte 扑向骷髅，伯奇对付蜘蛛。<br>艾米用弓把箭射向僵尸和史莱姆。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Go!&#x27; cried Emmy. Byte leapt at the skeleton. Birch swung his iron sword at the spider — clang! Emmy drew her bow and sent <b class="vw">arrows</b> flying at the zombie and the slime.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘上！’艾米喊。<br>Byte 朝骷髅扑了过去。<br>伯奇挥起铁剑，砍向蜘蛛——铛！<br>艾米拉开弓，箭朝僵尸和史莱姆飞了过去。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">arrow</span><span class="cn">箭</span></div><div class="vcard"><span class="w">leap</span><span class="cn">扑过去</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 16 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-17.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">17<small>/ 34</small></div><div class="ptitle">The Bats Wake<i>蝙蝠惊醒</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>All the noise woke the bats! They fluttered everywhere! There was a light ahead. Emmy and Birch fought their way towards it. They made it! Phew! Outside the <b class="vw">cavern</b>, the sun was still shining.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这么大的动静把蝙蝠都吵醒了！<br>它们到处乱飞！<br>前面有一道光。<br>艾米和伯奇一路打过去。<br>他们成功了！<br>呼！<br>洞穴外面，太阳还照着。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>All the noise woke the bats! Whoosh — they fluttered everywhere. Then Emmy saw a bright light ahead. &#x27;This way!&#x27; They fought their way toward it and burst out into the sunshine. Phew! &#x27;We made it!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>这么大的动静把蝙蝠全吵醒了！<br>呼啦——它们到处乱飞。<br>这时，艾米看见前面有一道亮光。<br>‘这边走！’<br>他们一边打一边往前冲。<br>一下子冲进了阳光里。<br>‘呼！’<br>‘我们出来了！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">flutter</span><span class="cn">扑腾乱飞</span></div><div class="vcard"><span class="w">cavern</span><span class="cn">大洞穴</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 17 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-18.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">18<small>/ 34</small></div><div class="ptitle">The Bamboo Jungle<i>竹林</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>They soon found a jungle full of <b class="vw">bamboo</b>, where a baby <b class="vw">panda</b> was doing flips in the grass.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他们很快找到了一片长满竹子的丛林，一只小熊猫正在草地上翻跟头。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Beyond the mountain, they found a green jungle. Tall <b class="vw">bamboo</b> swayed in the warm air. A little baby <b class="vw">panda</b> was doing flips in the grass — tumble, flop! &#x27;Aw!&#x27; said Emmy. &#x27;So cute!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>翻过大山，他们找到一片绿色的丛林。<br>高高的竹子在暖风里摇晃。<br>一只小熊猫正在草地上翻跟头——滚一圈，扑通！<br>‘哎呀！’艾米说。<br>‘太可爱了！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">bamboo</span><span class="cn">竹子</span></div><div class="vcard"><span class="w">panda</span><span class="cn">熊猫</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 18 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-19.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">19<small>/ 34</small></div><div class="ptitle">ACHOO!<i>阿嚏！</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>ACHOO! The baby panda sneezed. A <b class="vw">slimeball</b> flew from the panda&#x27;s nose and almost hit Birch! Maybe a panda was not Emmy&#x27;s perfect pet.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>阿嚏！<br>小熊猫打了个喷嚏。<br>一颗黏液球从熊猫的鼻子里飞出来，差点打中伯奇！<br>也许熊猫不是艾米最完美的宠物。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Aw, so cute! Can I—&#x27; Emmy began. ACHOO! The baby panda sneezed. A green <b class="vw">slimeball</b> shot from its nose and zipped past Birch. &#x27;Whoa!&#x27; he yelped, ducking. Emmy giggled. &#x27;Maybe a panda is not my pet after all.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘哎呀，太可爱了！我能……’艾米刚开口。<br>阿——嚏！<br>小熊猫打了个喷嚏。<br>一颗绿色的黏液球从它鼻子里喷出来。<br>嗖地擦着伯奇飞了过去。<br>‘哇！’他叫了一声，赶紧低头。<br>艾米咯咯直笑。<br>‘嗯……也许熊猫当不了我的宠物。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sneeze</span><span class="cn">打喷嚏</span></div><div class="vcard"><span class="w">slimeball</span><span class="cn">黏液球</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 19 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-20.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">20<small>/ 34</small></div><div class="ptitle">Into the Ocean<i>下海</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>They looked in the ocean. Emmy swam with a <b class="vw">dolphin</b>, while Birch fought a <b class="vw">drowned</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他们去海里找。<br>艾米和海豚一起游泳，伯奇则打一只溺尸。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They tried the ocean. Emmy dived in and swam beside a grey <b class="vw">dolphin</b>. But below, a green <b class="vw">drowned</b> rose from the deep. Birch kicked down to fight it.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他们去海里找。<br>艾米跳进水里，和一只灰色的海豚一起游。<br>可是水底，一只绿色的溺尸从深处浮了上来。<br>伯奇一头扎下去打它。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">dolphin</span><span class="cn">海豚</span></div><div class="vcard"><span class="w">drowned</span><span class="cn">溺尸</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 20 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-21.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">21<small>/ 34</small></div><div class="ptitle">No Aquarium<i>没有鱼缸</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>They saw tropical fish, a <b class="vw">squid</b> and a school of <b class="vw">pufferfish</b>. Emmy did not have an aquarium. There were no pets for her here.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他们看见了热带鱼、一只鱿鱼和一群河豚。<br>艾米没有鱼缸。<br>这里没有适合她的宠物。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>There were so many sea creatures! Bright tropical fish darted past. A blue <b class="vw">squid</b> glided by. A school of round <b class="vw">pufferfish</b> puffed up and drifted around them. &#x27;They are beautiful,&#x27; sighed Emmy. &#x27;But I don&#x27;t have an aquarium.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>海里的生物真多呀！<br>鲜艳的热带鱼飞快地游过。<br>一只蓝色的鱿鱼滑了过去。<br>一群圆滚滚的河豚鼓起身子。<br>在他们身边漂来漂去。<br>‘它们真漂亮。’艾米叹了口气。<br>‘可是我没有鱼缸。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">squid</span><span class="cn">鱿鱼</span></div><div class="vcard"><span class="w">pufferfish</span><span class="cn">河豚</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 21 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-22.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">22<small>/ 34</small></div><div class="ptitle">Snow and Ice<i>冰雪世界</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Next, they explored the snow and ice. While Birch and Byte fought with a <b class="vw">frozen</b> skeleton called a <b class="vw">stray</b>, Emmy searched for a pet.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>接着，他们去探索雪和冰。<br>伯奇和 Byte 和一具叫流浪者的冰骷髅打了起来，艾米则寻找宠物。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Next they climbed into the snow and ice. Hiss — arrows flew! A pale, <b class="vw">frozen</b> skeleton called a <b class="vw">stray</b> aimed at them. &#x27;I&#x27;ll handle it!&#x27; shouted Birch, and he and Byte charged. Emmy searched the snow for tracks.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>接着，他们爬进了冰雪里。<br>嘶——！箭飞了过来！<br>一具苍白的冰骷髅——流浪者，盯上了他们。<br>‘交给我！’伯奇喊道，带着 Byte 冲了上去。<br>艾米在雪地里找脚印。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">frozen</span><span class="cn">冰冻的</span></div><div class="vcard"><span class="w">stray</span><span class="cn">流浪者（雪地骷髅怪）</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 22 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-23.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">23<small>/ 34</small></div><div class="ptitle">The Polar Bear Cub<i>北极熊宝宝</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>She saw a <b class="vw">polar bear</b> <b class="vw">cub</b> that was adorable — but the mama bear growled when Emmy got too close! GRRRRR! Emmy decided that a polar bear cub would not want to be tamed.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>她看见一只小北极熊，可爱极了——可是艾米一靠近，熊妈妈就吼了起来！<br>嗷呜——！<br>艾米断定，小北极熊是不会愿意被驯服的。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then a fluffy white <b class="vw">polar bear</b> <b class="vw">cub</b> came rolling through the snow. &#x27;Oh!&#x27; said Emmy. She crept closer. GRRRRR! The big mama bear stepped out of the shadows. Emmy backed off at once. &#x27;Okay, okay,&#x27; she breathed.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>接着，一只毛茸茸的白色小北极熊滚过雪地。<br>‘哎呀！’艾米说。<br>她悄悄凑近。<br>嗷呜——！<br>大熊妈妈从暗处走了出来。<br>艾米马上往后退。<br>‘好好好。’她小声说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">polar bear</span><span class="cn">北极熊</span></div><div class="vcard"><span class="w">cub</span><span class="cn">幼崽</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 23 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-24.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">24<small>/ 34</small></div><div class="ptitle">The Cat in the Swamp<i>沼泽里的猫</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Finally, after much exploring, they came to a <b class="vw">swamp</b>. Byte barked loudly and pointed with his nose. &quot;It&#x27;s a cat!&quot; said Birch. &quot;Follow it,&quot; said Emmy.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>找了好多地方之后，他们终于来到一片沼泽。<br>Byte 大声叫，用鼻子指着前方。<br>“是一只猫！”伯奇说。<br>“跟着它，”艾米说。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>After much exploring, they came to a wet <b class="vw">swamp</b>. Splat, splat! Then Byte stopped, barked loudly and pointed with his nose. &#x27;A cat!&#x27; said Birch. A small black cat slipped away between the <b class="vw">reeds</b>. &#x27;Follow it,&#x27; said Emmy.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>找了好多地方，他们终于来到一片沼泽。<br>啪叽，啪叽！<br>突然，Byte 停住了，大声叫，用鼻子往前指。<br>‘是一只猫！’伯奇说。<br>一只小黑猫从芦苇丛里溜走了。<br>‘跟着它。’艾米说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">swamp</span><span class="cn">沼泽</span></div><div class="vcard"><span class="w">reed</span><span class="cn">芦苇</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 24 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-25.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">25<small>/ 34</small></div><div class="ptitle">The Witch&#x27;s Potions<i>女巫的药水</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>But the black cat belonged to a wicked <b class="vw">witch</b>. She giggled and threw colourful <b class="vw">potions</b>. Emmy, Birch and Byte ran away as fast as they could. Some potions could be harmful.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>可是这只黑猫属于一个坏女巫。<br>她咯咯笑着，扔出五颜六色的药水。<br>艾米、伯奇和 Byte 拼命逃跑。<br>有些药水可能是有害的。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>But the black cat already had a home — a wicked <b class="vw">witch</b>! &#x27;Hee hee hee!&#x27; she cackled, and threw colourful <b class="vw">potions</b> that fizzed and popped. Whoosh! One turned the grass purple. Emmy grabbed Birch by the arm. &#x27;Run!&#x27; she shouted.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>可是这只黑猫早就有家了。<br>它的主人是个坏女巫！<br>‘嘻嘻嘻！’女巫怪笑着。<br>她扔出一瓶瓶五颜六色的药水，冒着泡。<br>呼——！<br>有一瓶把草地变成了紫色。<br>艾米一把抓住伯奇的胳膊。<br>‘快跑！’她喊。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">witch</span><span class="cn">女巫</span></div><div class="vcard"><span class="w">potion</span><span class="cn">药水</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 25 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-26.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">26<small>/ 34</small></div><div class="ptitle">Too Late!<i>来不及了！</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>They ran all the way out of the swamp. They did not hear the <b class="vw">HISS</b> of a creeper until it was too late! The hostile mob exploded!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他们一路跑出了沼泽。<br>等他们听见苦力怕的嘶嘶声，已经太迟了！<br>那只敌对生物爆炸了！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They ran all the way out of the swamp. HSSSSSS... They did not hear the creeper until it was too late. The hostile mob exploded! BOOM! Blocks and dust flew everywhere.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他们一路跑出了沼泽。<br>嘶——……<br>等他们听见苦力怕的嘶嘶声，已经太晚了。<br>那只敌对生物爆炸了！<br>轰！<br>方块和尘土四处乱飞。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">hiss</span><span class="cn">嘶嘶声</span></div><div class="vcard"><span class="w">explode</span><span class="cn">爆炸</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 26 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-27.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">27<small>/ 34</small></div><div class="ptitle">All Okay<i>都没事</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The <b class="vw">explosion</b> left a hole in the ground, but Emmy, Birch and Byte were all okay. Emmy was <b class="vw">worried</b>. &quot;What if I never find a pet?&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>爆炸把地上炸出了一个坑，不过艾米、伯奇和 Byte 都没事。<br>艾米很担心。<br>“要是我永远找不到宠物怎么办？”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Poof! When the dust cleared, there was a big round hole in the grass. Emmy, Birch and Byte sat up and blinked. Nobody was hurt. But Emmy looked down at her boots. &#x27;What if I never find a pet?&#x27; she said quietly.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>噗！<br>尘土散去，草地上出现了一个又大又圆的坑。<br>艾米、伯奇和 Byte 坐起来，眨了眨眼。<br>谁也没受伤。<br>可是艾米低头看着自己的靴子。<br>‘要是我永远找不到宠物呢？’她小声说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">explosion</span><span class="cn">爆炸</span></div><div class="vcard"><span class="w">worried</span><span class="cn">担心的</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 27 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-28.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">28<small>/ 34</small></div><div class="ptitle">Don&#x27;t Give Up!<i>别放弃！</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch told Emmy that she should not <b class="vw">give up</b>, and Byte licked her cheek. Suddenly, they realized there was a horse nearby, standing in the grass of the plains. It was the most beautiful mob Emmy had ever seen.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇告诉艾米不要放弃，Byte 舔了舔她的脸。<br>突然，他们发现附近有一匹马，站在平原的草丛里。<br>那是艾米见过最漂亮的 mob。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Don&#x27;t <b class="vw">give up</b>,&#x27; said Birch. &#x27;We&#x27;ll find your pet — I know we will.&#x27; Byte padded over and licked Emmy&#x27;s cheek. Then she looked up... and there, in the tall grass of the plains, stood a horse. &#x27;Oh!&#x27; she breathed. &#x27;So beautiful.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘别放弃。’伯奇说。<br>‘我们会找到你的宠物的——一定会。’<br>Byte 走过来，舔了舔艾米的脸颊。<br>然后她抬起头……<br>就在那儿，高高的草丛里，站着一匹马。<br>‘啊！’她轻轻吸了一口气。<br>‘真漂亮。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">give up</span><span class="cn">放弃</span></div><div class="vcard"><span class="w">lick</span><span class="cn">舔</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 28 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-29.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">29<small>/ 34</small></div><div class="ptitle">The Lead and the Apple<i>牵引绳与苹果</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch crafted a <b class="vw">lead</b>. He made it with <b class="vw">string</b> from a spider and the slimeball from the baby panda sneeze. Emmy walked towards the horse. Her movements were slow and quiet.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇合成了一条牵引绳。<br>他用蜘蛛产的线和熊猫宝宝打喷嚏喷出的黏液球做成了它。<br>艾米朝那匹马走去。<br>她的动作又慢又轻。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch opened his pack. He had <b class="vw">string</b> from the spider and the slimeball from the panda&#x27;s sneeze. Craft, craft — he tied them into a <b class="vw">lead</b> and handed it to Emmy. Then she walked toward the horse, one slow step at a time.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇打开背包。<br>他带着蜘蛛产的线。<br>还有熊猫宝宝打喷嚏喷出的黏液球。<br>做呀，做——他把它们拧成一条牵引绳，递给艾米。<br>然后她朝那匹马走过去，一步一步，又慢又轻。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">lead</span><span class="cn">牵引绳</span></div><div class="vcard"><span class="w">string</span><span class="cn">线、蛛丝</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 29 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:110mm"><img src="print_jpg/page-30.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">30<small>/ 34</small></div><div class="ptitle">&quot;I Will Name Her Ink&quot;<i>我叫她 Ink</i></div><div class="bname">MOBS IN THE OVERWORLD!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy took the lead from Birch while he gave the horse an apple. &quot;I will name her Ink,&quot; said Emmy. Birch pulled a <b class="vw">saddle</b> out of his <b class="vw">inventory</b>. &quot;You&#x27;ll need this.&quot; Emmy saddled Ink and climbed on. Emmy galloped home on Ink&#x27;s back. Birch and Byte ran alongside them. Their quest into the world of mobs to find a pet had been a success.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇把苹果递给马吃的时候，艾米从他手里接过了牵引绳。<br>“我要给她取名叫 Ink，”艾米说。<br>伯奇从背包里掏出一副马鞍。<br>“你会需要这个的。”<br>艾米给 Ink 套上马鞍，爬了上去。<br>艾米骑着 Ink 一路奔回家。<br>伯奇和 Byte 在旁边跟着跑。<br>他们进到 mob 世界里找宠物的这次冒险，成功了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch held out a shiny red apple. The horse nibbled it from his hand. Emmy slipped the lead on gently. &#x27;I will name her Ink,&#x27; she said. Birch pulled a <b class="vw">saddle</b> out of his <b class="vw">inventory</b>. &#x27;You&#x27;ll need this.&#x27; Emmy saddled Ink and climbed up. &#x27;Good girl, Ink!&#x27; The happy horse trotted on. Clip-clop, clip-clop — she galloped home on Ink&#x27;s back. Birch and Byte ran alongside. Their quest was a success!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇拿出了一个红通通的苹果。<br>马低下头，小口小口地吃他手里的苹果。<br>艾米轻轻地把牵引绳套了上去。<br>‘我要叫她 Ink。’她说。<br>伯奇从背包里掏出一副马鞍。<br>‘你会需要这个的。’<br>艾米给 Ink 套上马鞍，爬了上去。<br>‘好姑娘，Ink！’<br>马儿高兴地小跑起来。<br>嗒嗒，嗒嗒——她骑着 Ink 一路奔回家。<br>伯奇和 Byte 在旁边跟着跑。<br>他们这次冒险成功了！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">saddle</span><span class="cn">马鞍</span></div><div class="vcard"><span class="w">inventory</span><span class="cn">背包、物品栏</span></div></div></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>第 30 页 / 共 34 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist c3">
+<div class="gitem"><b>angry</b> <i>生气的</i> <s>p.11</s></div>
+<div class="gitem"><b>arrow</b> <i>箭</i> <s>p.16</s></div>
+<div class="gitem"><b>bamboo</b> <i>竹子</i> <s>p.18</s></div>
+<div class="gitem"><b>belong to</b> <i>属于</i> <s>p.6</s></div>
+<div class="gitem"><b>bunny</b> <i>小兔子</i> <s>p.8</s></div>
+<div class="gitem"><b>campfire</b> <i>篝火</i> <s>p.10</s></div>
+<div class="gitem"><b>cave</b> <i>洞穴</i> <s>p.13</s></div>
+<div class="gitem"><b>cavern</b> <i>大洞穴</i> <s>p.17</s></div>
+<div class="gitem"><b>chase</b> <i>追</i> <s>p.11</s></div>
+<div class="gitem"><b>chilly</b> <i>冷飕飕的</i> <s>p.7</s></div>
+<div class="gitem"><b>collar</b> <i>项圈</i> <s>p.1</s></div>
+<div class="gitem"><b>creature</b> <i>生物</i> <s>p.4</s></div>
+<div class="gitem"><b>cub</b> <i>幼崽</i> <s>p.23</s></div>
+<div class="gitem"><b>dark</b> <i>黑暗</i> <s>p.14</s></div>
+<div class="gitem"><b>dolphin</b> <i>海豚</i> <s>p.20</s></div>
+<div class="gitem"><b>drowned</b> <i>溺尸</i> <s>p.20</s></div>
+<div class="gitem"><b>explode</b> <i>爆炸</i> <s>p.26</s></div>
+<div class="gitem"><b>explosion</b> <i>爆炸</i> <s>p.27</s></div>
+<div class="gitem"><b>fluffy</b> <i>毛茸茸的</i> <s>p.5</s></div>
+<div class="gitem"><b>flutter</b> <i>扑腾乱飞</i> <s>p.17</s></div>
+<div class="gitem"><b>fox</b> <i>狐狸</i> <s>p.8</s></div>
+<div class="gitem"><b>frozen</b> <i>冰冻的</i> <s>p.22</s></div>
+<div class="gitem"><b>give up</b> <i>放弃</i> <s>p.28</s></div>
+<div class="gitem"><b>growl</b> <i>低吼</i> <s>p.14</s></div>
+<div class="gitem"><b>hiss</b> <i>嘶嘶声</i> <s>p.26</s></div>
+<div class="gitem"><b>honey</b> <i>蜂蜜</i> <s>p.9</s></div>
+<div class="gitem"><b>hostile</b> <i>有敌意的</i> <s>p.4</s></div>
+<div class="gitem"><b>inventory</b> <i>背包、物品栏</i> <s>p.30</s></div>
+<div class="gitem"><b>knock</b> <i>敲、打落</i> <s>p.10</s></div>
+<div class="gitem"><b>lead</b> <i>牵引绳</i> <s>p.29</s></div>
+<div class="gitem"><b>leap</b> <i>扑过去</i> <s>p.16</s></div>
+<div class="gitem"><b>lick</b> <i>舔</i> <s>p.28</s></div>
+<div class="gitem"><b>nest</b> <i>蜂窝、巢</i> <s>p.9</s></div>
+<div class="gitem"><b>Overworld</b> <i>主世界</i> <s>p.3</s></div>
+<div class="gitem"><b>panda</b> <i>熊猫</i> <s>p.18</s></div>
+<div class="gitem"><b>passive</b> <i>温顺的（不主动攻击）</i> <s>p.5</s></div>
+<div class="gitem"><b>perfect</b> <i>完美的</i> <s>p.3</s></div>
+<div class="gitem"><b>pet</b> <i>宠物</i> <s>p.2</s></div>
+<div class="gitem"><b>plan</b> <i>计划</i> <s>p.2</s></div>
+<div class="gitem"><b>polar bear</b> <i>北极熊</i> <s>p.23</s></div>
+<div class="gitem"><b>potion</b> <i>药水</i> <s>p.25</s></div>
+<div class="gitem"><b>pufferfish</b> <i>河豚</i> <s>p.21</s></div>
+<div class="gitem"><b>reed</b> <i>芦苇</i> <s>p.24</s></div>
+<div class="gitem"><b>saddle</b> <i>马鞍</i> <s>p.30</s></div>
+<div class="gitem"><b>shortcut</b> <i>近路</i> <s>p.13</s></div>
+<div class="gitem"><b>silverfish</b> <i>蠹虫</i> <s>p.12</s></div>
+<div class="gitem"><b>slime</b> <i>史莱姆</i> <s>p.15</s></div>
+<div class="gitem"><b>slimeball</b> <i>黏液球</i> <s>p.19</s></div>
+<div class="gitem"><b>sneeze</b> <i>打喷嚏</i> <s>p.19</s></div>
+<div class="gitem"><b>spider</b> <i>蜘蛛</i> <s>p.12</s></div>
+<div class="gitem"><b>squid</b> <i>鱿鱼</i> <s>p.21</s></div>
+<div class="gitem"><b>stray</b> <i>流浪者（雪地骷髅怪）</i> <s>p.22</s></div>
+<div class="gitem"><b>string</b> <i>线、蛛丝</i> <s>p.29</s></div>
+<div class="gitem"><b>swamp</b> <i>沼泽</i> <s>p.24</s></div>
+<div class="gitem"><b>taiga</b> <i>针叶林</i> <s>p.7</s></div>
+<div class="gitem"><b>village</b> <i>村庄</i> <s>p.1</s></div>
+<div class="gitem"><b>villager</b> <i>村民</i> <s>p.6</s></div>
+<div class="gitem"><b>witch</b> <i>女巫</i> <s>p.25</s></div>
+<div class="gitem"><b>worried</b> <i>担心的</i> <s>p.27</s></div>
+<div class="gitem"><b>zombie</b> <i>僵尸</i> <s>p.15</s></div>
+</div>
+<div class="foot"><span>Mobs in the Overworld!</span><span>生词表 · 共 60 词</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg notes"><div class="tp-h">Notes · 读后小记</div><div class="nlines"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="foot"><span>Mobs in the Overworld!</span><span>小记</span></div></div></div>
+<div class="sheet back">
+<div class="bk">
+<div class="sig">主世界的生物 · Scholastic · Minecraft Young Readers · 家庭学习使用</div>
+</div></div>
+</body></html>

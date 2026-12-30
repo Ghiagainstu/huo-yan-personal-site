@@ -1,0 +1,705 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sky&#x27;s the Limit! · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#2f7d86;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+/* 整版页页码角标（保持页码连续，不干扰画面） */
+.sheet.plate .plate-no{position:absolute;right:4mm;bottom:3.5mm;z-index:2;
+  font-size:8pt;color:#6f667c;background:rgba(255,255,255,.78);border-radius:99mm;
+  padding:.5mm 2.6mm;letter-spacing:.4pt}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+
+/* t4 密集档：超长文本页（版权页 / 清单页） */
+.t4 .orig p{font-size:13pt;line-height:1.30}
+.t4 .blk .cn{font-size:10pt;line-height:1.48}
+.t4 .enr p{font-size:10pt;line-height:1.38}
+.t4 .enr .cn{font-size:9.5pt;line-height:1.48}
+.t4 .blk .lab{font-size:6.6pt;margin-bottom:1mm}
+.t4 .blocks{padding:2.4mm 0 1.6mm;gap:2mm}
+.t4 .orig,.t4 .enr,.t4 .blk.cn{padding:2mm 3.4mm 2.4mm}
+.t4 .vcard{padding:1.5mm 3mm;min-height:8.6mm}
+
+/* t5 极密档：超长清单页 */
+.t5 .orig p{font-size:12pt;line-height:1.28}
+.t5 .blk .cn{font-size:9.5pt;line-height:1.45}
+.t5 .enr p{font-size:9.5pt;line-height:1.35}
+.t5 .enr .cn{font-size:9pt;line-height:1.45}
+.t5 .blk .lab{font-size:6.4pt;margin-bottom:.8mm}
+.t5 .blocks{padding:2mm 0 1.4mm;gap:1.8mm}
+.t5 .orig,.t5 .enr,.t5 .blk.cn{padding:1.8mm 3.2mm 2.2mm}
+.t5 .vcard{padding:1.4mm 2.8mm;min-height:8.2mm}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">THE SKY&#x27;S THE LIMIT!</div>
+<div class="cv-t">The Sky&#x27;s the Limit!</div>
+<div class="cv-zh">天空才是极限</div>
+<div class="cv-sub">Minecraft Young Readers · Step 3 · 原文 + 扩写 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-au">Scholastic · Minecraft Young Readers</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-01.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 32</small></div><div class="ptitle">Jumping on Beds<i>床上蹦跳</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy and Birch were jumping on their beds, trying to <b class="vw">decide</b> what their next <b class="vw">adventure</b> in the world of Minecraft would be. Jumping on beds was fun.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米和伯奇在床上蹦来蹦去，想决定他们在 Minecraft 世界里的下一次冒险做什么。<br>在床上蹦，真好玩。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Boing! Boing! Two blocky beds bounced. Up and down they went. Pillows flew up. Poof! &#x27;Higher!&#x27; laughed Emmy. &#x27;Higher!&#x27; called Birch. Their wolf, Byte, watched from the floor. His ears went up. He wanted to jump, too.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>嘣！嘣！<br>两张大床弹了起来。<br>他们落下去，又弹起来。<br>枕头飞上了天。<br>噗！<br>‘再高一点！’艾米哈哈大笑。<br>‘再高一点！’伯奇也跟着喊。<br>他们的狼 Byte 坐在地上看着。<br>他的耳朵竖了起来。<br>他也想跳一跳。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">adventure</span><span class="cn">冒险</span></div><div class="vcard"><span class="w">decide</span><span class="cn">决定</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 1 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-02.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 32</small></div><div class="ptitle">Even Higher<i>想跳得更高</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch said he wanted to go <b class="vw">even higher</b>. &quot;I have an <b class="vw">idea</b>,&quot; said Emmy.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇说他想跳得更高。<br>“我有个主意，”艾米说。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch jumped from the bed. Boing! Down he came. &#x27;Not high enough.&#x27; Emmy tapped her chin. &#x27;I have an <b class="vw">idea</b>.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇从床上跳了起来。<br>嘣！<br>他又落了下来。<br>‘还不够高。’<br>艾米点了点下巴。<br>‘我有个主意。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">idea</span><span class="cn">主意</span></div><div class="vcard"><span class="w">even higher</span><span class="cn">更高</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 2 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 32</small></div><div class="ptitle">Sixteen Slime Blocks<i>十六个粘液块</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy&#x27;s idea was to gather sixteen <b class="vw">slime blocks</b>. She set them on the ground like a great green <b class="vw">trampoline</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米的主意是收集十六个粘液块。<br>她把它们铺在地上，像一张绿色的大蹦床。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy ran outside with a pile of green blocks. Squish, squish! One, two, three... sixteen! She set them on the grass. &#x27;Look! A green <b class="vw">trampoline</b>!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米抱着一堆绿方块跑到外面。<br>啪叽，啪叽！<br>一、二、三……十六！<br>她把方块铺在草地上。<br>‘看！一张绿色的蹦床！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">slime block</span><span class="cn">粘液块</span></div><div class="vcard"><span class="w">trampoline</span><span class="cn">蹦床</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 3 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 32</small></div><div class="ptitle">Emmy Jumps First<i>艾米先跳</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy jumped first. She hit the trampoline and bounced <b class="vw">into the air</b>!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米先跳。<br>她落到蹦床上，一下弹到了半空！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy took a deep breath. Boing! Up she went! Higher than the roof. &#x27;Wheeee!&#x27; she cried.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米深吸了一口气。<br>嘣！<br>她弹上去了！<br>比屋顶还高。<br>‘哇——！’她大叫。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">into the air</span><span class="cn">腾空</span></div><div class="vcard"><span class="w">bounce</span><span class="cn">弹跳</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 4 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 32</small></div><div class="ptitle">Bounce!<i>弹起来！</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Seeing that it was <b class="vw">safe</b>, Birch jumped, too. Emmy and Birch bounced higher - <b class="vw">higher than ever</b> before!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>看到很安全，伯奇也跳了上去。<br>艾米和伯奇越弹越高——比以往任何时候都高！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;It&#x27;s <b class="vw">safe</b>!&#x27; Emmy called. Birch jumped too. Boing! Up and down, up and down they went. Higher than the house. Higher than the trees. Boing, boing, boing!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘很安全！’艾米喊。<br>伯奇也跳了上去。<br>嘣！<br>他们弹上去，落下来，弹上去，落下来。<br>比房子还高。<br>比树还高。<br>嘣，嘣，嘣！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">safe</span><span class="cn">安全的</span></div><div class="vcard"><span class="w">higher than ever</span><span class="cn">比以往都高</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 5 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 32</small></div><div class="ptitle">Fly Like a Parrot<i>想飞</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>But it was not high enough for Birch. He wanted to fly like a <b class="vw">parrot</b>. &quot;I have <b class="vw">another</b> idea,&quot; said Emmy.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>可是对伯奇来说，这还不够高。<br>他想像鹦鹉一样飞。<br>“我还有个主意，”艾米说。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch shook his head. &#x27;Not high enough!&#x27; A <b class="vw">parrot</b> flapped past. Birch watched it go. &#x27;I want to fly like that!&#x27; Emmy smiled. &#x27;I have <b class="vw">another</b> idea.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇摇摇头。<br>‘还不够高！’<br>一只鹦鹉扑扇着翅膀飞过。<br>伯奇看着它飞远。<br>‘我想那样飞！’<br>艾米笑了。<br>‘我还有个主意。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">parrot</span><span class="cn">鹦鹉</span></div><div class="vcard"><span class="w">another</span><span class="cn">另一个</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 6 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 32</small></div><div class="ptitle">The Treasure Chest<i>藏宝箱</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>In her room, Emmy had a <b class="vw">treasure chest</b>. Inside the chest, she kept all her strange and <b class="vw">marvellous</b> Minecraft loot.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米的房间里有一个藏宝箱。<br>箱子里装着她从 Minecraft 里收集来的各种稀奇古怪的好东西。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy pulled a wooden chest from under her bed. Creak! Inside was shiny gold and lots of strange loot. &#x27;Wow!&#x27; said Birch. &#x27;All my best loot,&#x27; said Emmy.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米从床底下拉出一个木箱子。<br>吱呀——！<br>里面是亮闪闪的金子。<br>还有好多稀奇古怪的战利品。<br>‘哇！’伯奇说。<br>‘都是我最好的战利品。’艾米说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">treasure chest</span><span class="cn">藏宝箱</span></div><div class="vcard"><span class="w">marvellous</span><span class="cn">极好的</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 7 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 32</small></div><div class="ptitle">The Elytra<i>鞘翅</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>At last, Emmy found what she was looking for. She showed Birch a pair of wings called <b class="vw">elytra</b>. &quot;With these on your back, you will be able to fly,&quot; she said.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>终于，艾米找到了她要找的东西。<br>她给伯奇看一对翅膀，叫鞘翅。<br>“把它们背在背上，你就能飞，”她说。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy dug to the bottom of the chest. She held up a pair of <b class="vw">grey</b> wings. &#x27;These are <b class="vw">elytra</b>,&#x27; she said. &#x27;Put them on your back. Then you can fly!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米把手伸到箱子最底下。<br>她举起一对灰色的翅膀。<br>‘这叫鞘翅。’她说。<br>‘把它背在背上，你就能飞！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">elytra</span><span class="cn">鞘翅</span></div><div class="vcard"><span class="w">grey</span><span class="cn">灰色的</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 8 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art" style="height:140mm"><img src="print_jpg/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 32</small></div><div class="ptitle">The Broken Wings<i>翅膀坏了</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch put on the wings right away. He was very excited to fly! He leaped off the <b class="vw">cliff</b> before Emmy could warn him that there was a <b class="vw">problem</b>...</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇马上把翅膀穿上了。<br>他太兴奋了，一心想飞！<br>艾米还没来得及提醒他出了问题，他就从悬崖上跳了下去……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch strapped the wings on fast. &#x27;I&#x27;m ready to fly!&#x27; he shouted. He ran to the <b class="vw">cliff</b> and leaped. Whoosh! &#x27;Wait! There&#x27;s a <b class="vw">problem</b>!&#x27; Emmy called. Too late! Flap, flap... down he went!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇飞快地系上翅膀。<br>‘我准备好飞啦！’他喊。<br>他跑到悬崖边，跳了下去。<br>呼——！<br>‘等等！有个问题！’艾米喊。<br>太晚了！<br>扑啦，扑啦……他往下掉！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">cliff</span><span class="cn">悬崖</span></div><div class="vcard"><span class="w">problem</span><span class="cn">问题</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 9 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 32</small></div><div class="ptitle">Old and Broken<i>又旧又破</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The elytra were old and <b class="vw">broken</b>. They did not work.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这对鞘翅又旧又破。<br>它们不管用。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Bump! Birch landed in the grass. The old wings hung <b class="vw">loose</b>. &#x27;They don&#x27;t work,&#x27; he groaned.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>咚！<br>伯奇摔在草地上。<br>旧翅膀松松垮垮地耷拉着。<br>‘它们不管用。’他哼哼着说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">broken</span><span class="cn">坏的</span></div><div class="vcard"><span class="w">loose</span><span class="cn">松的</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 10 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 32</small></div><div class="ptitle">Three Days Awake<i>三天不睡</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy knew how to fix the wings. They needed to find a <b class="vw">phantom</b> and <b class="vw">stay awake</b> for three days! Silly Birch thought smashing their beds would do the trick!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米知道怎么修翅膀。<br>他们得找到一只幻翼，还得三天不睡觉！<br>傻乎乎的伯奇以为把床砸了就行！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy knew how to fix them. &#x27;We need a <b class="vw">phantom</b>,&#x27; she said. &#x27;And we have to <b class="vw">stay awake</b> for three days.&#x27; Birch nodded. Then he picked up his bed and smashed it. Crash! &#x27;No bed, no sleep!&#x27; he said.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米知道怎么修它们。<br>‘我们需要一只幻翼。’她说。<br>‘还得三天不睡觉。’<br>伯奇点点头。<br>然后他抱起自己的床，用力一砸。<br>哗啦！<br>‘没有床，就睡不成觉！’他说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">phantom</span><span class="cn">幻翼</span></div><div class="vcard"><span class="w">stay awake</span><span class="cn">保持清醒</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 11 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 32</small></div><div class="ptitle">Underground<i>到地下去</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>To stay awake, Emmy and Birch went on an adventure <b class="vw">underground</b>. Together, they fought hostile mobs in a mossy cave.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>为了不睡着，艾米和伯奇到地下去冒险。<br>他们一起在长满苔藓的洞穴里打敌对生物。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Night fell. Emmy and Birch went down, down, down to stay awake. Drip, drip. Green <b class="vw">moss</b> hung on the walls. Byte sniffed the dark. &#x27;Stay close,&#x27; said Emmy.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>天黑了。<br>为了不睡着，艾米和伯奇一直往下走。<br>滴答，滴答。<br>墙上挂着绿绿的苔藓。<br>Byte 嗅了嗅黑处。<br>‘跟紧我。’艾米说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">underground</span><span class="cn">地下的</span></div><div class="vcard"><span class="w">moss</span><span class="cn">苔藓</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 12 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 32</small></div><div class="ptitle">Shield and Sword<i>盾与剑</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy blocked arrows with her <b class="vw">shield</b> while Birch defeated <b class="vw">creepers</b> before they could explode.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米用盾牌挡住箭，伯奇趁苦力怕还没爆炸就把它们打倒。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Clang! A skeleton shot an arrow. Emmy raised her <b class="vw">shield</b>. It bounced off! Sssss... a <b class="vw">creeper</b> hissed. Birch swung his sword. Poof!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>铛！<br>一只骷髅射来一箭。<br>艾米举起盾牌。<br>箭弹开了！<br>嘶——……<br>一只苦力怕嘶嘶响。<br>伯奇挥起了剑。<br>噗！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">shield</span><span class="cn">盾牌</span></div><div class="vcard"><span class="w">creeper</span><span class="cn">苦力怕</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 13 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 32</small></div><div class="ptitle">Safe from Harm<i>护着它们</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Byte made sure any cute animal mobs were safe from harm. On their second night without sleep, they climbed back up to the <b class="vw">surface</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>Byte 确保那些可爱的小动物生物都不受伤。<br>在不睡觉的第二个夜晚，他们爬回了地面。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Byte had a job, too. He nudged a white rabbit and a sheep into a safe corner. Then on their second night without sleep, they climbed back up to the <b class="vw">surface</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>Byte 也有活儿干。<br>他把白兔和羊轻轻推到安全的地方。<br>第二个不睡觉的夜晚，他们爬回了地面。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">surface</span><span class="cn">地面</span></div><div class="vcard"><span class="w">nudge</span><span class="cn">轻推</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 14 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">15<small>/ 32</small></div><div class="ptitle">Swamp Slimes<i>沼泽史莱姆</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>In a creepy <b class="vw">swamp</b>, they fought <b class="vw">slimes</b> in the mud.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>在一片阴森森的沼泽里，他们在泥巴里打史莱姆。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Splat! Green <b class="vw">slimes</b> hopped out of the mud. &#x27;Watch out!&#x27; Birch swung his sword. Splash!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>啪叽！<br>绿色的史莱姆从泥里蹦了出来。<br>‘小心！’<br>伯奇挥起了剑。<br>哗啦！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">swamp</span><span class="cn">沼泽</span></div><div class="vcard"><span class="w">slime</span><span class="cn">史莱姆</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 15 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">16<small>/ 32</small></div><div class="ptitle">Blue Orchids<i>蓝色兰花</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p><b class="vw">Despite</b> the battle, Emmy was able to add some blue <b class="vw">orchids</b> from the swamp to the other flowers in her inventory.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>打完这一仗，艾米还是从沼泽里采到了一些蓝色兰花，放进她随身带的花里。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The last slime bounced away. There, between the roots, grew tiny blue flowers. &#x27;<b class="vw">Orchids</b>!&#x27; she said. Snap, snap! She picked them and put them with her other flowers.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>最后一只史莱姆弹走了。<br>树根中间，长着几朵蓝色的小花。<br>‘是兰花！’她说。<br>啪，啪！<br>她把花摘下来，和别的花放在一起。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">orchid</span><span class="cn">兰花</span></div><div class="vcard"><span class="w">despite</span><span class="cn">尽管</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 16 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-17.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">17<small>/ 32</small></div><div class="ptitle">Fireworks<i>做烟花</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>On their third night, Emmy used a <b class="vw">crafting table</b> to make fireworks out of <b class="vw">gunpowder</b> and paper.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>第三天晚上，艾米用合成台把火药和纸做成了烟花。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Night three! Emmy set out her <b class="vw">crafting table</b>. <b class="vw">Gunpowder</b> and paper... craft, craft, craft! One, two, three rockets! Their tips sparkled.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>第三晚到了！<br>艾米摆好了合成台。<br>火药和纸……<br>做呀，做呀，做呀！<br>一枚，两枚，三枚火箭！<br>火箭的尖头亮闪闪的。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">crafting table</span><span class="cn">合成台</span></div><div class="vcard"><span class="w">gunpowder</span><span class="cn">火药</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 17 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-18.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">18<small>/ 32</small></div><div class="ptitle">Steaks for Byte<i>给 Byte 的牛排</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch used a <b class="vw">furnace</b> to cook <b class="vw">steaks</b>. He gave the first steak to Byte. The tame wolf loved it.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇用熔炉烤牛排。<br>他把第一块牛排给了 Byte。<br>这只驯服的狼可爱吃了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch put <b class="vw">steaks</b> in the glowing <b class="vw">furnace</b>. Sssss! Done! He gave the first steak to Byte. Byte gulped it in two bites. Wag, wag went his tail.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇把牛排放进红红的熔炉里。<br>嘶——！<br>烤好了！<br>他把第一块牛排给了 Byte。<br>Byte 两口就吞了下去。<br>它的尾巴摇呀摇，摇呀摇。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">furnace</span><span class="cn">熔炉</span></div><div class="vcard"><span class="w">steak</span><span class="cn">牛排</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 18 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-19.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">19<small>/ 32</small></div><div class="ptitle">Picnic under the Stars<i>星空下的野餐</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>After the picnic, Emmy and Birch looked up at the <b class="vw">stars</b>. It was a clear night, with a bright <b class="vw">full moon</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>野餐之后，艾米和伯奇抬头看星星。<br>那是一个晴朗的夜晚，月亮又圆又亮。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They ate under the open sky. Then they lay back and looked up. The <b class="vw">stars</b> were sharp and bright. The moon was round and white. &#x27;Wow,&#x27; said Emmy.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他们在露天下吃了野餐。<br>然后他们躺下来，抬头看。<br>星星又亮又清楚。<br>月亮又圆又白。<br>‘哇。’艾米说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">stars</span><span class="cn">星星</span></div><div class="vcard"><span class="w">full moon</span><span class="cn">满月</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 19 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-20.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">20<small>/ 32</small></div><div class="ptitle">Something Crossed the Moon<i>月亮上有东西</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p><b class="vw">Suddenly</b>, Birch saw something fly across the moon. &quot;Is it a bird?&quot; he asked. &quot;Or is it a <b class="vw">bat</b>?&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>突然，伯奇看见有东西从月亮前飞过。<br>“是鸟吗？”他问。<br>“还是蝙蝠？”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Something flew across the moon. Flit! Birch sat up. &#x27;Did you see that?&#x27; &#x27;Is it a bird?&#x27; He squinted. &#x27;Or is it a <b class="vw">bat</b>?&#x27; Byte lifted his ears.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>有东西从月亮前面飞过。<br>扑！<br>伯奇坐了起来。<br>‘你看见了吗？’<br>‘是鸟吗？’<br>他眯起眼睛。<br>‘还是蝙蝠？’<br>Byte 竖起了耳朵。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">bat</span><span class="cn">蝙蝠</span></div><div class="vcard"><span class="w">suddenly</span><span class="cn">突然</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 20 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-21.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">21<small>/ 32</small></div><div class="ptitle">Phantom!<i>是幻翼！</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;That&#x27;s a phantom!&quot; Emmy shouted. The hostile mob swooped down at them.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“那是幻翼！”艾米大喊。<br>那只敌对生物朝他们俯冲下来。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;That&#x27;s a phantom!&#x27; Emmy shouted. WHOOSH! It spread its wings and swooped down. &#x27;<b class="vw">Look out</b>!&#x27; They dived off the blanket.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘那是幻翼！’艾米大喊。<br>呼——！<br>它张开翅膀俯冲下来。<br>‘小心！’<br>他们从毯子上扑了出去。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">swoop</span><span class="cn">俯冲</span></div><div class="vcard"><span class="w">look out</span><span class="cn">当心</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 21 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-22.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">22<small>/ 32</small></div><div class="ptitle">Again and Again<i>一次又一次</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The phantom attacked <b class="vw">again and again</b>! It was fast and <b class="vw">silent</b> - and scary!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>幻翼一次又一次地扑过来！<br>它又快又没有声音——真吓人！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Whoosh! It came again, fast and <b class="vw">silent</b>. &#x27;It keeps coming!&#x27; cried Birch. They stood back to back.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>呼——！<br>它又来了，又快又没声音。<br>‘它一直来！’伯奇喊。<br>他们背靠着背站好。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">again and again</span><span class="cn">一次又一次</span></div><div class="vcard"><span class="w">silent</span><span class="cn">无声的</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 22 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-23.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">23<small>/ 32</small></div><div class="ptitle">Defeat the Phantom<i>打败幻翼</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch swung his sword. Emmy fired an arrow with her <b class="vw">bow</b>. Working together, they defeated the phantom.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇挥起剑。<br>艾米用弓射出一箭。<br>他们一起打败了幻翼。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Together!&#x27; cried Emmy. Birch swung his sword. Twang! Emmy&#x27;s arrow flew. Thunk! The phantom folded its wings and vanished.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘一起上！’艾米喊。<br>伯奇挥起了剑。<br>嘣！<br>艾米的箭飞了出去。<br>噗！<br>幻翼收起翅膀，不见了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">bow</span><span class="cn">弓</span></div><div class="vcard"><span class="w">vanish</span><span class="cn">消失</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 23 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-24.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">24<small>/ 32</small></div><div class="ptitle">The Phantom Membrane<i>幻翼膜</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The phantom left behind a little piece of itself. The piece was called a phantom <b class="vw">membrane</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>幻翼留下了一小片自己身上的东西。<br>那东西叫幻翼膜。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then all was quiet. Something small and pale drifted down. It landed in the grass. &#x27;What&#x27;s that?&#x27; asked Birch. Emmy picked it up. &#x27;A phantom <b class="vw">membrane</b>!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>然后，一切都安静了。<br>一小片浅色的东西飘了下来。<br>它落在草地上。<br>‘那是什么？’伯奇问。<br>艾米把它捡起来。<br>‘是幻翼膜！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">membrane</span><span class="cn">膜</span></div><div class="vcard"><span class="w">drift</span><span class="cn">飘</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 24 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-25.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">25<small>/ 32</small></div><div class="ptitle">Fixed!<i>修好了</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>At an <b class="vw">anvil</b>, Emmy used the phantom membrane to fix the old elytra. Finally, Birch was able to fly!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>在铁砧上，艾米用幻翼膜修好了旧鞘翅。<br>伯奇终于能飞了！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Clang! Emmy laid the old elytra on the <b class="vw">anvil</b>. She pressed the membrane on. The wings glowed! &#x27;Fixed!&#x27; she said. Birch strapped them on. This time, the wings caught the wind.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>铛！<br>艾米把旧鞘翅放在铁砧上。<br>她把幻翼膜按了上去。<br>翅膀亮了起来！<br>‘修好了！’她说。<br>伯奇把翅膀绑好。<br>这一次，翅膀兜住了风。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">anvil</span><span class="cn">铁砧</span></div><div class="vcard"><span class="w">glow</span><span class="cn">发光</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 25 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-26.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">26<small>/ 32</small></div><div class="ptitle">I&#x27;m Flying!<i>我飞起来了！</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>He glided through the air. Emmy cheered. Byte wagged his tail. A parrot squawked in surprise!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他在空中滑翔。<br>艾米欢呼起来。<br>Byte 摇起了尾巴。<br>一只鹦鹉惊讶地叫了一声！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;I&#x27;m flying!&#x27; Birch shouted. He glided through the air. &#x27;Woo-hoo!&#x27; Emmy cheered. Byte wagged his tail. A parrot flew past, squawking in surprise.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘我在飞！’伯奇大喊。<br>他在空中滑翔。<br>‘哇哦——！’艾米欢呼起来。<br>Byte 摇起了尾巴。<br>一只鹦鹉飞过去，惊讶地叫了一声。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">glide</span><span class="cn">滑翔</span></div><div class="vcard"><span class="w">cheer</span><span class="cn">欢呼</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 26 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-27.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">27<small>/ 32</small></div><div class="ptitle">The Sky&#x27;s the Limit!<i>天空才是极限</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch used his elytra and a firework rocket to <b class="vw">soar</b> higher and higher. From way up high, he could see all across the <b class="vw">Overworld</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇用鞘翅和一枚烟花火箭，越飞越高。<br>从高高的天上，他能看见整个主世界。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Fizzz... BOOM! Birch lit a firework rocket. Up, up, up he soared! The houses shrank to dots. The trees looked like green specks. He could see all across the <b class="vw">Overworld</b>. &#x27;Whoa!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>嘶——……<br>砰！<br>伯奇点燃了一枚烟花火箭。<br>他往上飞，往上飞，越飞越高！<br>房子缩成了小点。<br>树变成了绿点点。<br>他能看见整个主世界。<br>‘哇！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">soar</span><span class="cn">高飞</span></div><div class="vcard"><span class="w">Overworld</span><span class="cn">主世界</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 27 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-28.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">28<small>/ 32</small></div><div class="ptitle">Ocean, Mountain, Pyramid<i>海、山与金字塔</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>There was an <b class="vw">ocean</b> they could swim in, a mountain they could climb, and a desert <b class="vw">pyramid</b> they had yet to explore.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>那儿有一片可以游泳的海洋，一座可以爬的大山，还有一座他们还没去过的沙漠金字塔。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>He counted them on his fingers. A blue <b class="vw">ocean</b> to swim in! A tall mountain to climb! And a desert <b class="vw">pyramid</b>, still waiting to be explored. &#x27;So much left to see,&#x27; he said.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他掰着手指头数。<br>一片蓝蓝的海洋，可以跳进去游泳！<br>一座高高的大山，可以爬上去！<br>还有一座沙漠金字塔，正等着去探索。<br>‘还有好多地方没看呢。’他说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">ocean</span><span class="cn">海洋</span></div><div class="vcard"><span class="w">pyramid</span><span class="cn">金字塔</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 28 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-29.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">29<small>/ 32</small></div><div class="ptitle">Another Adventure?<i>下一次冒险？</i></div><div class="bname">THE SKY&#x27;S THE LIMIT!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch told Emmy about everything he had seen. &quot;Are you ready for another adventure?&quot; he asked. &quot;<b class="vw">Always</b>!&quot; said Emmy. &quot;Let&#x27;s go!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇把他看到的一切都告诉了艾米。<br>“准备好下一次冒险了吗？”他问。<br>“随时都准备好！”艾米说。<br>“我们走！”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch glided down beside Emmy. &#x27;I saw everything!&#x27; he said. &#x27;Ocean, mountain, pyramid!&#x27; Emmy grinned and gave him a <b class="vw">thumbs-up</b>. &#x27;Are you ready for another adventure?&#x27; he asked. &#x27;<b class="vw">Always</b>!&#x27; she said. &#x27;Let&#x27;s go!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇滑下来，落在艾米身边。<br>‘我全都看见啦！’他说。<br>‘海洋、大山、金字塔！’<br>艾米咧嘴一笑，冲他竖起大拇指。<br>‘准备好下一次冒险了吗？’他问。<br>‘随时都准备好！’她说。<br>‘我们走！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">always</span><span class="cn">总是、当然</span></div><div class="vcard"><span class="w">thumbs-up</span><span class="cn">竖起大拇指</span></div></div></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>第 29 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist c3">
+<div class="gitem"><b>adventure</b> <i>冒险</i> <s>p.1</s></div>
+<div class="gitem"><b>again and again</b> <i>一次又一次</i> <s>p.22</s></div>
+<div class="gitem"><b>always</b> <i>总是、当然</i> <s>p.29</s></div>
+<div class="gitem"><b>another</b> <i>另一个</i> <s>p.6</s></div>
+<div class="gitem"><b>anvil</b> <i>铁砧</i> <s>p.25</s></div>
+<div class="gitem"><b>bat</b> <i>蝙蝠</i> <s>p.20</s></div>
+<div class="gitem"><b>bounce</b> <i>弹跳</i> <s>p.4</s></div>
+<div class="gitem"><b>bow</b> <i>弓</i> <s>p.23</s></div>
+<div class="gitem"><b>broken</b> <i>坏的</i> <s>p.10</s></div>
+<div class="gitem"><b>cheer</b> <i>欢呼</i> <s>p.26</s></div>
+<div class="gitem"><b>cliff</b> <i>悬崖</i> <s>p.9</s></div>
+<div class="gitem"><b>crafting table</b> <i>合成台</i> <s>p.17</s></div>
+<div class="gitem"><b>creeper</b> <i>苦力怕</i> <s>p.13</s></div>
+<div class="gitem"><b>decide</b> <i>决定</i> <s>p.1</s></div>
+<div class="gitem"><b>despite</b> <i>尽管</i> <s>p.16</s></div>
+<div class="gitem"><b>drift</b> <i>飘</i> <s>p.24</s></div>
+<div class="gitem"><b>elytra</b> <i>鞘翅</i> <s>p.8</s></div>
+<div class="gitem"><b>even higher</b> <i>更高</i> <s>p.2</s></div>
+<div class="gitem"><b>full moon</b> <i>满月</i> <s>p.19</s></div>
+<div class="gitem"><b>furnace</b> <i>熔炉</i> <s>p.18</s></div>
+<div class="gitem"><b>glide</b> <i>滑翔</i> <s>p.26</s></div>
+<div class="gitem"><b>glow</b> <i>发光</i> <s>p.25</s></div>
+<div class="gitem"><b>grey</b> <i>灰色的</i> <s>p.8</s></div>
+<div class="gitem"><b>gunpowder</b> <i>火药</i> <s>p.17</s></div>
+<div class="gitem"><b>higher than ever</b> <i>比以往都高</i> <s>p.5</s></div>
+<div class="gitem"><b>idea</b> <i>主意</i> <s>p.2</s></div>
+<div class="gitem"><b>into the air</b> <i>腾空</i> <s>p.4</s></div>
+<div class="gitem"><b>look out</b> <i>当心</i> <s>p.21</s></div>
+<div class="gitem"><b>loose</b> <i>松的</i> <s>p.10</s></div>
+<div class="gitem"><b>marvellous</b> <i>极好的</i> <s>p.7</s></div>
+<div class="gitem"><b>membrane</b> <i>膜</i> <s>p.24</s></div>
+<div class="gitem"><b>moss</b> <i>苔藓</i> <s>p.12</s></div>
+<div class="gitem"><b>nudge</b> <i>轻推</i> <s>p.14</s></div>
+<div class="gitem"><b>ocean</b> <i>海洋</i> <s>p.28</s></div>
+<div class="gitem"><b>orchid</b> <i>兰花</i> <s>p.16</s></div>
+<div class="gitem"><b>Overworld</b> <i>主世界</i> <s>p.27</s></div>
+<div class="gitem"><b>parrot</b> <i>鹦鹉</i> <s>p.6</s></div>
+<div class="gitem"><b>phantom</b> <i>幻翼</i> <s>p.11</s></div>
+<div class="gitem"><b>problem</b> <i>问题</i> <s>p.9</s></div>
+<div class="gitem"><b>pyramid</b> <i>金字塔</i> <s>p.28</s></div>
+<div class="gitem"><b>safe</b> <i>安全的</i> <s>p.5</s></div>
+<div class="gitem"><b>shield</b> <i>盾牌</i> <s>p.13</s></div>
+<div class="gitem"><b>silent</b> <i>无声的</i> <s>p.22</s></div>
+<div class="gitem"><b>slime</b> <i>史莱姆</i> <s>p.15</s></div>
+<div class="gitem"><b>slime block</b> <i>粘液块</i> <s>p.3</s></div>
+<div class="gitem"><b>soar</b> <i>高飞</i> <s>p.27</s></div>
+<div class="gitem"><b>stars</b> <i>星星</i> <s>p.19</s></div>
+<div class="gitem"><b>stay awake</b> <i>保持清醒</i> <s>p.11</s></div>
+<div class="gitem"><b>steak</b> <i>牛排</i> <s>p.18</s></div>
+<div class="gitem"><b>suddenly</b> <i>突然</i> <s>p.20</s></div>
+<div class="gitem"><b>surface</b> <i>地面</i> <s>p.14</s></div>
+<div class="gitem"><b>swamp</b> <i>沼泽</i> <s>p.15</s></div>
+<div class="gitem"><b>swoop</b> <i>俯冲</i> <s>p.21</s></div>
+<div class="gitem"><b>thumbs-up</b> <i>竖起大拇指</i> <s>p.29</s></div>
+<div class="gitem"><b>trampoline</b> <i>蹦床</i> <s>p.3</s></div>
+<div class="gitem"><b>treasure chest</b> <i>藏宝箱</i> <s>p.7</s></div>
+<div class="gitem"><b>underground</b> <i>地下的</i> <s>p.12</s></div>
+<div class="gitem"><b>vanish</b> <i>消失</i> <s>p.23</s></div>
+</div>
+<div class="foot"><span>The Sky&#x27;s the Limit!</span><span>生词表 · 共 58 词</span></div>
+</div></div>
+<div class="sheet back">
+<div class="bk">
+<div class="sig">天空才是极限 · Scholastic · Minecraft Young Readers · 家庭学习使用</div>
+</div></div>
+</body></html>

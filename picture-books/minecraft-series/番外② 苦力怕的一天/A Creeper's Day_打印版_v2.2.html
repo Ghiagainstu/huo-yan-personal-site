@@ -1,0 +1,698 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Creeper&#x27;s Day · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#7b4fd6;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+/* 整版页页码角标（保持页码连续，不干扰画面） */
+.sheet.plate .plate-no{position:absolute;right:4mm;bottom:3.5mm;z-index:2;
+  font-size:8pt;color:#6f667c;background:rgba(255,255,255,.78);border-radius:99mm;
+  padding:.5mm 2.6mm;letter-spacing:.4pt}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+
+/* t4 密集档：超长文本页（版权页 / 清单页） */
+.t4 .orig p{font-size:13pt;line-height:1.30}
+.t4 .blk .cn{font-size:10pt;line-height:1.48}
+.t4 .enr p{font-size:10pt;line-height:1.38}
+.t4 .enr .cn{font-size:9.5pt;line-height:1.48}
+.t4 .blk .lab{font-size:6.6pt;margin-bottom:1mm}
+.t4 .blocks{padding:2.4mm 0 1.6mm;gap:2mm}
+.t4 .orig,.t4 .enr,.t4 .blk.cn{padding:2mm 3.4mm 2.4mm}
+.t4 .vcard{padding:1.5mm 3mm;min-height:8.6mm}
+
+/* t5 极密档：超长清单页 */
+.t5 .orig p{font-size:12pt;line-height:1.28}
+.t5 .blk .cn{font-size:9.5pt;line-height:1.45}
+.t5 .enr p{font-size:9.5pt;line-height:1.35}
+.t5 .enr .cn{font-size:9pt;line-height:1.45}
+.t5 .blk .lab{font-size:6.4pt;margin-bottom:.8mm}
+.t5 .blocks{padding:2mm 0 1.4mm;gap:1.8mm}
+.t5 .orig,.t5 .enr,.t5 .blk.cn{padding:1.8mm 3.2mm 2.2mm}
+.t5 .vcard{padding:1.4mm 2.8mm;min-height:8.2mm}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">A CREEPER&#x27;S DAY</div>
+<div class="cv-t">A Creeper&#x27;s Day</div>
+<div class="cv-zh">一只苦力怕的一天</div>
+<div class="cv-sub">Minecraft 英文绘本 · 本版原创番外（mob 视角） · 原文 + 扩写 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-au">Scholastic · Minecraft Young Readers</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-01.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 32</small></div><div class="ptitle">I Am a Creeper<i>我是一只苦力怕</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I am a <b class="vw">creeper</b>. I live in a green forest, under a big oak tree, and behind the tree I have a very small <b class="vw">garden</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我是一只苦力怕。<br>我住在一片绿色的森林里，一棵大橡树底下，树后面有一个很小的园子。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I am a <b class="vw">creeper</b>. I live in a green forest. Green, green, green. I live under a big oak tree. Behind the tree is my <b class="vw">garden</b>. It is very small. I love it.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我是一只苦力怕。<br>我住在一片绿色的森林里。<br>绿绿的，绿绿的，绿绿的。<br>我住在一棵大橡树底下。<br>树后面是我的小园子。<br>它很小很小。<br>我很爱它。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">creeper</span><span class="cn">苦力怕</span></div><div class="vcard"><span class="w">garden</span><span class="cn">小园子</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 1 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-02.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 32</small></div><div class="ptitle">Things I Like<i>我喜欢的东西</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I like <b class="vw">quiet</b> things. Clouds. <b class="vw">Mushrooms</b>. Rain on the leaves.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我喜欢安静的东西。<br>云。<br>蘑菇。<br>叶子上的雨。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I like <b class="vw">quiet</b> things. Soft clouds. Little <b class="vw">mushrooms</b>. Rain on the leaves. Drip, drip, drip.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我喜欢安静的东西。<br>软软的云。<br>小小的蘑菇。<br>叶子上的雨。<br>滴答，滴答，滴答。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">quiet</span><span class="cn">安静的</span></div><div class="vcard"><span class="w">mushroom</span><span class="cn">蘑菇</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 2 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 32</small></div><div class="ptitle">Things I Do Not Like<i>我不喜欢的东西</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I do not like loud things. <b class="vw">Thunder</b>. <b class="vw">Explosions</b>. And the sound of everybody running away.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我不喜欢吵闹的东西。<br>雷。<br>爆炸。<br>还有大家逃跑的声音。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I do not like loud things. Loud <b class="vw">thunder</b>. Loud <b class="vw">explosions</b>. And the sound of everybody running away. Thump, thump, thump. Gone.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我不喜欢吵闹的东西。<br>响响的雷。<br>响响的爆炸。<br>还有大家逃跑的声音。<br>噔，噔，噔。<br>跑光了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">thunder</span><span class="cn">雷</span></div><div class="vcard"><span class="w">explosion</span><span class="cn">爆炸</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 3 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 32</small></div><div class="ptitle">The Hiss<i>我会嘶</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>When I get <b class="vw">nervous</b>, I <b class="vw">hiss</b>. I do not choose to. It just comes out. SSSSS.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我一紧张，就会嘶嘶叫。<br>不是我选的。<br>它自己就冒出来了。<br>嘶。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>When I get <b class="vw">nervous</b>, I <b class="vw">hiss</b>. I do not choose to. It just comes out. SSSSS. Like that. I am sorry.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我一紧张，就会嘶嘶叫。<br>不是我选的。<br>它自己就冒出来了。<br>嘶——。<br>就像这样。<br>对不起。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">nervous</span><span class="cn">紧张的</span></div><div class="vcard"><span class="w">hiss</span><span class="cn">嘶嘶叫</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 4 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 32</small></div><div class="ptitle">Good Morning Is Very Quick<i>早安很短</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>This morning a <b class="vw">bee</b> came to say hello. I hissed. The bee flew away.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>今天早上，一只蜜蜂来跟我打招呼。<br>我嘶了一声。<br>蜜蜂飞走了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>This morning a <b class="vw">bee</b> came to say hello. Buzz, buzz! I hissed. SSSS! The bee flew away. Fast. Very fast.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>今天早上，一只蜜蜂来跟我打招呼。<br>嗡嗡，嗡嗡！<br>我嘶了一声。<br>嘶！<br>蜜蜂飞走了。<br>快。<br>飞快。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">bee</span><span class="cn">蜜蜂</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 5 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 32</small></div><div class="ptitle">I Wanted to Apologize<i>我想道歉</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I wanted to <b class="vw">apologize</b> to a rabbit. I opened my mouth. SSSSS. The rabbit went down its <b class="vw">hole</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我想跟一只兔子道歉。<br>我张开了嘴。<br>嘶。<br>兔子钻进了它的洞里。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I wanted to <b class="vw">apologize</b> to a rabbit. &#x27;Sorry, I—&#x27; I opened my mouth. SSSSS! The rabbit went down its <b class="vw">hole</b>. Gone. Just like that.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我想跟一只兔子道歉。<br>‘对不起，我——’<br>我一张嘴。<br>嘶——！<br>兔子钻进洞里去了。<br>没影了。<br>就这样。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">apologize</span><span class="cn">道歉</span></div><div class="vcard"><span class="w">hole</span><span class="cn">洞</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 6 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 32</small></div><div class="ptitle">My Rock<i>我的石头</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I sat on my rock and thought. Why do I <b class="vw">always</b> make <b class="vw">everybody</b> run?</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我坐在我的石头上想事情。<br>为什么我总是把大家吓跑？</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I sat on my rock and thought. Why do I <b class="vw">always</b> make <b class="vw">everybody</b> run? Hmm. I do not know. Hmm.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我坐在我的石头上想事情。<br>为什么我总是把大家吓跑？<br>嗯。<br>我不知道。<br>嗯。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">always</span><span class="cn">总是</span></div><div class="vcard"><span class="w">everybody</span><span class="cn">大家</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 7 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 32</small></div><div class="ptitle">A Good Plan<i>一个好计划</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>So I made a <b class="vw">plan</b>. Today I would not make a <b class="vw">single</b> sound. Not one.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>于是我想了个计划。<br>今天，我一点声音也不出。<br>一声也不出。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>So I made a <b class="vw">plan</b>. Today I would not make a <b class="vw">single</b> sound. Not one. No hiss. No SSSSS. Not today.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>于是我想了个计划。<br>今天，我一点声音也不出。<br>一声也不出。<br>不嘶。<br>不呲。<br>今天不。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">plan</span><span class="cn">计划</span></div><div class="vcard"><span class="w">single</span><span class="cn">单一的、哪怕一个</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 8 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 32</small></div><div class="ptitle">It Started Well<i>一开始很顺利</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I looked at <b class="vw">flowers</b>. I said nothing. It worked.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我看着花。<br>我什么也没说。<br>成功了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I looked at <b class="vw">flowers</b>. Yellow, red, white. I said nothing. It worked!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我看着花。<br>黄的，红的，白的。<br>我什么也没说。<br>成功了！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">flower</span><span class="cn">花</span></div><div class="vcard"><span class="w">work</span><span class="cn">管用、奏效</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 9 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 32</small></div><div class="ptitle">A Chicken Came Over<i>一只鸡走过来</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Then a <b class="vw">chicken</b> came over. I held my breath. I held everything.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这时一只鸡走了过来。<br>我屏住了呼吸。<br>我全身上下都绷住了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then a <b class="vw">chicken</b> came over. Cluck, cluck. I held my breath. I held everything. Tight.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>这时一只鸡走了过来。<br>咯咯，咯咯。<br>我屏住了呼吸。<br>我全身上下都绷住了。<br>紧紧的。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">chicken</span><span class="cn">鸡</span></div><div class="vcard"><span class="w">held one&#x27;s breath</span><span class="cn">屏住呼吸</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 10 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 32</small></div><div class="ptitle">One Toe<i>一只脚</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>But she stood on my <b class="vw">toe</b>. SSSSS! She flew off, flapping. I had failed.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>可是她踩到了我的脚趾头。<br>嘶！<br>她扑扇着翅膀飞走了。<br>我失败了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>But she stood on my <b class="vw">toe</b>. SSSSS! I could not help it. She flew off, flapping. Cluck, cluck, cluck! I had failed.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>可是她踩到了我的脚趾头。<br>嘶——！<br>我没忍住。<br>她扑扇着翅膀飞走了。<br>咯咯，咯咯，咯咯！<br>我失败了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">toe</span><span class="cn">脚趾</span></div><div class="vcard"><span class="w">fail</span><span class="cn">失败</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 11 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 32</small></div><div class="ptitle">A Bad Creeper<i>我是个糟糕的苦力怕</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I went to sit by the <b class="vw">lake</b>. I was a bad creeper. I was <b class="vw">sure</b> of it.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我走到湖边坐下。<br>我是个糟糕的苦力怕。<br>我确定了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I went to sit by the <b class="vw">lake</b>. Plop, plop. The water was cool. I was a bad creeper. I was <b class="vw">sure</b> of it. Very sure.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我走到湖边坐下。<br>扑通，扑通。<br>水凉凉的。<br>我是个糟糕的苦力怕。<br>我确定了。<br>非常确定。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">lake</span><span class="cn">湖</span></div><div class="vcard"><span class="w">sure</span><span class="cn">确定的</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 12 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 32</small></div><div class="ptitle">Something Green<i>一个绿色的东西</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Then something green came bouncing across the water. <b class="vw">Bounce</b>. Bounce. It was a <b class="vw">slime</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这时，一个绿色的东西一跳一跳地蹦过水面。<br>蹦。<br>蹦。<br>是一只史莱姆。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then something green came bouncing across the water. <b class="vw">Bounce</b>. Bounce. Bounce. It was a <b class="vw">slime</b>. Splash, splash!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>这时，一个绿色的东西一跳一跳地蹦过水面。<br>蹦。<br>蹦。<br>蹦。<br>是一只史莱姆。<br>哗啦，哗啦！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">slime</span><span class="cn">史莱姆</span></div><div class="vcard"><span class="w">bounce</span><span class="cn">弹跳</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 13 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 32</small></div><div class="ptitle">I Did It Again<i>我又嘶了</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I got nervous. I tried not to. SSSSS. I had done it <b class="vw">again</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我紧张起来。<br>我努力忍住。<br>嘶。<br>我又来了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I got nervous. Oh no. I tried not to. SSSSS. I had done it <b class="vw">again</b>. I closed my <b class="vw">eyes</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我紧张起来。<br>哦不。<br>我努力忍着。<br>嘶——。<br>我又来了。<br>我闭上了眼睛。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">eye</span><span class="cn">眼睛</span></div><div class="vcard"><span class="w">again</span><span class="cn">再一次</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 14 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">15<small>/ 32</small></div><div class="ptitle">But He Did Not Run<i>他没跑</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>But the slime did not run. It just went bounce. And stayed.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>可是史莱姆没有跑。<br>它只是继续蹦。<br>它留下来了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>But the slime did not run. It just went bounce. Bounce. Bounce. And it stayed. Right there!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>可是史莱姆没有跑。<br>它只是继续蹦。<br>蹦。<br>蹦。<br>它留下来了。<br>就在那儿！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">stay</span><span class="cn">留下来</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 15 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">16<small>/ 32</small></div><div class="ptitle">I Did Not Understand<i>我不明白</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I did not <b class="vw">understand</b>. I had hissed, and it had stayed.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我不明白。<br>我嘶过了，可它留下来了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I did not <b class="vw">understand</b>. I had hissed. SSSSS! And it had stayed. I had to <b class="vw">check</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我不明白。<br>我嘶过了。<br>嘶——！<br>可它留下来了。<br>我得再确认一下。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">understand</span><span class="cn">明白</span></div><div class="vcard"><span class="w">check</span><span class="cn">核实、确认</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 16 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-17.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">17<small>/ 32</small></div><div class="ptitle">Step, Bounce<i>一步，一跳</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I took one <b class="vw">step</b>. He bounced once. So we went along together, all the way to the <b class="vw">flat</b> rock.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我走一步。<br>它蹦一下。<br>于是我们一起往前走，一直走到那块平平的大石头。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I took one <b class="vw">step</b>. He bounced once. I took another step. He bounced again. So we went along together. All the way to the <b class="vw">flat</b> rock.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我走一步。<br>它蹦一下。<br>我又走一步。<br>它又蹦一下。<br>于是我们一起往前走。<br>一直走到那块平平的大石头。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">step</span><span class="cn">一步</span></div><div class="vcard"><span class="w">flat</span><span class="cn">平的</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 17 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-18.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">18<small>/ 32</small></div><div class="ptitle">We Watched the Clouds<i>一起看云</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>We watched the <b class="vw">clouds</b>. He did not <b class="vw">mind</b> me. That was all I wanted.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我们一起看云。<br>它不介意我。<br>这就是我想要的。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>We watched the <b class="vw">clouds</b>. Big clouds. Little clouds. He did not <b class="vw">mind</b> me. That was all I wanted. All of it.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我们一起看云。<br>大云。<br>小云。<br>它不介意我。<br>这就是我想要的。<br>全部。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">cloud</span><span class="cn">云</span></div><div class="vcard"><span class="w">mind</span><span class="cn">介意</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 18 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-19.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">19<small>/ 32</small></div><div class="ptitle">A Very Small Sound<i>很小的声音</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Then, near the <b class="vw">clover</b>, I heard a very small sound. Something was hiding there.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这时，三叶草旁边传来一个很小的声音。<br>有东西躲在那儿。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then, near the <b class="vw">clover</b>, I heard a very small sound. <b class="vw">Peep</b>. Peep. Something was hiding there. Something small.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>这时，三叶草旁边传来一个很小的声音。<br>唧。<br>唧。<br>有东西躲在那儿。<br>一个小小的东西。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">clover</span><span class="cn">三叶草</span></div><div class="vcard"><span class="w">peep</span><span class="cn">唧唧（小动物的叫声）</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 19 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-20.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">20<small>/ 32</small></div><div class="ptitle">The Fox<i>狐狸</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>A <b class="vw">fox</b> came out of the trees. It was walking with its nose down, straight at the clover.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>一只狐狸从树林里走了出来。<br>它低着头，鼻子贴着地，直直朝三叶草走去。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>A <b class="vw">fox</b> came out of the trees. It was walking with its nose down. Sniff, sniff. Straight at the clover. Oh no, I thought.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>一只狐狸从树林里走了出来。<br>它低着头，鼻子贴着地走。<br>嗅嗅，嗅嗅。<br>直直朝三叶草走去。<br>哦不，我想。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">fox</span><span class="cn">狐狸</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 20 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-21.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">21<small>/ 32</small></div><div class="ptitle">I Froze<i>我僵住了</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>I froze. If I ran, I would <b class="vw">frighten</b> the small thing. If I stayed, the fox would find it.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我僵住了。<br>要是我跑，会吓坏那个小东西。<br>要是我留下，狐狸就会找到它。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>I froze. I did not move at all. If I ran, I would <b class="vw">frighten</b> the small thing. If I stayed, the fox would find it. What to do?</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我僵住了。<br>我一点也没动。<br>要是我跑，会吓坏那个小东西。<br>要是我留下，狐狸就会找到它。<br>怎么办？</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">freeze</span><span class="cn">僵住</span></div><div class="vcard"><span class="w">frighten</span><span class="cn">吓到</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 21 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-22.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">22<small>/ 32</small></div><div class="ptitle">I Let It Out<i>我让它出来了</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>So I stopped holding it in. I took a <b class="vw">deep breath</b>. HSSSSSSS!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>于是我不憋了。<br>我深深吸了一口气。<br>嘶——！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>So I stopped holding it in. I took a <b class="vw">deep breath</b>. HSSSSSSS! Very <b class="vw">loud</b>. Very long.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>于是我不憋了。<br>我深深吸了一口气。<br>嘶————！<br>很响。<br>很长。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">deep breath</span><span class="cn">深呼吸</span></div><div class="vcard"><span class="w">loud</span><span class="cn">响的</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 22 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-23.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">23<small>/ 32</small></div><div class="ptitle">The Fox Ran<i>狐狸跑了</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The fox looked up. It saw me. It ran off up the hill and did not <b class="vw">look back</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>狐狸抬起头。<br>它看见了我。<br>它转身跑上了山，没有回头。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The fox looked up. It saw me. It skidded on the grass. It ran off up the hill. It did not <b class="vw">look back</b>. Not once.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>狐狸抬起头。<br>它看见了我。<br>它在草地上打了个滑。<br>它转身往山上跑了。<br>它没有回头。<br>一次也没有。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">skid</span><span class="cn">打滑</span></div><div class="vcard"><span class="w">look back</span><span class="cn">回头看</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 23 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-24.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">24<small>/ 32</small></div><div class="ptitle">The Mother Rabbit<i>兔子妈妈</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The <b class="vw">mother rabbit</b> came out. She looked at me for a long, long time.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>兔子妈妈出来了。<br>她看了我很久很久。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The <b class="vw">mother rabbit</b> came out. She hopped between the grass. She looked at me. For a long, long time. I did not move.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>兔子妈妈出来了。<br>它在草丛间蹦了几步。<br>它看着我。<br>看了很久很久。<br>我一动也没动。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">mother rabbit</span><span class="cn">兔子妈妈</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 24 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-25.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">25<small>/ 32</small></div><div class="ptitle">She Sat Down Beside Me<i>她在我旁边坐下了</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Then she sat down beside my rock. I did not move. I was so <b class="vw">proud</b> I could <b class="vw">hardly</b> stand it.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>然后，她在我石头旁边坐了下来。<br>我一动也没动。<br>我太自豪了，都快站不住了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Then she sat down beside my rock. Right beside me! I did not move. I was so <b class="vw">proud</b>. I could <b class="vw">hardly</b> stand it. Hardly at all.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>然后，她在我石头旁边坐了下来。<br>就在我旁边！<br>我一动也没动。<br>我太自豪了。<br>我快撑不住了。<br>一点都撑不住。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">proud</span><span class="cn">自豪的</span></div><div class="vcard"><span class="w">hardly</span><span class="cn">几乎不</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 25 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-26.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">26<small>/ 32</small></div><div class="ptitle">The Same Silence<i>一样的安静</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>This time I did not say anything. This time it was <b class="vw">on purpose</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这一次，我什么也没说。<br>这一次，我是故意的。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>This time I did not say anything. Not a sound. This time it was <b class="vw">on purpose</b>. SSSSS... no! Quiet.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>这一次，我什么也没说。<br>一点声音也没有。<br>这一次，我是故意的。<br>嘶……不！<br>安静。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">on purpose</span><span class="cn">故意的</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 26 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-27.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">27<small>/ 32</small></div><div class="ptitle">The Stars Came Out<i>星星出来了</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The <b class="vw">stars</b> came out. The slime bounced beside me. The rabbit stayed.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>星星出来了。<br>史莱姆在我旁边蹦着。<br>兔子留了下来。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The <b class="vw">stars</b> came out. <b class="vw">Twinkle</b>, twinkle. The slime bounced beside me. The rabbit stayed. So did I.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>星星出来了。<br>一闪，一闪。<br>史莱姆在我旁边蹦着。<br>兔子留了下来。<br>我也是。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">star</span><span class="cn">星星</span></div><div class="vcard"><span class="w">twinkle</span><span class="cn">一闪一闪</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 27 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-28.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">28<small>/ 32</small></div><div class="ptitle">Not a Bad Thing<i>不是坏事</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>My hiss is not a bad thing. It is just a loud thing. Sometimes it is a hello. And sometimes it is a way to <b class="vw">protect</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>我的嘶叫不是坏事。<br>它只是一种很响的东西。<br>有时候，它是一句你好。<br>有时候，它是一种保护。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>My hiss is not a bad thing. It is just a loud thing. Sometimes it is a hello. And sometimes it is a way to <b class="vw">protect</b>. A loud hello. A loud hug.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>我的嘶叫不是坏事。<br>它只是一种很响的东西。<br>有时候，它是一句你好。<br>有时候，它是一种保护。<br>一声响响的你好。<br>一个响响的抱抱。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">protect</span><span class="cn">保护</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 28 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-29.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">29<small>/ 32</small></div><div class="ptitle">Tomorrow<i>明天</i></div><div class="bname">A CREEPER&#x27;S DAY</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Tomorrow I will come out again. I have a garden to <b class="vw">water</b>, and two friends now.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>明天，我还要出来。<br>我有个园子要浇水，而且我现在有两个朋友了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Tomorrow I will come out again. I have a garden to <b class="vw">water</b>. Water, water, water. And I have two friends now. Two!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>明天，我还要出来。<br>我有个小园子要浇水。<br>浇呀，浇呀，浇呀。<br>而且我现在有两个朋友了。<br>两个！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">water</span><span class="cn">浇水</span></div></div></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>第 29 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist c3">
+<div class="gitem"><b>again</b> <i>再一次</i> <s>p.14</s></div>
+<div class="gitem"><b>always</b> <i>总是</i> <s>p.7</s></div>
+<div class="gitem"><b>apologize</b> <i>道歉</i> <s>p.6</s></div>
+<div class="gitem"><b>bee</b> <i>蜜蜂</i> <s>p.5</s></div>
+<div class="gitem"><b>bounce</b> <i>弹跳</i> <s>p.13</s></div>
+<div class="gitem"><b>check</b> <i>核实、确认</i> <s>p.16</s></div>
+<div class="gitem"><b>chicken</b> <i>鸡</i> <s>p.10</s></div>
+<div class="gitem"><b>cloud</b> <i>云</i> <s>p.18</s></div>
+<div class="gitem"><b>clover</b> <i>三叶草</i> <s>p.19</s></div>
+<div class="gitem"><b>creeper</b> <i>苦力怕</i> <s>p.1</s></div>
+<div class="gitem"><b>deep breath</b> <i>深呼吸</i> <s>p.22</s></div>
+<div class="gitem"><b>everybody</b> <i>大家</i> <s>p.7</s></div>
+<div class="gitem"><b>explosion</b> <i>爆炸</i> <s>p.3</s></div>
+<div class="gitem"><b>eye</b> <i>眼睛</i> <s>p.14</s></div>
+<div class="gitem"><b>fail</b> <i>失败</i> <s>p.11</s></div>
+<div class="gitem"><b>flat</b> <i>平的</i> <s>p.17</s></div>
+<div class="gitem"><b>flower</b> <i>花</i> <s>p.9</s></div>
+<div class="gitem"><b>fox</b> <i>狐狸</i> <s>p.20</s></div>
+<div class="gitem"><b>freeze</b> <i>僵住</i> <s>p.21</s></div>
+<div class="gitem"><b>frighten</b> <i>吓到</i> <s>p.21</s></div>
+<div class="gitem"><b>garden</b> <i>小园子</i> <s>p.1</s></div>
+<div class="gitem"><b>hardly</b> <i>几乎不</i> <s>p.25</s></div>
+<div class="gitem"><b>held one&#x27;s breath</b> <i>屏住呼吸</i> <s>p.10</s></div>
+<div class="gitem"><b>hiss</b> <i>嘶嘶叫</i> <s>p.4</s></div>
+<div class="gitem"><b>hole</b> <i>洞</i> <s>p.6</s></div>
+<div class="gitem"><b>lake</b> <i>湖</i> <s>p.12</s></div>
+<div class="gitem"><b>look back</b> <i>回头看</i> <s>p.23</s></div>
+<div class="gitem"><b>loud</b> <i>响的</i> <s>p.22</s></div>
+<div class="gitem"><b>mind</b> <i>介意</i> <s>p.18</s></div>
+<div class="gitem"><b>mother rabbit</b> <i>兔子妈妈</i> <s>p.24</s></div>
+<div class="gitem"><b>mushroom</b> <i>蘑菇</i> <s>p.2</s></div>
+<div class="gitem"><b>nervous</b> <i>紧张的</i> <s>p.4</s></div>
+<div class="gitem"><b>on purpose</b> <i>故意的</i> <s>p.26</s></div>
+<div class="gitem"><b>peep</b> <i>唧唧（小动物的叫声）</i> <s>p.19</s></div>
+<div class="gitem"><b>plan</b> <i>计划</i> <s>p.8</s></div>
+<div class="gitem"><b>protect</b> <i>保护</i> <s>p.28</s></div>
+<div class="gitem"><b>proud</b> <i>自豪的</i> <s>p.25</s></div>
+<div class="gitem"><b>quiet</b> <i>安静的</i> <s>p.2</s></div>
+<div class="gitem"><b>single</b> <i>单一的、哪怕一个</i> <s>p.8</s></div>
+<div class="gitem"><b>skid</b> <i>打滑</i> <s>p.23</s></div>
+<div class="gitem"><b>slime</b> <i>史莱姆</i> <s>p.13</s></div>
+<div class="gitem"><b>star</b> <i>星星</i> <s>p.27</s></div>
+<div class="gitem"><b>stay</b> <i>留下来</i> <s>p.15</s></div>
+<div class="gitem"><b>step</b> <i>一步</i> <s>p.17</s></div>
+<div class="gitem"><b>sure</b> <i>确定的</i> <s>p.12</s></div>
+<div class="gitem"><b>thunder</b> <i>雷</i> <s>p.3</s></div>
+<div class="gitem"><b>toe</b> <i>脚趾</i> <s>p.11</s></div>
+<div class="gitem"><b>twinkle</b> <i>一闪一闪</i> <s>p.27</s></div>
+<div class="gitem"><b>understand</b> <i>明白</i> <s>p.16</s></div>
+<div class="gitem"><b>water</b> <i>浇水</i> <s>p.29</s></div>
+<div class="gitem"><b>work</b> <i>管用、奏效</i> <s>p.9</s></div>
+</div>
+<div class="foot"><span>A Creeper&#x27;s Day</span><span>生词表 · 共 51 词</span></div>
+</div></div>
+<div class="sheet back">
+<div class="bk">
+<div class="sig">一只苦力怕的一天 · Scholastic · Minecraft Young Readers · 家庭学习使用</div>
+</div></div>
+</body></html>

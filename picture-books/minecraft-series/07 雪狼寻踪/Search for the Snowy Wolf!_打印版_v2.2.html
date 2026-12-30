@@ -1,0 +1,704 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search for the Snowy Wolf! · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#2f7d86;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+/* 整版页页码角标（保持页码连续，不干扰画面） */
+.sheet.plate .plate-no{position:absolute;right:4mm;bottom:3.5mm;z-index:2;
+  font-size:8pt;color:#6f667c;background:rgba(255,255,255,.78);border-radius:99mm;
+  padding:.5mm 2.6mm;letter-spacing:.4pt}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+
+/* t4 密集档：超长文本页（版权页 / 清单页） */
+.t4 .orig p{font-size:13pt;line-height:1.30}
+.t4 .blk .cn{font-size:10pt;line-height:1.48}
+.t4 .enr p{font-size:10pt;line-height:1.38}
+.t4 .enr .cn{font-size:9.5pt;line-height:1.48}
+.t4 .blk .lab{font-size:6.6pt;margin-bottom:1mm}
+.t4 .blocks{padding:2.4mm 0 1.6mm;gap:2mm}
+.t4 .orig,.t4 .enr,.t4 .blk.cn{padding:2mm 3.4mm 2.4mm}
+.t4 .vcard{padding:1.5mm 3mm;min-height:8.6mm}
+
+/* t5 极密档：超长清单页 */
+.t5 .orig p{font-size:12pt;line-height:1.28}
+.t5 .blk .cn{font-size:9.5pt;line-height:1.45}
+.t5 .enr p{font-size:9.5pt;line-height:1.35}
+.t5 .enr .cn{font-size:9pt;line-height:1.45}
+.t5 .blk .lab{font-size:6.4pt;margin-bottom:.8mm}
+.t5 .blocks{padding:2mm 0 1.4mm;gap:1.8mm}
+.t5 .orig,.t5 .enr,.t5 .blk.cn{padding:1.8mm 3.2mm 2.2mm}
+.t5 .vcard{padding:1.4mm 2.8mm;min-height:8.2mm}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">SEARCH FOR THE SNOWY WOLF!</div>
+<div class="cv-t">Search for the Snowy Wolf!</div>
+<div class="cv-zh">雪狼寻踪</div>
+<div class="cv-sub">Minecraft Young Readers · Step 3 · 原文 + 扩写 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-au">Scholastic · Minecraft Young Readers</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-01.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 32</small></div><div class="ptitle">Two Brushes<i>两把刷子</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>In the wooded badlands, Emmy crafts two brushes. She uses them to collect some <b class="vw">scutes</b> from an <b class="vw">armadillo</b>. Birch uses the scutes to craft a new set of armor for Byte.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>在长满树的恶地里，艾米做了两把刷子。<br>她用刷子从一只犰狳身上收集鳞甲。<br>伯奇用这些鳞甲给 Byte 做了一套新护甲。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>In the wooded badlands, Emmy makes two brushes. Scrub, scrub! She brushes the <b class="vw">armadillo</b> very gently. Pop, pop — <b class="vw">scutes</b>! &#x27;Got some!&#x27; Birch takes them and crafts. Craft, craft — clang, clang! A bright new set of armor for Byte!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>在长满树的恶地里，艾米做了两把刷子。<br>刷呀，刷呀！<br>她轻轻地刷着犰狳。<br>啵，啵——鳞甲！<br>‘拿到了！’<br>伯奇接过鳞甲，动手做起来。<br>做呀，做——铛，铛！<br>一套亮闪闪的新护甲，给 Byte！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">armadillo</span><span class="cn">犰狳</span></div><div class="vcard"><span class="w">scute</span><span class="cn">鳞甲</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 1 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-02.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 32</small></div><div class="ptitle">Extra Defense<i>多一层防护</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>It is a lot of work, but Emmy and Birch <b class="vw">team up</b>. &quot;Your new armor will give you extra <b class="vw">defense</b>!&quot; Birch tells Byte.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这可是个大工程，不过艾米和伯奇一起动手。<br>“你的新护甲会给你多一层防护！”伯奇告诉 Byte。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>It is a lot of work! Emmy holds the armor. Birch ties each strap. &#x27;Almost there!&#x27; he says. &#x27;Your new armor will give you extra <b class="vw">defense</b>!&#x27; Birch tells Byte. Byte wags his tail.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>这可是个大工程！<br>艾米扶着护甲。<br>伯奇把每条带子系好。<br>‘快好了！’他说。<br>‘你的新护甲会给你多一层防护！’伯奇对 Byte 说。<br>Byte 摇了摇尾巴。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">team up</span><span class="cn">合作</span></div><div class="vcard"><span class="w">defense</span><span class="cn">防御</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 2 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 32</small></div><div class="ptitle">Not His Usual Self Byte<i>不对劲</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>But Byte is not his <b class="vw">usual</b> self, even with his new armor. &quot;What&#x27;s wrong, Byte?&quot; Emmy asks. Byte&#x27;s tail is <b class="vw">droopy</b>. Birch offers Byte some steak. &quot;Maybe he&#x27;s hungry,&quot; Birch says.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>可是 Byte 有点不对劲，就算穿上了新护甲也一样。<br>“怎么了，Byte？”艾米问。<br>Byte 的尾巴耷拉着。<br>伯奇递给 Byte 一块牛排。<br>“也许它饿了，”伯奇说。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>But Byte is not his <b class="vw">usual</b> self. His tail hangs <b class="vw">droopy</b>. &#x27;What&#x27;s wrong, Byte?&#x27; Emmy asks. Birch holds out some steak. &#x27;Maybe he&#x27;s hungry,&#x27; he says. Byte sniffs the steak. Then he turns his nose away. Sniff, sniff... nope!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>可是 Byte 有点不对劲，跟平常不一样。<br>它的尾巴耷拉着。<br>‘怎么了，Byte？’艾米问。<br>伯奇递过去一块牛排。<br>‘也许它饿了。’他说。<br>Byte 闻了闻牛排。<br>然后它把鼻子扭到一边。<br>嗅嗅，嗅嗅……不吃！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">usual</span><span class="cn">平时的</span></div><div class="vcard"><span class="w">droopy</span><span class="cn">耷拉着的</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 3 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 32</small></div><div class="ptitle">Maybe He&#x27;s Lonely<i>也许他孤单了</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>But Byte does not seem <b class="vw">interested in</b> his favorite food. &quot;Maybe he&#x27;s <b class="vw">lonely</b>,&quot; Emmy says.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>可是 Byte 好像对自己最喜欢的食物也不感兴趣。<br>“也许它是孤单了，”艾米说。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Not even his favorite food?&#x27; says Birch. Byte just sighs and looks down. &#x27;Maybe he&#x27;s <b class="vw">lonely</b>,&#x27; Emmy says softly. Byte sighs again.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘连最喜欢的食物也不吃？’伯奇说。<br>Byte 只是叹了口气，低下了头。<br>‘也许它是孤单了。’艾米轻声说。<br>Byte 又叹了口气。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">interested in</span><span class="cn">对……感兴趣</span></div><div class="vcard"><span class="w">lonely</span><span class="cn">孤单的</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 4 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 32</small></div><div class="ptitle">A Striped Wolf!<i>条纹狼！</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Look, a <b class="vw">striped</b> wolf!&quot; Birch shouts. The wolf is roaming under an oak tree nearby. It reminds Emmy of the first time Birch met Byte. Birch fed him so many bones! Now they are best friends.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“看，一只条纹狼！”伯奇大喊。<br>那只狼正在附近一棵橡树下转悠。<br>这让艾米想起伯奇第一次遇见 Byte 的时候。<br>那时候伯奇喂了它好多骨头！<br>现在他们是最好的朋友。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Look, a <b class="vw">striped</b> wolf!&#x27; Birch shouts. It is roaming under a big oak tree nearby. Its coat is grey and white. Sniff, sniff — it sniffs the grass. It reminds Emmy of the first time Birch met Byte. Birch fed him so many bones back then! Now they are best friends.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘看，一只有条纹的狼！’伯奇喊。<br>它正在附近一棵大橡树下转悠。<br>它灰灰白白的。<br>嗅嗅，嗅嗅——它在闻草。<br>这让艾米想起伯奇第一次遇见 Byte 的时候。<br>那时候伯奇喂了它好多骨头！<br>现在他们是最好的朋友。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">striped</span><span class="cn">有条纹的</span></div><div class="vcard"><span class="w">roam</span><span class="cn">游荡</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 5 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 32</small></div><div class="ptitle">Let&#x27;s Tame It<i>把它驯服吧</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy gets a great <b class="vw">idea</b>. &quot;Let&#x27;s <b class="vw">tame</b> the striped wolf! Another friend for Byte!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米想到了一个好主意。<br>“我们把条纹狼驯服吧！给 Byte 再添一个朋友！”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy taps her chin. &#x27;I have an <b class="vw">idea</b>! Let&#x27;s <b class="vw">tame</b> the striped wolf! Then Byte has another friend!&#x27; Birch grins.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米点了点下巴。<br>‘我有个主意！’<br>‘我们把这只条纹狼驯服吧！’<br>‘这样 Byte 就多一个朋友啦！’<br>伯奇咧嘴笑了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">tame</span><span class="cn">驯服</span></div><div class="vcard"><span class="w">idea</span><span class="cn">主意</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 6 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 32</small></div><div class="ptitle">Three Bones<i>三根骨头</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch checks his <b class="vw">inventory</b>. He counts the <b class="vw">bones</b> he collected from skeletons during their last adventure. He has three bones!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇查看自己的背包。<br>他数了数上次冒险时从骷髅身上收集的骨头。<br>他有三根骨头！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch checks his <b class="vw">inventory</b>. He counts every <b class="vw">bone</b>. One, two, three — bones! He counts them again. &#x27;From those skeletons last time!&#x27; he says. He has three bones!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇翻了翻背包。<br>他把骨头数了一遍。<br>一、二、三——骨头！<br>他又数了一遍。<br>‘是上次那些骷髅掉的！’他说。<br>他有三根骨头！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">inventory</span><span class="cn">背包、物品栏</span></div><div class="vcard"><span class="w">bone</span><span class="cn">骨头</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 7 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 32</small></div><div class="ptitle">A Better Idea<i>更好的主意</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>That&#x27;s enough to tame a wolf! But Birch has a better idea. &quot;The striped wolf is cool, but let&#x27;s <b class="vw">save</b> our bones to tame the <b class="vw">rarest</b> wolf,&quot; Birch says.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这些够驯服一只狼了！<br>可是伯奇有个更好的主意。<br>“条纹狼是很酷，不过我们把骨头省下来，去驯服最稀有的狼吧，”伯奇说。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>That&#x27;s enough to tame a wolf! But Birch has a better idea. &#x27;The striped wolf is cool,&#x27; he says. &#x27;But let&#x27;s <b class="vw">save</b> our bones to tame the <b class="vw">rarest</b> wolf.&#x27; Emmy blinks. &#x27;The rarest wolf?&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>这些骨头够驯服一只狼了！<br>不过伯奇有个更好的主意。<br>‘条纹狼是挺酷的。’他说。<br>‘我们把骨头省下来。’<br>‘去驯服最稀有的狼吧。’<br>艾米眨了眨眼。<br>‘最稀有的狼？’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">save</span><span class="cn">省下来、留着</span></div><div class="vcard"><span class="w">rarest</span><span class="cn">最稀有的</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 8 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 32</small></div><div class="ptitle">The Snowy Wolf<i>雪狼</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;The <b class="vw">snowy wolf</b>!&quot; Emmy agrees. Snowy wolves are hard to find. They only <b class="vw">spawn</b> in groves on the side of mountains.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“雪狼！”艾米同意了。<br>雪狼很难找到。<br>它们只在山腰的树林里出现。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;The <b class="vw">snowy wolf</b>!&#x27; Emmy agrees. &#x27;I love the snowy wolf!&#x27; Snowy wolves are hard to find. They only <b class="vw">spawn</b> in groves on the side of mountains.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘雪狼！’艾米同意了。<br>‘我喜欢雪狼！’<br>雪狼很难找到。<br>它们只在山腰的树林里出现。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">snowy wolf</span><span class="cn">雪狼</span></div><div class="vcard"><span class="w">spawn</span><span class="cn">出现、生成</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 9 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 32</small></div><div class="ptitle">The Trio Sets Off<i>三人出发</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>But Emmy loves a <b class="vw">challenge</b>. Byte barks in agreement! The trio <b class="vw">set off</b> in search of the snowy wolf.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>不过艾米就喜欢挑战。<br>Byte 叫着表示同意！<br>他们三个出发去找雪狼了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;I love a <b class="vw">challenge</b>!&#x27; says Emmy. Byte barks — woof, woof! He agrees! The trio <b class="vw">set off</b> at once. &#x27;Come on!&#x27; They go in search of the snowy wolf.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘我就喜欢挑战！’艾米说。<br>Byte 叫了起来——汪，汪！<br>它同意了！<br>他们三个马上出发了。<br>‘走呀！’<br>他们出发去找雪狼。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">challenge</span><span class="cn">挑战</span></div><div class="vcard"><span class="w">set off</span><span class="cn">出发</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 10 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 32</small></div><div class="ptitle">At the Grove<i>到了雪林</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>When Emmy, Birch and Byte reach the grove, there is no snowy wolf in sight. &quot;Let&#x27;s be <b class="vw">patient</b> and quiet,&quot; Emmy says. Even with a rabbit nearby, Byte seems <b class="vw">gloomy</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米、伯奇和 Byte 到了雪林，却看不到一只雪狼。<br>“我们要有耐心，要安静，”艾米说。<br>就算旁边有只兔子，Byte 还是一副闷闷不乐的样子。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They reach the grove. It is very quiet. No snowy wolf in sight! Where can it be? &#x27;Let&#x27;s be <b class="vw">patient</b>,&#x27; Emmy whispers. &#x27;And very quiet.&#x27; A rabbit hops by. Byte watches it. He does not chase it. He just sighs — <b class="vw">gloomy</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他们到了雪林。<br>这里非常安静。<br>一只雪狼的影子也没有！<br>它会藏在哪儿呢？<br>‘我们耐心一点，’艾米小声说。<br>‘再安静一点。’<br>一只兔子蹦过去。<br>Byte 看着它。<br>它没有去追。<br>它只是叹了口气，闷闷不乐。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">patient</span><span class="cn">有耐心的</span></div><div class="vcard"><span class="w">gloomy</span><span class="cn">闷闷不乐</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 11 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 32</small></div><div class="ptitle">How Long?<i>还要多久？</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;How long is this going to take?&quot; Birch asks <b class="vw">impatiently</b>. He has always wanted to meet a snowy wolf, and they have waited too long already!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“这要花多久呀？”伯奇不耐烦地问。<br>他一直想见到雪狼，而他们已经等太久了！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>They wait. And wait. &#x27;How long is this going to take?&#x27; Birch asks <b class="vw">impatiently</b>. He <b class="vw">stamps</b> his foot. He has always wanted to meet a snowy wolf. They have waited too long already!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他们等呀等。<br>等了又等。<br>‘这还要等多久啊？’伯奇不耐烦地问。<br>他不停地跺脚。<br>他一直想见一只雪狼。<br>他们已经等得太久了！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">impatiently</span><span class="cn">不耐烦地</span></div><div class="vcard"><span class="w">stamp</span><span class="cn">跺脚</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 12 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 32</small></div><div class="ptitle">To Pass the Time<i>打发时间</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>To <b class="vw">pass the time</b>, Birch chops trees and crafts spruce wood planks. They might need wood for tools or <b class="vw">fuel</b> for after dark!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>为了打发时间，伯奇砍了些树，做成了云杉木板。<br>他们也许需要木头来做工具，或者天黑之后当燃料！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch cannot sit still. To <b class="vw">pass the time</b>, he chops some trees. Chop, chop! He crafts spruce wood planks. &#x27;We might need wood,&#x27; he says. &#x27;For tools, or <b class="vw">fuel</b> after dark!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇坐不住。<br>为了打发时间，他去砍了几棵树。<br>砍呀，砍！<br>他把云杉木做成了木板。<br>‘我们也许用得上木头。’他说。<br>‘做工具，或者天黑后当燃料！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">pass the time</span><span class="cn">打发时间</span></div><div class="vcard"><span class="w">fuel</span><span class="cn">燃料</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 13 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 32</small></div><div class="ptitle">Aha!<i>有了！</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Aha!&quot; Emmy says. She finally <b class="vw">spots</b> another wild wolf. &quot;There it is, Birch!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“有了！”艾米说。<br>她终于又发现了一只野狼。<br>“伯奇，在那儿！”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Aha!&#x27; says Emmy. She <b class="vw">spots</b> another wolf! She points up the slope. &#x27;It&#x27;s <b class="vw">pale</b> and white. There it is, Birch!&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘有了！’艾米说。<br>她发现了另一只狼！<br>她朝山坡上指去。<br>‘它白白净净的。’<br>‘伯奇，在那儿！’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">spot</span><span class="cn">发现、看到</span></div><div class="vcard"><span class="w">pale</span><span class="cn">苍白的</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 14 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">15<small>/ 32</small></div><div class="ptitle">Too Excited<i>太激动了</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The snowy wolf is <b class="vw">all alone</b>. Birch gets super excited! &quot;Finally! The snowy wolf!&quot; He runs towards it <b class="vw">at top speed</b>. &quot;Wait,&quot; Emmy shouts. It&#x27;s too late. Birch is too excited.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>那只雪狼独自待着。<br>伯奇太激动了！<br>“终于！雪狼！”<br>他全速朝它冲过去。<br>“等等，”艾米大喊。<br>太迟了。<br>伯奇太激动了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The snowy wolf is <b class="vw">all alone</b>. &#x27;Finally!&#x27; Birch shouts. &#x27;The snowy wolf!&#x27; He runs toward it <b class="vw">at top speed</b>. His boots pound the snow. &#x27;Wait!&#x27; Emmy shouts. Too late! Birch is too excited. He doesn&#x27;t hear her. He runs and runs.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>那只雪狼独自待着。<br>‘终于！’伯奇大喊。<br>‘雪狼！’<br>他全速朝它冲过去。<br>他的靴子把雪踩得咚咚响。<br>‘等等！’艾米喊。<br>太晚了！<br>伯奇太激动了。<br>他没听见她的话。<br>他跑呀跑。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">all alone</span><span class="cn">独自一个</span></div><div class="vcard"><span class="w">at top speed</span><span class="cn">全速</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 15 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">16<small>/ 32</small></div><div class="ptitle">Oh No!<i>糟了！</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>He tried to give the snowy wolf a bone, but <b class="vw">accidentally</b> hits it. &quot;Oh no!&quot; Birch <b class="vw">freezes</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他想给雪狼一根骨头，却不小心打到了它。<br>“糟了！”伯奇僵住了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>He holds out a bone. &#x27;Here, take it!&#x27; But his hand moves too fast. Bop! He <b class="vw">accidentally</b> hits the wolf on the nose. &#x27;Oh no!&#x27; Birch <b class="vw">freezes</b>.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他递出一根骨头。<br>‘来，给你！’<br>可是他的手伸得太快了。<br>啪！<br>他不小心打到了狼的鼻子。<br>‘糟了！’<br>伯奇一下子僵住了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">accidentally</span><span class="cn">不小心</span></div><div class="vcard"><span class="w">freeze</span><span class="cn">僵住</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 16 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-17.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">17<small>/ 32</small></div><div class="ptitle">Angered<i>被激怒了</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch has done it now. He has angered the wolf. Get ready for a fight! &quot;Grrr!&quot; The snowy wolf attacks.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇这下可闯祸了。<br>他把狼惹怒了。<br>准备开打吧！<br>“嗷呜！”雪狼扑了过来。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch has done it now! He has angered the wolf. GRRR! It <b class="vw">bares</b> its teeth. &#x27;Get ready!&#x27; shouts Emmy. She draws her bow. The snowy wolf attacks — leap!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇这下可闯祸了！<br>他把狼惹火了。<br>嗷呜！<br>它龇出了牙。<br>‘准备战斗！’艾米大喊。<br>她拉开了弓。<br>雪狼扑了上来！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">anger</span><span class="cn">激怒</span></div><div class="vcard"><span class="w">bare</span><span class="cn">露出（牙齿）</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 17 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-18.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">18<small>/ 32</small></div><div class="ptitle">Two Wolves Fight<i>两只狼打起来了</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Byte <b class="vw">defends</b> Birch. Now the two wolves are fighting. What a <b class="vw">disaster</b>!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>Byte 护着伯奇。<br>现在两只狼打起来了。<br>真是场灾难！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Byte leaps in front of Birch. Grrr! Now the two wolves are fighting. Snap, snap! What a <b class="vw">disaster</b>!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>Byte 跳到伯奇身前。<br>嗷呜！<br>现在两只狼打起来了。<br>咔嚓，咔嚓！<br>真是一场灾难！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">defend</span><span class="cn">保护</span></div><div class="vcard"><span class="w">disaster</span><span class="cn">灾难</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 18 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-19.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">19<small>/ 32</small></div><div class="ptitle">Get Out of Here!<i>快撤！</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>This is not what Emmy and Birch wanted to happen at all! They cannot tame the snowy wolf unless it is <b class="vw">calm</b>. Birch uses a <b class="vw">lead</b> from his inventory to pull Byte away. &quot;We need to get out of here!&quot; Birch says.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这完全不是艾米和伯奇想看到的！<br>雪狼不平静下来，他们就没法驯服它。<br>伯奇从背包里拿出一条牵引绳，把 Byte 拉开。<br>“我们得离开这儿！”伯奇说。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>This is not what Emmy and Birch wanted at all! A wolf this angry cannot be tamed. Birch pulls a <b class="vw">lead</b> from his inventory. &#x27;Come on, Byte!&#x27; He tugs Byte away. &#x27;We need to get out of here!&#x27; he says. Emmy nods. &#x27;Not like this!&#x27; Byte backs off, growling.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>这完全不是艾米和伯奇想要的结果！<br>这么生气的狼是驯服不了的。<br>伯奇从背包里拿出一条牵引绳。<br>‘来，Byte！’<br>他把 Byte 拉开。<br>‘我们得离开这儿！’他说。<br>艾米点点头。<br>‘不能这样硬来！’<br>Byte 一边后退，一边低吼。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">calm</span><span class="cn">平静的</span></div><div class="vcard"><span class="w">lead</span><span class="cn">牵引绳</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 19 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-20.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">20<small>/ 32</small></div><div class="ptitle">Back Up the Mountain<i>往山上撤</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch, Emmy and Byte <b class="vw">run back</b> up the mountains as fast as they can.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇、艾米和 Byte 拼命往山上跑。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch, Emmy and Byte <b class="vw">run back</b> up the mountain. Step, step, step — quick! &#x27;Faster!&#x27; puffs Birch, out of <b class="vw">breath</b>. They run as fast as they can.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇、艾米和 Byte 往回跑，往山上跑。<br>蹬，蹬，蹬——快！<br>‘再快点！’伯奇喘着气说。<br>他们拼命地跑。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">run back</span><span class="cn">往回跑</span></div><div class="vcard"><span class="w">breath</span><span class="cn">呼吸</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 20 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-21.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">21<small>/ 32</small></div><div class="ptitle">Be Patient Again<i>再耐心一点</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;The wolf will <b class="vw">calm down</b> if we are <b class="vw">far enough</b> away,&quot; Emmy explains. Birch agrees to be patient again. &quot;Sit, Byte!&quot; Birch says.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“只要我们离得够远，狼就会平静下来，”艾米解释说。<br>伯奇同意再耐心一点。<br>“坐下，Byte！”伯奇说。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;The wolf will <b class="vw">calm down</b> if we are <b class="vw">far enough</b> away,&#x27; Emmy explains. Birch nods. &#x27;Okay. Patient again.&#x27; He points at the ground. &#x27;Sit, Byte!&#x27; Byte sits. &#x27;Good boy.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘只要我们离得够远，狼就会平静下来。’艾米解释。<br>伯奇点点头。<br>‘好吧，再耐心等。’<br>他指了指地面。<br>‘坐下，Byte！’<br>Byte 坐下了。<br>‘乖。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">calm down</span><span class="cn">平静下来</span></div><div class="vcard"><span class="w">far enough</span><span class="cn">足够远</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 21 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-22.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">22<small>/ 32</small></div><div class="ptitle">Repairing the Armor<i>修护甲</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>While they wait, Birch <b class="vw">repairs</b> Byte&#x27;s armor with two more armadillo scutes from his inventory.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>等的时候，伯奇用背包里另外两片犰狳鳞甲修好了 Byte 的护甲。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>While they wait, Birch sits down with Byte. He takes out two more armadillo scutes. Click, click — he <b class="vw">repairs</b> the armor.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>等的时候，伯奇和 Byte 坐下来。<br>他又掏出两片犰狳鳞甲。<br>咔嗒，咔嗒——他把护甲修好了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">repair</span><span class="cn">修补</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 22 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-23.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">23<small>/ 32</small></div><div class="ptitle">Sneak Close<i>悄悄靠近</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;The snowy wolf should be calm by now,&quot; Emmy says. &quot;<b class="vw">Sneak</b> close enough to it, then feed it bones until it <b class="vw">trusts</b> you.&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“雪狼现在应该平静下来了，”艾米说。<br>“悄悄靠近它，然后喂它骨头，直到它信任你。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy looks down at the grove. &#x27;Maybe the snowy wolf is calm now,&#x27; she says. &#x27;<b class="vw">Sneak</b> close to it. Then feed it bones, one at a time, until it <b class="vw">trusts</b> you.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米朝雪林里望了望。<br>‘也许雪狼现在平静下来了。’她说。<br>‘悄悄靠近它。’<br>‘然后一次喂一根骨头，直到它信任你。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sneak</span><span class="cn">悄悄地走</span></div><div class="vcard"><span class="w">trust</span><span class="cn">信任</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 23 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-24.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">24<small>/ 32</small></div><div class="ptitle">I&#x27;ll Go Alone<i>我一个人去</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;I&#x27;ll try again! But it is best if I go <b class="vw">alone</b>,&quot; Birch tells them. He decides to leave Byte with Emmy this time.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“我再试一次！不过最好我一个人去，”伯奇告诉他们。<br>这次他决定把 Byte 留给艾米。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;I&#x27;ll try again!&#x27; says Birch. &#x27;But it is best if I go <b class="vw">alone</b>. Byte, stay with Emmy.&#x27; Byte whines a little. Birch pats his head. &#x27;<b class="vw">Look after</b> him,&#x27; he tells Emmy.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘我再试一次！’伯奇说。<br>‘不过最好我一个人去。’<br>‘Byte，你跟艾米待着。’<br>Byte 小声哼了哼。<br>伯奇拍了拍它的头。<br>‘帮我照看它。’他对艾米说。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">alone</span><span class="cn">独自</span></div><div class="vcard"><span class="w">look after</span><span class="cn">照看</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 24 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-25.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">25<small>/ 32</small></div><div class="ptitle">A Deep Breath<i>深吸一口气</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch takes a <b class="vw">deep breath</b>. He returns to the grove and <b class="vw">carefully</b> approaches the snowy wolf with some bones.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇深吸了一口气。<br>他回到雪林，拿着几根骨头小心地靠近雪狼。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch takes a <b class="vw">deep breath</b>. In... out. Then he <b class="vw">carefully</b> walks back to the grove. Step, step, step — slow and quiet. He holds out the bones.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇深吸了一口气。<br>吸……呼。<br>然后他小心地走回雪林。<br>一步，一步，一步——又慢又轻。<br>他把骨头递了出去。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">deep breath</span><span class="cn">深呼吸</span></div><div class="vcard"><span class="w">carefully</span><span class="cn">小心地</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 25 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-26.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">26<small>/ 32</small></div><div class="ptitle">Three Bones Later<i>三根骨头之后</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The wolf eats the first bone ... and the second bone ... Then, after the third bone, she becomes tame! The wolf follows Birch to meet Emmy and Byte.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>狼吃掉了第一根骨头……接着是第二根骨头……<br>然后，吃完第三根骨头，它就被驯服了！<br>它跟着伯奇去见艾米和 Byte。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The snowy wolf sniffs the first bone. <b class="vw">Crunch</b>, crunch — gone! She sniffs the second bone. Crunch! Then Birch holds out the third bone. Sniff, sniff... Crunch! She becomes tame! She <b class="vw">trots</b> over and follows Birch to meet Emmy and Byte.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>雪狼嗅了嗅第一根骨头。<br>咔吱，咔吱——吃完了！<br>它又嗅了嗅第二根骨头。<br>咔吱！<br>然后伯奇递出第三根骨头。<br>嗅嗅，嗅嗅……<br>咔吱！<br>它被驯服了！<br>它小跑过来，跟着伯奇去见艾米和 Byte。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">crunch</span><span class="cn">嘎吱（咬碎声）</span></div><div class="vcard"><span class="w">trot</span><span class="cn">小跑</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 26 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-27.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">27<small>/ 32</small></div><div class="ptitle">You Did It!<i>你成功了！</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;You did it!&quot; Emmy <b class="vw">celebrates</b>. Birch jumps up <b class="vw">triumphantly</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“你成功了！”艾米欢呼起来。<br>伯奇得意地跳了起来。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;You did it!&#x27; Emmy <b class="vw">celebrates</b>. Birch jumps up <b class="vw">triumphantly</b>. &#x27;Yes!&#x27; Byte wags his tail.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘你成功了！’艾米欢呼起来。<br>伯奇得意地跳了起来。<br>‘太棒了！’<br>Byte 摇起了尾巴。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">celebrate</span><span class="cn">庆祝</span></div><div class="vcard"><span class="w">triumphantly</span><span class="cn">得意洋洋地</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 27 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-28.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">28<small>/ 32</small></div><div class="ptitle">Meet Slush<i>就叫 Slush</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;You look like <b class="vw">melting</b> snow!&quot; he says. &quot;I&#x27;ll call you Slush!&quot; Byte and Slush <b class="vw">wag</b> their tails.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“你看起来像融化的雪！”他说。<br>“我就叫你 Slush！”<br>Byte 和 Slush 摇起了尾巴。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch laughs. &#x27;You look like <b class="vw">melting</b> snow!&#x27; he says. He pats her head. &#x27;I&#x27;ll call you Slush!&#x27; Slush licks his hand. Byte and Slush <b class="vw">wag</b> their tails — wag, wag!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇笑了。<br>‘你看起来像融化的雪！’他说。<br>他拍了拍她的头。<br>‘我就叫你 Slush 吧！’<br>Slush 舔了舔他的手。<br>Byte 和 Slush 摇起了尾巴——摇呀摇！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">melting</span><span class="cn">融化的</span></div><div class="vcard"><span class="w">wag</span><span class="cn">摇（尾巴）</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 28 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-29.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">29<small>/ 32</small></div><div class="ptitle">A Pack of Two<i>一队两只狼</i></div><div class="bname">SEARCH FOR THE SNOWY WOLF!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Byte looks happy running next to his new friend. Our heroes return home with a wolf <b class="vw">pack</b> of two. Emmy, Birch, Byte and now Slush are ready for their next adventure!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>Byte 跑在新朋友身边，看起来很开心。<br>我们的英雄们带着一个两只狼的狼群回家了。<br>艾米、伯奇、Byte，还有新加入的 Slush，准备好迎接下一次冒险了！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Byte looks so happy running next to his new friend. <b class="vw">Side by side</b>, the two wolves trot along. Our heroes head home with a <b class="vw">pack</b> of two. Emmy, Birch, Byte and now Slush are ready for their next adventure! Wag, wag!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>Byte 跑在新朋友身边，看起来好开心。<br>两只狼并排小跑着。<br>英雄们带着一个两只狼的狼群回家了。<br>艾米、伯奇、Byte，还有新来的 Slush。<br>他们准备好迎接下一次冒险了！<br>摇呀摇！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">pack</span><span class="cn">（狼）群</span></div><div class="vcard"><span class="w">side by side</span><span class="cn">并排</span></div></div></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>第 29 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist c3">
+<div class="gitem"><b>accidentally</b> <i>不小心</i> <s>p.16</s></div>
+<div class="gitem"><b>all alone</b> <i>独自一个</i> <s>p.15</s></div>
+<div class="gitem"><b>alone</b> <i>独自</i> <s>p.24</s></div>
+<div class="gitem"><b>anger</b> <i>激怒</i> <s>p.17</s></div>
+<div class="gitem"><b>armadillo</b> <i>犰狳</i> <s>p.1</s></div>
+<div class="gitem"><b>at top speed</b> <i>全速</i> <s>p.15</s></div>
+<div class="gitem"><b>bare</b> <i>露出（牙齿）</i> <s>p.17</s></div>
+<div class="gitem"><b>bone</b> <i>骨头</i> <s>p.7</s></div>
+<div class="gitem"><b>breath</b> <i>呼吸</i> <s>p.20</s></div>
+<div class="gitem"><b>calm</b> <i>平静的</i> <s>p.19</s></div>
+<div class="gitem"><b>calm down</b> <i>平静下来</i> <s>p.21</s></div>
+<div class="gitem"><b>carefully</b> <i>小心地</i> <s>p.25</s></div>
+<div class="gitem"><b>celebrate</b> <i>庆祝</i> <s>p.27</s></div>
+<div class="gitem"><b>challenge</b> <i>挑战</i> <s>p.10</s></div>
+<div class="gitem"><b>crunch</b> <i>嘎吱（咬碎声）</i> <s>p.26</s></div>
+<div class="gitem"><b>deep breath</b> <i>深呼吸</i> <s>p.25</s></div>
+<div class="gitem"><b>defend</b> <i>保护</i> <s>p.18</s></div>
+<div class="gitem"><b>defense</b> <i>防御</i> <s>p.2</s></div>
+<div class="gitem"><b>disaster</b> <i>灾难</i> <s>p.18</s></div>
+<div class="gitem"><b>droopy</b> <i>耷拉着的</i> <s>p.3</s></div>
+<div class="gitem"><b>far enough</b> <i>足够远</i> <s>p.21</s></div>
+<div class="gitem"><b>freeze</b> <i>僵住</i> <s>p.16</s></div>
+<div class="gitem"><b>fuel</b> <i>燃料</i> <s>p.13</s></div>
+<div class="gitem"><b>gloomy</b> <i>闷闷不乐</i> <s>p.11</s></div>
+<div class="gitem"><b>idea</b> <i>主意</i> <s>p.6</s></div>
+<div class="gitem"><b>impatiently</b> <i>不耐烦地</i> <s>p.12</s></div>
+<div class="gitem"><b>interested in</b> <i>对……感兴趣</i> <s>p.4</s></div>
+<div class="gitem"><b>inventory</b> <i>背包、物品栏</i> <s>p.7</s></div>
+<div class="gitem"><b>lead</b> <i>牵引绳</i> <s>p.19</s></div>
+<div class="gitem"><b>lonely</b> <i>孤单的</i> <s>p.4</s></div>
+<div class="gitem"><b>look after</b> <i>照看</i> <s>p.24</s></div>
+<div class="gitem"><b>melting</b> <i>融化的</i> <s>p.28</s></div>
+<div class="gitem"><b>pack</b> <i>（狼）群</i> <s>p.29</s></div>
+<div class="gitem"><b>pale</b> <i>苍白的</i> <s>p.14</s></div>
+<div class="gitem"><b>pass the time</b> <i>打发时间</i> <s>p.13</s></div>
+<div class="gitem"><b>patient</b> <i>有耐心的</i> <s>p.11</s></div>
+<div class="gitem"><b>rarest</b> <i>最稀有的</i> <s>p.8</s></div>
+<div class="gitem"><b>repair</b> <i>修补</i> <s>p.22</s></div>
+<div class="gitem"><b>roam</b> <i>游荡</i> <s>p.5</s></div>
+<div class="gitem"><b>run back</b> <i>往回跑</i> <s>p.20</s></div>
+<div class="gitem"><b>save</b> <i>省下来、留着</i> <s>p.8</s></div>
+<div class="gitem"><b>scute</b> <i>鳞甲</i> <s>p.1</s></div>
+<div class="gitem"><b>set off</b> <i>出发</i> <s>p.10</s></div>
+<div class="gitem"><b>side by side</b> <i>并排</i> <s>p.29</s></div>
+<div class="gitem"><b>sneak</b> <i>悄悄地走</i> <s>p.23</s></div>
+<div class="gitem"><b>snowy wolf</b> <i>雪狼</i> <s>p.9</s></div>
+<div class="gitem"><b>spawn</b> <i>出现、生成</i> <s>p.9</s></div>
+<div class="gitem"><b>spot</b> <i>发现、看到</i> <s>p.14</s></div>
+<div class="gitem"><b>stamp</b> <i>跺脚</i> <s>p.12</s></div>
+<div class="gitem"><b>striped</b> <i>有条纹的</i> <s>p.5</s></div>
+<div class="gitem"><b>tame</b> <i>驯服</i> <s>p.6</s></div>
+<div class="gitem"><b>team up</b> <i>合作</i> <s>p.2</s></div>
+<div class="gitem"><b>triumphantly</b> <i>得意洋洋地</i> <s>p.27</s></div>
+<div class="gitem"><b>trot</b> <i>小跑</i> <s>p.26</s></div>
+<div class="gitem"><b>trust</b> <i>信任</i> <s>p.23</s></div>
+<div class="gitem"><b>usual</b> <i>平时的</i> <s>p.3</s></div>
+<div class="gitem"><b>wag</b> <i>摇（尾巴）</i> <s>p.28</s></div>
+</div>
+<div class="foot"><span>Search for the Snowy Wolf!</span><span>生词表 · 共 57 词</span></div>
+</div></div>
+<div class="sheet back">
+<div class="bk">
+<div class="sig">雪狼寻踪 · Scholastic · Minecraft Young Readers · 家庭学习使用</div>
+</div></div>
+</body></html>

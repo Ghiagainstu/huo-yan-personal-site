@@ -1,0 +1,700 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trouble Brewing! · 打印版 v2.2</title>
+<style>/* 绘本 A4 打印版式 v2.2 —— 色块分层版
+   v2.1 → v2.2 变化：原文/中译/扩写/生词各自带背景色块，标签改实底色章
+   纸：A4 210×297mm；图区 210×140mm 满宽贴顶；阅读区 210×157mm 浅米底
+   --ac 主题色（由生成器按书替换）；--gold/--purple/--green/--crimson 为色块固定色 */
+:root{
+  --ac:#d99a26;--paper:#fbf8f2;--ink:#221c2a;--ink2:#3c3547;--ink3:#4b4260;--mute:#8f869c;--line:#e3d9c9;
+  --gold:#d99a26;--gold-bg:#fdf5e4;--gold-bar:#d99a26;
+  --purple:#7b4fd6;--purple-bg:#f5f0fd;--purple-bar:#a98ce8;
+  --green:#4f8a2f;--green-bg:#eef6e9;--green-bar:#4f8a2f;
+  --crimson:#a63a2e;--teal:#2f7d86;--sand:#f7f2e8;
+}
+
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Andika","Nunito","Century Gothic","Verdana","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+
+.sheet{width:210mm;height:297mm;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;page-break-after:always}
+.sheet:last-child{page-break-after:auto}
+
+/* 图区：满宽贴顶，3:2 原图不裁不拉 */
+.art{width:210mm;height:140mm;flex:none;background:#f2ede3}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 阅读区：浅米底 + 顶部主题色条 */
+.read{flex:1;min-height:0;display:flex;flex-direction:column;padding:6mm 14mm 7mm;background:var(--paper);position:relative}
+.read::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+
+.rhead{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.5mm;gap:8mm}
+.pno{font-size:30pt;font-weight:800;line-height:.9;color:var(--ac);letter-spacing:-.6pt;flex:none}
+.pno small{font-size:9pt;font-weight:600;color:var(--mute);letter-spacing:.4pt;margin-left:2.2mm}
+.ptitle{font-size:12pt;font-weight:700;color:var(--ink2);flex:1;text-align:right;line-height:1.35;
+  border-bottom:.35mm solid var(--line);padding-bottom:1.4mm}
+.ptitle i{font-style:normal;color:var(--mute);font-weight:600;margin-left:2.4mm}
+.bname{display:none}
+
+.blocks{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:3.5mm 0 2.5mm;gap:2.6mm}
+
+/* ===== v2.2 色块 ===== */
+/* 标签：实底色章 */
+.blk .lab{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:1.1pt;
+  border-radius:99mm;padding:.7mm 2.6mm;margin-bottom:1.4mm;color:#fff}
+.lab-o{background:var(--gold)}
+.lab-c{background:var(--purple)}
+.lab-e{background:var(--green)}
+.lab-z{background:#8f86a0}
+.lab-v{background:var(--teal)}
+
+/* 原文块：淡金底 + 金色左条 */
+.orig{background:var(--gold-bg);border-left:1.6mm solid var(--gold-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.orig p{font-size:17.5pt;line-height:1.34;font-weight:600;letter-spacing:.05pt}
+.orig .lab{background:var(--gold)}
+
+/* 扩写块：淡绿底 + 绿色左条 */
+.enr{background:var(--green-bg);border-left:1.6mm solid var(--green-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.6mm 4mm 3mm}
+.enr p{font-size:12.5pt;line-height:1.5;color:var(--ink2)}
+.enr .lab{background:var(--green)}
+
+/* 中文对照（原文）：淡紫底 + 浅紫左条 */
+.blk.cn{background:var(--purple-bg);border-left:1.6mm solid var(--purple-bar);
+  border-radius:0 2.4mm 2.4mm 0;padding:2.4mm 4mm 2.6mm}
+.blk .cn{font-size:12.5pt;line-height:1.55;color:#5B5470}
+.blk.enr .cn{font-size:11.5pt;line-height:1.55;color:#6A6380;background:var(--sand);
+  border-left-color:#cbbde0}
+.blk.enr .cn .lab{background:#8f86a0}
+.blk .cn .lab{background:var(--purple)}
+
+/* 中译与对应英文成对，不被页脚拆开 */
+.pair{break-inside:avoid}
+.pair .blk.cn{margin-top:1.6mm}
+
+.vw{font-weight:800;border-bottom:.55mm solid var(--crimson);padding-bottom:.25mm;color:var(--crimson)}
+
+/* 生词卡：白底 + 轮换彩条 */
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(72mm,1fr));gap:2.4mm}
+.vcard{display:flex;align-items:baseline;gap:2.4mm;background:#fff;border:.35mm solid #e8dcc6;
+  border-left:1.3mm solid var(--ac);border-radius:0 2.4mm 2.4mm 0;padding:2.1mm 3.6mm;min-height:10.4mm}
+.vcard:nth-child(4n+1){border-left-color:var(--gold)}
+.vcard:nth-child(4n+2){border-left-color:var(--purple)}
+.vcard:nth-child(4n+3){border-left-color:var(--green)}
+.vcard:nth-child(4n+4){border-left-color:var(--crimson)}
+.vcard .w{font-size:12.5pt;font-weight:800;color:var(--ink);letter-spacing:.2pt}
+.vcard .ipa{font-size:9.5pt;color:var(--mute)}
+.vcard .cn{font-size:11pt;color:#7a6650}
+
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:.35mm solid var(--line);padding-top:1.8mm;font-size:7.6pt;color:var(--mute);letter-spacing:.3pt}
+
+/* 长清单页（原文/中文逐条 ≥6 行）：左右双栏对照 */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.cols2 .orig p{font-size:10.5pt;line-height:1.45}
+.cols2 .blk .cn{font-size:10.5pt;line-height:1.55}
+.cols2 .blk .lab{margin-bottom:.8mm}
+
+/* 内容特别多的页自动降级字号 */
+.dense .orig p{font-size:12.5pt;line-height:1.35}
+.dense .enr p{font-size:10.5pt;line-height:1.38}
+.dense .blk .cn{font-size:11pt;line-height:1.52}
+.dense .blocks{padding:2mm 0 1.5mm;gap:2mm}
+.dense .vcard{padding:1.6mm 3.2mm;min-height:9mm}
+
+/* 封面 */
+.cover .cv{flex:1;display:flex;flex-direction:column;padding:14mm 15mm 11mm;background:var(--paper);position:relative}
+.cover .cv::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.cv-k{font-size:9pt;letter-spacing:2.4pt;color:var(--ac);font-weight:700;text-transform:uppercase}
+.cv-t{font-size:32pt;font-weight:800;line-height:1.06;margin-top:4mm}
+.cv-zh{font-size:16pt;color:#5b5268;margin-top:4mm;font-weight:600}
+.cv-sub{font-size:11.5pt;color:#6f667c;margin-top:5mm;line-height:1.6}
+.cv-au{font-size:11pt;color:#6f667c;margin-top:6mm}
+.cv-meta{margin-top:auto;display:flex;gap:2.4mm;flex-wrap:wrap;padding-bottom:4mm}
+.chip{font-size:8.6pt;color:#6f667c;border:.35mm solid #d9cdb9;border-radius:99mm;padding:1.2mm 3.4mm;background:#fff}
+.cv-tip{font-size:8pt;color:var(--mute);border-top:.35mm solid var(--line);padding-top:2.2mm;line-height:1.6}
+
+/* 封底 */
+.back .bk{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24mm 22mm;background:var(--paper)}
+.back .bk p{font-size:13pt;line-height:2;color:#4a4156}
+.back .bk .sig{margin-top:12mm;font-size:9pt;color:var(--mute)}
+
+/* 纯文字页 */
+.txtpg{flex:1;display:flex;flex-direction:column;padding:11mm 14mm 8mm;background:var(--paper);position:relative}
+.txtpg::before{content:"";position:absolute;top:0;left:0;width:100%;height:2.2mm;background:var(--ac)}
+.tp-h{font-size:17pt;font-weight:800;padding-bottom:2.4mm;margin:2mm 0 4mm;border-bottom:.6mm solid var(--line)}
+.gtxt{font-size:11.5pt;line-height:1.95;margin-bottom:3mm;color:var(--ink2)}
+.box{border:.9pt dashed #b9a7c8;border-radius:3mm;flex:1;min-height:46mm;margin-top:3mm;padding:3mm;font-size:9pt;color:#9b8fa8}
+
+.glist{columns:2;column-gap:10mm;font-size:11pt;line-height:1.95;margin-top:2mm}
+.gitem{display:flex;align-items:baseline;gap:1.6mm;break-inside:avoid}
+.gitem b{font-weight:700}
+.gitem i{font-style:normal;color:#6a5a45}
+.gitem s{text-decoration:none;margin-left:auto;color:var(--mute);font-size:8.4pt}
+
+/* 读后小记（凑偶数页） */
+.notes .nlines{margin-top:5mm}
+.notes .nlines div{border-bottom:.35mm solid #ddd3e0;height:11.5mm}
+
+/* 溢出退让档位 */
+.t1 .orig p{font-size:16pt;line-height:1.32}
+.t1 .blk .cn{font-size:12pt}
+.t1 .enr p{font-size:12pt;line-height:1.45}
+.t1 .enr .cn{font-size:11pt}
+.t2 .orig p{font-size:15pt;line-height:1.30}
+.t2 .blk .cn{font-size:11.5pt}
+.t2 .enr p{font-size:11.5pt;line-height:1.42}
+.t2 .enr .cn{font-size:10.5pt}
+.t3 .orig p{font-size:15pt;line-height:1.28}
+.t3 .blk .cn{font-size:11pt}
+.t3 .enr p{font-size:11pt;line-height:1.40}
+.t3 .enr .cn{font-size:10.5pt}
+
+/* 无字页：整版插画 */
+.sheet.plate .art{width:210mm;height:297mm;background:#f2ede3}
+.sheet.plate .art img{width:100%;height:100%;object-fit:contain;display:block}
+/* 整版页页码角标（保持页码连续，不干扰画面） */
+.sheet.plate .plate-no{position:absolute;right:4mm;bottom:3.5mm;z-index:2;
+  font-size:8pt;color:#6f667c;background:rgba(255,255,255,.78);border-radius:99mm;
+  padding:.5mm 2.6mm;letter-spacing:.4pt}
+
+/* 生词表多栏 */
+.glist.c3{columns:3;column-gap:7mm}
+.glist.c4{columns:4;column-gap:6mm}
+
+/* 屏幕预览提示条（打印时隐藏） */
+.screen-tip{display:block;background:#eef3ec;color:#3d5a45;font-size:12px;padding:8px 14px;text-align:center}
+@media print{.screen-tip{display:none}}
+
+/* t4 密集档：超长文本页（版权页 / 清单页） */
+.t4 .orig p{font-size:13pt;line-height:1.30}
+.t4 .blk .cn{font-size:10pt;line-height:1.48}
+.t4 .enr p{font-size:10pt;line-height:1.38}
+.t4 .enr .cn{font-size:9.5pt;line-height:1.48}
+.t4 .blk .lab{font-size:6.6pt;margin-bottom:1mm}
+.t4 .blocks{padding:2.4mm 0 1.6mm;gap:2mm}
+.t4 .orig,.t4 .enr,.t4 .blk.cn{padding:2mm 3.4mm 2.4mm}
+.t4 .vcard{padding:1.5mm 3mm;min-height:8.6mm}
+
+/* t5 极密档：超长清单页 */
+.t5 .orig p{font-size:12pt;line-height:1.28}
+.t5 .blk .cn{font-size:9.5pt;line-height:1.45}
+.t5 .enr p{font-size:9.5pt;line-height:1.35}
+.t5 .enr .cn{font-size:9pt;line-height:1.45}
+.t5 .blk .lab{font-size:6.4pt;margin-bottom:.8mm}
+.t5 .blocks{padding:2mm 0 1.4mm;gap:1.8mm}
+.t5 .orig,.t5 .enr,.t5 .blk.cn{padding:1.8mm 3.2mm 2.2mm}
+.t5 .vcard{padding:1.4mm 2.8mm;min-height:8.2mm}
+</style></head><body>
+<div class="screen-tip">屏幕预览 · 打印请按 Ctrl+P：A4 · 缩放 100% · 勾选「背景图形」 · 关闭「页眉和页脚」 · 双面选长边翻转</div>
+<div class="sheet cover">
+<div class="art"><img src="print_jpg/cover.jpg" alt=""></div>
+<div class="cv">
+<div class="cv-k">TROUBLE BREWING!</div>
+<div class="cv-t">Trouble Brewing!</div>
+<div class="cv-zh">药水危机</div>
+<div class="cv-sub">Minecraft Young Readers · Step 3 · 原文 + 扩写 + 生词 · A4 打印版 v2.2</div>
+<div class="cv-au">Scholastic · Minecraft Young Readers</div>
+<div class="cv-meta"><span class="chip">双语绘本</span><span class="chip">原文 + 扩写 + 生词</span><span class="chip">A4 打印版 v2.2</span></div>
+<div class="cv-tip">打印提示：A4 · 实际大小 100% · 勾选背景图形 · 关闭页眉页脚 · 双面打印选「长边翻转」</div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-01.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">01<small>/ 32</small></div><div class="ptitle">Back from the Nether<i>从下界回来</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy, Birch and Byte had just returned from the <b class="vw">Nether</b>. They had collected some <b class="vw">Nether wart</b>, two golden carrots, and a brown mushroom.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米、伯奇和 Byte 刚从下界回来。<br>他们收集了一些下界疣、两根金胡萝卜和一朵棕色蘑菇。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy, Birch and Byte were back from the <b class="vw">Nether</b>. What a trip! They had collected some <b class="vw">Nether wart</b>. Two golden carrots. And a brown mushroom. All in their packs.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米、伯奇和 Byte 刚从下界回来。<br>真是趟了不起的旅行！<br>他们收集了一些下界疣。<br>两根金胡萝卜。<br>还有一朵棕色蘑菇。<br>全装在背包里。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">Nether</span><span class="cn">下界</span></div><div class="vcard"><span class="w">Nether wart</span><span class="cn">下界疣</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 1 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art" style="height:140mm"><img src="print_jpg/page-02.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">02<small>/ 32</small></div><div class="ptitle">The Blaze Fight<i>打烈焰人</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>On their trip to the Nether, they had battled some <b class="vw">blazes</b>! It had been a hard fight, but they managed to win. Emmy had even picked up a few <b class="vw">blaze rods</b>!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>在下界的那趟旅程里，他们跟几只烈焰人打了一仗！<br>那一仗打得很艰难，可他们还是赢了。<br>艾米还捡到了几根烈焰棒！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>On their trip to the Nether, they had battled some <b class="vw">blazes</b>. Roaring blazes! Fire, fire! It had been a hard fight. But they managed to win. And Emmy had picked up a few <b class="vw">blaze rods</b>! Lucky!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>在下界的那趟旅程里。<br>他们跟几只烈焰人打了一仗。<br>咆哮的烈焰人！<br>火，火！<br>那一仗打得很艰难。<br>可他们还是赢了。<br>艾米还捡到了几根烈焰棒！<br>运气真好！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">blaze</span><span class="cn">烈焰人</span></div><div class="vcard"><span class="w">blaze rod</span><span class="cn">烈焰棒</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 2 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-03.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">03<small>/ 32</small></div><div class="ptitle">A Tall Cliff<i>高高的悬崖</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Back in the Overworld, the three friends found a tall <b class="vw">cliff</b>. &quot;I&#x27;ll mine some stone,&quot; Emmy said. &quot;We&#x27;ll need <b class="vw">cobblestone</b> and wood to make a crafting table!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>回到主世界，三个朋友找到了一座高高的悬崖。<br>“我来挖点石头，”艾米说。<br>“我们需要圆石和木头做一个合成台！”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Back in the Overworld, the three friends found a tall <b class="vw">cliff</b>. &#x27;I&#x27;ll mine some stone,&#x27; Emmy said. &#x27;We&#x27;ll need <b class="vw">cobblestone</b> and wood. Then we can make a crafting table!&#x27; Birch nodded.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>回到主世界。<br>三个朋友找到了一座高高的悬崖。<br>‘我来挖点石头。’艾米说。<br>‘我们需要圆石和木头。’<br>‘然后就能做一个合成台了！’<br>伯奇点点头。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">cliff</span><span class="cn">悬崖</span></div><div class="vcard"><span class="w">cobblestone</span><span class="cn">圆石</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 3 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-04.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">04<small>/ 32</small></div><div class="ptitle">Birch Gets Wood Birch<i>去砍木头</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Birch went to get some wood from a <b class="vw">nearby</b> tree.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇去附近的一棵树上弄些木头。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch went off to get some wood. There was a tree <b class="vw">nearby</b>. He rolled up his sleeves.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇去附近弄点木头。<br>旁边就有一棵树。<br>他卷起了袖子。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">nearby</span><span class="cn">附近的</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 4 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-05.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">05<small>/ 32</small></div><div class="ptitle">Mining the Cliff<i>挖悬崖</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Using her pickaxe, Emmy mined the cliff. Soon she had <b class="vw">several</b> blocks of cobblestone!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米用镐挖那座悬崖。<br>很快，她就挖到了好几块圆石！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Using her pickaxe, Emmy mined the cliff. Clink, clink, clink! Soon she had <b class="vw">several</b> blocks of cobblestone. A whole pile!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米用镐挖那座悬崖。<br>叮，叮，叮！<br>很快，她就挖到了好几块圆石。<br>一整堆！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">several</span><span class="cn">好几个</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 5 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-06.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">06<small>/ 32</small></div><div class="ptitle">A Creeper Slides By<i>苦力怕溜过来</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Meanwhile, Birch punched the tree. It broke apart into blocks of wood. Just then, a <b class="vw">creeper</b> slid by.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>与此同时，伯奇朝树上打了一拳。<br>树裂成了好几块木头。<br>就在这时，一只苦力怕悄悄溜了过来。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Meanwhile, Birch punched the tree. POW! It broke apart into blocks of wood. Just then, a <b class="vw">creeper</b> slid by. Sssss... creep, creep.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>与此同时，伯奇朝树上打了一拳。<br>砰！<br>树裂成了好几块木头。<br>就在这时，一只苦力怕悄悄溜了过来。<br>嘶……<br>溜呀，溜呀。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">slide by</span><span class="cn">悄悄溜过</span></div><div class="vcard"><span class="w">creeper</span><span class="cn">苦力怕</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 6 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-07.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">07<small>/ 32</small></div><div class="ptitle">Just in Time<i>正好赶上</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The creeper was ready to <b class="vw">explode</b>! Birch and Emmy defeated it <b class="vw">just in time</b>! The creeper left behind a small pile of grey powder.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>苦力怕要爆炸了！<br>伯奇和艾米正好及时把它打败了！<br>苦力怕留下了一小堆灰色的粉末。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The creeper was ready to <b class="vw">explode</b>! Hsssss! Birch and Emmy defeated it <b class="vw">just in time</b>. Thump! The creeper left behind a small pile of grey powder. Huh?</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>苦力怕要爆炸了！<br>嘶——！<br>伯奇和艾米正好及时把它打败了。<br>咚！<br>苦力怕留下了一小堆灰色的粉末。<br>咦？</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">explode</span><span class="cn">爆炸</span></div><div class="vcard"><span class="w">just in time</span><span class="cn">正好赶上</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 7 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-08.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">08<small>/ 32</small></div><div class="ptitle">Gunpowder!<i>火药！</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Look,&quot; Emmy said, pointing to the pile. &quot;The creeper dropped some <b class="vw">gunpowder</b>!&quot; But as Birch bent down to <b class="vw">scoop up</b> the pile ...</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“看，”艾米指着那堆东西说，“苦力怕掉了一些火药！”<br>可是就在伯奇弯下腰去捧那堆粉末的时候……</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Look,&#x27; Emmy said. She pointed at the pile. &#x27;The creeper dropped some <b class="vw">gunpowder</b>!&#x27; Birch bent down. He reached out to <b class="vw">scoop up</b> the pile...</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘看。’艾米指着那堆东西说。<br>‘苦力怕掉了一些火药！’<br>伯奇弯下腰。<br>他伸手去捧那堆粉末……</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">gunpowder</span><span class="cn">火药</span></div><div class="vcard"><span class="w">scoop up</span><span class="cn">捧起来</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 8 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-09.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">09<small>/ 32</small></div><div class="ptitle">Into the Ravine<i>掉进峡谷</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The <b class="vw">gravel</b> under them gave way! Our heroes fell to the bottom of a deep <b class="vw">ravine</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>他们脚下的砂砾塌了！<br>我们的英雄掉进了一个深深的峡谷底。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The <b class="vw">gravel</b> under them gave way! Rumble! &#x27;Whoa!&#x27; Our heroes fell down, down, down. To the bottom of a deep <b class="vw">ravine</b>. Thud!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>他们脚下的砂砾塌了！<br>轰隆！<br>‘哇啊！’<br>我们的英雄往下掉，往下掉，往下掉。<br>一直掉进一个深深的峡谷底。<br>咚！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">gravel</span><span class="cn">砂砾</span></div><div class="vcard"><span class="w">give way</span><span class="cn">塌陷</span></div><div class="vcard"><span class="w">ravine</span><span class="cn">峡谷</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 9 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-10.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">10<small>/ 32</small></div><div class="ptitle">So Dark<i>太黑了</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>It was so <b class="vw">dark</b>, it was hard to see!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>这里太黑了，很难看清！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>It was so <b class="vw">dark</b> down here. Very dark. Dark, dark, dark. It was hard to see.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>这里太黑了。<br>黑得伸手不见五指。<br>黑，黑，黑。<br>什么都很难看清。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">dark</span><span class="cn">黑暗的</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 10 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t3">
+<div class="art" style="height:140mm"><img src="print_jpg/page-11.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">11<small>/ 32</small></div><div class="ptitle">Hostile Mobs Spawn<i>怪物出现了</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The three friends heard the sounds of witches, skeletons and zombies approaching. &quot;That&#x27;s no surprise,&quot; Birch said. &quot;<b class="vw">Hostile mobs</b> spawn in dark places like this.&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>三个朋友听见了女巫、骷髅和僵尸靠近的声音。<br>“这不奇怪，”伯奇说。<br>“这种黑地方会刷出敌对生物。”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The three friends heard sounds. Witches giggled. Skeletons rattled. Zombies groaned. They were coming closer! Listen! &#x27;That&#x27;s no surprise,&#x27; Birch said. &#x27;<b class="vw">Hostile mobs</b> spawn in dark places like this.&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>三个朋友听到了声音。<br>女巫在咯咯笑。<br>骷髅咔咔响。<br>僵尸呜呜叫。<br>它们越来越近了！<br>听！<br>‘这不奇怪。’伯奇说。<br>‘这种黑地方会刷出敌对生物。’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">approach</span><span class="cn">靠近</span></div><div class="vcard"><span class="w">hostile mob</span><span class="cn">敌对生物</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 11 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-12.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">12<small>/ 32</small></div><div class="ptitle">Too Bad, No Torches<i>可惜没火把</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The hostile mobs got louder as they came closer. &quot;Too bad we don&#x27;t have any <b class="vw">torches</b>!&quot; Emmy said. &quot;Then we could see the mobs!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>敌对生物越来越近，声音也越来越响。<br>“可惜我们没有火把！”艾米说。<br>“有火把就能看清它们了！”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The hostile mobs got louder. Closer and closer. &#x27;Too bad we don&#x27;t have any <b class="vw">torches</b>!&#x27; Emmy said. &#x27;Then we could see them!&#x27; Birch swallowed. Byte pressed close.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>敌对生物的声音越来越响。<br>越来越近。<br>‘可惜我们没有火把！’艾米说。<br>‘有火把就能看清它们了！’<br>伯奇咽了口口水。<br>Byte 紧紧挨着他们。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">torch</span><span class="cn">火把</span></div><div class="vcard"><span class="w">come closer</span><span class="cn">越来越近</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 12 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-13.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">13<small>/ 32</small></div><div class="ptitle">A Brewing Stand<i>酿造台</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Suddenly, Emmy had an idea. With Birch standing guard, she crafted a <b class="vw">brewing stand</b> with a blaze rod and cobblestone. The other rod became <b class="vw">blaze powder</b> to power the brewing stand!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>突然，艾米有了主意。<br>伯奇放哨，她用一根烈焰棒和圆石做了一个酿造台。<br>另一根烈焰棒做成了烈焰粉，给酿造台供能！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Suddenly, Emmy had an idea! &#x27;I&#x27;ll need a few things,&#x27; she said. Birch stood guard. Emmy crafted a <b class="vw">brewing stand</b> — a blaze rod and cobblestone. She turned the other rod into <b class="vw">blaze powder</b>. That would power the stand!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>突然，艾米有了主意！<br>‘我需要几样东西。’她说。<br>伯奇放哨。<br>艾米做了一个酿造台——一根烈焰棒加圆石。<br>她把另一根烈焰棒做成了烈焰粉。<br>这样就能给酿造台供能了！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">brewing stand</span><span class="cn">酿造台</span></div><div class="vcard"><span class="w">blaze powder</span><span class="cn">烈焰粉</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 13 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-14.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">14<small>/ 32</small></div><div class="ptitle">Awkward Potions<i>粗制药水</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Using the Nether wart and two water bottles, she made two <b class="vw">awkward potions</b>. Combining those with two golden carrots, Emmy made potions of <b class="vw">Night Vision</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>她用下界疣和两个水瓶，做出了两瓶粗制药水。<br>再把它们和两根金胡萝卜混在一起，艾米做出了夜视药水。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>She took the Nether wart and two water bottles. Bubble, bubble! Two <b class="vw">awkward potions</b>. Then she dropped in two golden carrots. Fizz, fizz! Potions of <b class="vw">Night Vision</b>. They glowed gold.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>她拿出下界疣和两个水瓶。<br>咕嘟，咕嘟！<br>两瓶粗制药水。<br>然后她放进两根金胡萝卜。<br>噗噜，噗噜！<br>夜视药水。<br>它们闪闪发着金光。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">awkward potion</span><span class="cn">粗制药水</span></div><div class="vcard"><span class="w">night vision</span><span class="cn">夜视</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 14 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-15.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">15<small>/ 32</small></div><div class="ptitle">Now She Could See<i>现在能看见了</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy gave one of the potions to Birch and drank the other. Now she could see <b class="vw">perfectly</b>!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米把一瓶药水给了伯奇，自己喝了另一瓶。<br>现在她能看得清清楚楚了！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy gave one potion to Birch. She drank the other. Glug, glug! &#x27;I can see!&#x27; she said. Now she could see everything <b class="vw">perfectly</b>!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米把一瓶药水给了伯奇，自己喝了另一瓶。<br>咕咚，咕咚！<br>‘我看见了！’她说。<br>现在她能看得一清二楚了！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">drink</span><span class="cn">喝</span></div><div class="vcard"><span class="w">perfectly</span><span class="cn">一清二楚地</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 15 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-16.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">16<small>/ 32</small></div><div class="ptitle">The Witches Laughed<i>女巫在笑</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The witches just laughed at them!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>女巫们只是冲他们哈哈大笑！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The witches just laughed. &#x27;Hee hee hee!&#x27; They laughed at them.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>女巫只是冲他们哈哈大笑。<br>‘嘻嘻嘻！’<br>她们在笑话他们。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">laugh at</span><span class="cn">笑话、嘲笑</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 16 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t1">
+<div class="art" style="height:140mm"><img src="print_jpg/page-17.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">17<small>/ 32</small></div><div class="ptitle">Witches Defeated<i>打退女巫</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The witches tossed potions at Emmy. She ducked to <b class="vw">avoid</b> getting hit. Then she swung her sword. Soon both of the witches were defeated.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>女巫朝艾米扔药水。<br>她闪身躲开，没被砸中。<br>然后她挥起了剑。<br>很快，两个女巫都被打退了。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The witches tossed potions at Emmy! Splash, splash! She ducked to <b class="vw">avoid</b> getting hit. Then she swung her sword. Clang! Clang! Soon both witches were defeated.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>女巫朝艾米扔药水！<br>哗啦，哗啦！<br>她闪身躲开，没被砸中。<br>然后她挥起了剑。<br>铛！铛！<br>很快，两个女巫都被打退了。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">toss</span><span class="cn">扔</span></div><div class="vcard"><span class="w">avoid</span><span class="cn">避开</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 17 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-18.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">18<small>/ 32</small></div><div class="ptitle">Dropped Loot<i>掉落的战利品</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>As one witch fell, it dropped a <b class="vw">spider&#x27;s eye</b>. The other witch dropped some <b class="vw">sugar</b>.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>一个女巫倒下时，掉下了一只蜘蛛眼。<br>另一个女巫掉下了一些糖。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>One witch fell. Poof! It dropped a <b class="vw">spider&#x27;s eye</b>. The other witch fell too. It dropped some <b class="vw">sugar</b>. Sweet!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>一个女巫倒了下去。<br>噗！<br>她掉下一只蜘蛛眼。<br>另一个女巫也倒了下去。<br>她掉下了一些糖。<br>甜甜的！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">sugar</span><span class="cn">糖</span></div><div class="vcard"><span class="w">spider&#x27;s eye</span><span class="cn">蜘蛛眼</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 18 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-19.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">19<small>/ 32</small></div><div class="ptitle">Out of Nowhere<i>突然冒出来</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Before Emmy could pick up the dropped <b class="vw">loot</b>, a skeleton and a zombie came out of nowhere and lunged at her!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米还没来得及捡起掉落的战利品，一只骷髅和一只僵尸不知从哪儿冒了出来，朝她猛扑过来！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy bent to pick up the dropped <b class="vw">loot</b>. But before she could — a skeleton and a zombie came out of nowhere! They lunged at her! Clatter, groan!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米弯下腰去捡掉落的战利品。<br>可她还没碰到……<br>一只骷髅和一只僵尸不知从哪儿冒了出来！<br>它们朝她猛扑过来！<br>咔哒，呜呜！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">loot</span><span class="cn">战利品</span></div><div class="vcard"><span class="w">lunge</span><span class="cn">猛扑</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 19 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t4">
+<div class="art" style="height:140mm"><img src="print_jpg/page-20.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">20<small>/ 32</small></div><div class="ptitle">An Invisible Force<i>无形的力量</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy picked up her sword to bravely fight off the mobs. &quot;They just <b class="vw">keep coming</b>!&quot; she said, her arm growing tired. Suddenly, an <b class="vw">invisible</b> force defeated the skeleton. What was happening?</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米捡起剑，勇敢地打退怪物。<br>“它们不停地来！”她说，胳膊越来越酸。<br>突然，一股看不见的力量打倒了骷髅。<br>这是怎么回事？</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy picked up her sword. She fought the mobs bravely. Swish, swish! &#x27;They just <b class="vw">keep coming</b>!&#x27; she said. Her arm grew tired. Suddenly, an <b class="vw">invisible</b> force struck the skeleton. Thump! It fell. What was happening?</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米捡起剑，勇敢地打退怪物。<br>唰，唰！<br>‘它们不停地来！’她说。<br>她的胳膊越来越酸。<br>突然，一股看不见的力量打中了骷髅。<br>咚！<br>它倒下了。<br>这是怎么回事？</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">invisible</span><span class="cn">看不见的</span></div><div class="vcard"><span class="w">keep coming</span><span class="cn">不停地来</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 20 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-21.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">21<small>/ 32</small></div><div class="ptitle">It&#x27;s Me, Birch!<i>是我，Birch！</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>&quot;Hi, Emmy,&quot; the invisible force said. &quot;It&#x27;s me, Birch!&quot;</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>“嗨，艾米，”那个看不见的声音说。<br>“是我，伯奇！”</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>&#x27;Hi, Emmy,&#x27; the invisible force said. &#x27;It&#x27;s me! Birch!&#x27; Surprise!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>‘嗨，艾米。’那个看不见的声音说。<br>‘是我！’<br>‘伯奇！’<br>惊喜吧！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">voice</span><span class="cn">声音</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 21 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-22.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">22<small>/ 32</small></div><div class="ptitle">Emmy Couldn&#x27;t Believe It Emmy<i>不敢相信</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy couldn&#x27;t <b class="vw">believe</b> what she was hearing.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米不敢相信自己听见的话。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy could not <b class="vw">believe</b> her ears. &#x27;Birch?&#x27; she said. &#x27;Is that really you?&#x27;</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米简直不敢相信自己的耳朵。<br>‘伯奇？’她说。<br>‘真的是你吗？’</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">believe</span><span class="cn">相信</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 22 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-23.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">23<small>/ 32</small></div><div class="ptitle">Fermented Spider&#x27;s Eye<i>发酵的蜘蛛眼</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Using the items the witches dropped, Birch had crafted a <b class="vw">fermented</b> spider&#x27;s eye. Then he brewed the eye with the other potion of Night Vision.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>伯奇用女巫掉的东西，做出了一只发酵的蜘蛛眼。<br>然后，他把它和另一瓶夜视药水一起酿造。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Birch held up something small. Using what the witches dropped, he had crafted a <b class="vw">fermented</b> spider&#x27;s eye. Then he brewed it with the other potion of Night Vision. Bubble, bubble!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>伯奇举起一样小东西。<br>他用女巫掉的东西。<br>做了一只发酵的蜘蛛眼。<br>然后，他把它和另一瓶夜视药水一起酿造。<br>咕嘟，咕嘟！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">fermented</span><span class="cn">发酵的</span></div><div class="vcard"><span class="w">brew</span><span class="cn">酿造</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 23 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-24.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">24<small>/ 32</small></div><div class="ptitle">Invisibility!<i>隐身药水！</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>The <b class="vw">result</b> was a potion of <b class="vw">Invisibility</b>!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>酿出来的，是一瓶隐身药水！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>The <b class="vw">result</b> was a potion of <b class="vw">Invisibility</b>! Clear as glass.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>酿出来的，是一瓶隐身药水！<br>清澈得像玻璃。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">result</span><span class="cn">结果</span></div><div class="vcard"><span class="w">invisibility</span><span class="cn">隐身</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 24 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-25.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">25<small>/ 32</small></div><div class="ptitle">A Block of Coal<i>一块煤</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy noticed a block of <b class="vw">coal</b> nearby. Using her pickaxe, she mined the coal with lightning speed!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米注意到附近有一块煤。<br>她用镐以闪电般的速度把煤挖了下来！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy noticed a block of <b class="vw">coal</b> nearby. Black and shiny! She raised her pickaxe. Clink, clink, clink! She mined the coal with lightning speed.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米发现附近有一块煤。<br>又黑又亮！<br>她举起了镐。<br>叮，叮，叮！<br>她以闪电般的速度把煤挖了下来。</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">notice</span><span class="cn">注意到</span></div><div class="vcard"><span class="w">coal</span><span class="cn">煤</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 25 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-26.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">26<small>/ 32</small></div><div class="ptitle">Torches<i>火把</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>She crafted the coal and some <b class="vw">sticks</b> into torches. Emmy&#x27;s timing was perfect, because just then, her potion of Night Vision wore off!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>她把煤和几根木棍做成了火把。<br>艾米的时机正好，因为就在这时候，她的夜视药水失效了！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>She crafted the coal and some <b class="vw">sticks</b> into torches. One, two, three — torches! Her timing was perfect. Because just then, her potion of Night Vision wore off! Blink.</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>她把煤和几根木棍做成了火把。<br>一、二、三——火把！<br>她的时机正好。<br>因为就在这时候，她的夜视药水失效了！<br>眨！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">wear off</span><span class="cn">失效</span></div><div class="vcard"><span class="w">stick</span><span class="cn">木棍</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 26 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-27.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">27<small>/ 32</small></div><div class="ptitle">Visible Again<i>又显形了</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Moments later, Birch&#x27;s potion wore off as well. He became visible again. Birch and Emmy placed the torches on the walls of the cave.</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>过了一会儿，伯奇的药水也失效了。<br>他又显形了。<br>伯奇和艾米把火把安在洞穴的墙上。</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Moments later, his potion wore off as well. Birch was visible again! There he was. He grinned. He and Emmy placed the torches on the walls of the cave. Light, light, light!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>过了一会儿，他的药水也失效了。<br>伯奇又显形了！<br>他就在那儿。<br>他咧嘴笑了。<br>他和艾米把火把安在洞穴的墙上。<br>亮，亮，亮！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">become visible</span><span class="cn">显形</span></div><div class="vcard"><span class="w">place</span><span class="cn">放置、安放</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 27 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t0">
+<div class="art" style="height:140mm"><img src="print_jpg/page-28.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">28<small>/ 32</small></div><div class="ptitle">Out of the Cave<i>走出洞穴</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>With the torches lighting the way, the friends found their way out of the cave quickly!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>火把照亮了路，朋友们很快就找到了走出洞穴的路！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>With the torches lighting the way, the friends found their way out. Out of the cave! Quickly! Fresh air! Blue sky!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>火把照亮了路，朋友们很快就找到了出口！<br>出了洞穴！<br>快！<br>新鲜的空气！<br>蓝蓝的天！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">light the way</span><span class="cn">照亮道路</span></div><div class="vcard"><span class="w">find one&#x27;s way out</span><span class="cn">找到出口</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 28 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet t2">
+<div class="art" style="height:140mm"><img src="print_jpg/page-29.jpg" alt=""></div>
+<div class="read">
+<div class="rhead"><div class="pno">29<small>/ 32</small></div><div class="ptitle">A Race Home<i>赛跑回家</i></div><div class="bname">TROUBLE BREWING!</div></div>
+<div class="blocks">
+<div class="pair"><div class="blk orig"><span class="lab lab-o">原文</span><p>Emmy and Birch took the brewing stand home. Using some sugar, they brewed potions of <b class="vw">Swiftness</b>. Then they raced each other until the end of the day!</p></div>
+<div class="blk cn"><span class="lab lab-c">中文对照</span><p>艾米和伯奇把酿造台带回了家。<br>用了一些糖，他们酿出了迅捷药水。<br>然后他们互相赛跑，一直比到这一天结束！</p></div>
+</div>
+<div class="pair"><div class="blk enr"><span class="lab lab-e">扩写</span><p>Emmy and Birch took the brewing stand home. Using some sugar, they brewed potions of <b class="vw">Swiftness</b>! Glug, glug. Then they raced each other. Zip, zip! Until the end of the day!</p></div>
+<div class="blk cn"><span class="lab lab-z">扩写中译</span><p>艾米和伯奇把酿造台带回了家。<br>用了一些糖，他们酿出了迅捷药水！<br>咕咚，咕咚。<br>然后他们互相赛跑。<br>嗖，嗖！<br>一直比到这一天结束！</p></div>
+</div>
+<div class="blk"><span class="lab lab-v">生词</span><div class="vcards"><div class="vcard"><span class="w">swiftness</span><span class="cn">迅捷</span></div><div class="vcard"><span class="w">race</span><span class="cn">赛跑</span></div></div></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>第 29 页 / 共 32 页</span></div>
+</div></div>
+<div class="sheet"><div class="txtpg">
+<div class="tp-h">Word List · 生词表</div>
+<div class="glist c3">
+<div class="gitem"><b>approach</b> <i>靠近</i> <s>p.11</s></div>
+<div class="gitem"><b>avoid</b> <i>避开</i> <s>p.17</s></div>
+<div class="gitem"><b>awkward potion</b> <i>粗制药水</i> <s>p.14</s></div>
+<div class="gitem"><b>become visible</b> <i>显形</i> <s>p.27</s></div>
+<div class="gitem"><b>believe</b> <i>相信</i> <s>p.22</s></div>
+<div class="gitem"><b>blaze</b> <i>烈焰人</i> <s>p.2</s></div>
+<div class="gitem"><b>blaze powder</b> <i>烈焰粉</i> <s>p.13</s></div>
+<div class="gitem"><b>blaze rod</b> <i>烈焰棒</i> <s>p.2</s></div>
+<div class="gitem"><b>brew</b> <i>酿造</i> <s>p.23</s></div>
+<div class="gitem"><b>brewing stand</b> <i>酿造台</i> <s>p.13</s></div>
+<div class="gitem"><b>cliff</b> <i>悬崖</i> <s>p.3</s></div>
+<div class="gitem"><b>coal</b> <i>煤</i> <s>p.25</s></div>
+<div class="gitem"><b>cobblestone</b> <i>圆石</i> <s>p.3</s></div>
+<div class="gitem"><b>come closer</b> <i>越来越近</i> <s>p.12</s></div>
+<div class="gitem"><b>creeper</b> <i>苦力怕</i> <s>p.6</s></div>
+<div class="gitem"><b>dark</b> <i>黑暗的</i> <s>p.10</s></div>
+<div class="gitem"><b>drink</b> <i>喝</i> <s>p.15</s></div>
+<div class="gitem"><b>explode</b> <i>爆炸</i> <s>p.7</s></div>
+<div class="gitem"><b>fermented</b> <i>发酵的</i> <s>p.23</s></div>
+<div class="gitem"><b>find one&#x27;s way out</b> <i>找到出口</i> <s>p.28</s></div>
+<div class="gitem"><b>give way</b> <i>塌陷</i> <s>p.9</s></div>
+<div class="gitem"><b>gravel</b> <i>砂砾</i> <s>p.9</s></div>
+<div class="gitem"><b>gunpowder</b> <i>火药</i> <s>p.8</s></div>
+<div class="gitem"><b>hostile mob</b> <i>敌对生物</i> <s>p.11</s></div>
+<div class="gitem"><b>invisibility</b> <i>隐身</i> <s>p.24</s></div>
+<div class="gitem"><b>invisible</b> <i>看不见的</i> <s>p.20</s></div>
+<div class="gitem"><b>just in time</b> <i>正好赶上</i> <s>p.7</s></div>
+<div class="gitem"><b>keep coming</b> <i>不停地来</i> <s>p.20</s></div>
+<div class="gitem"><b>laugh at</b> <i>笑话、嘲笑</i> <s>p.16</s></div>
+<div class="gitem"><b>light the way</b> <i>照亮道路</i> <s>p.28</s></div>
+<div class="gitem"><b>loot</b> <i>战利品</i> <s>p.19</s></div>
+<div class="gitem"><b>lunge</b> <i>猛扑</i> <s>p.19</s></div>
+<div class="gitem"><b>nearby</b> <i>附近的</i> <s>p.4</s></div>
+<div class="gitem"><b>Nether</b> <i>下界</i> <s>p.1</s></div>
+<div class="gitem"><b>Nether wart</b> <i>下界疣</i> <s>p.1</s></div>
+<div class="gitem"><b>night vision</b> <i>夜视</i> <s>p.14</s></div>
+<div class="gitem"><b>notice</b> <i>注意到</i> <s>p.25</s></div>
+<div class="gitem"><b>perfectly</b> <i>一清二楚地</i> <s>p.15</s></div>
+<div class="gitem"><b>place</b> <i>放置、安放</i> <s>p.27</s></div>
+<div class="gitem"><b>race</b> <i>赛跑</i> <s>p.29</s></div>
+<div class="gitem"><b>ravine</b> <i>峡谷</i> <s>p.9</s></div>
+<div class="gitem"><b>result</b> <i>结果</i> <s>p.24</s></div>
+<div class="gitem"><b>scoop up</b> <i>捧起来</i> <s>p.8</s></div>
+<div class="gitem"><b>several</b> <i>好几个</i> <s>p.5</s></div>
+<div class="gitem"><b>slide by</b> <i>悄悄溜过</i> <s>p.6</s></div>
+<div class="gitem"><b>spider&#x27;s eye</b> <i>蜘蛛眼</i> <s>p.18</s></div>
+<div class="gitem"><b>stick</b> <i>木棍</i> <s>p.26</s></div>
+<div class="gitem"><b>sugar</b> <i>糖</i> <s>p.18</s></div>
+<div class="gitem"><b>swiftness</b> <i>迅捷</i> <s>p.29</s></div>
+<div class="gitem"><b>torch</b> <i>火把</i> <s>p.12</s></div>
+<div class="gitem"><b>toss</b> <i>扔</i> <s>p.17</s></div>
+<div class="gitem"><b>voice</b> <i>声音</i> <s>p.21</s></div>
+<div class="gitem"><b>wear off</b> <i>失效</i> <s>p.26</s></div>
+</div>
+<div class="foot"><span>Trouble Brewing!</span><span>生词表 · 共 53 词</span></div>
+</div></div>
+<div class="sheet back">
+<div class="bk">
+<div class="sig">药水危机 · Scholastic · Minecraft Young Readers · 家庭学习使用</div>
+</div></div>
+</body></html>
