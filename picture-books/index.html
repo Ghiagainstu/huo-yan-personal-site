@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>儿童绘本架 · 火哥的个人站</title>
-<meta name="description" content="儿童双语绘本导航：互动阅读、A4 打印版、PDF，持续添加。">
+<meta name="description" content="儿童双语绘本导航：感官系列置顶 + 主题筛选，互动阅读、A4 打印版、PDF，持续添加。">
 <style>
   :root{
     --bg:#fbf7ef;--card:#fff;--ink:#2b2432;--muted:#8b8196;--teal:#2f7d86;
@@ -23,7 +23,36 @@
     padding:5px 18px;border-radius:99px;font-weight:700}
   h1{font-size:clamp(28px,5vw,40px);margin:14px 0 6px;letter-spacing:1px}
   header p{color:var(--muted);font-size:14px;margin:0}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;margin-top:14px}
+  /* 置顶感官系列 */
+  .series{margin:6px 0 40px;background:linear-gradient(135deg,#eef5f2,#f7f2e8);
+    border:1px solid #dfe9e3;border-radius:22px;padding:22px 24px 24px;
+    box-shadow:0 8px 28px rgba(60,90,70,.07)}
+  .series-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+  .series-head h2{font-size:20px;margin:0;letter-spacing:.5px}
+  .series-head .lbl{background:#2f7d86;color:#fff;font-size:11px;letter-spacing:2px;
+    padding:3px 12px;border-radius:99px;font-weight:700}
+  .series-head span.hint{font-size:12px;color:var(--muted)}
+  .sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .scard{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid #e6ece8;
+    display:flex;flex-direction:column;text-decoration:none;color:inherit;
+    transition:transform .16s,box-shadow .16s}
+  .scard:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(60,90,70,.14)}
+  .scard .scv{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block}
+  .scard .sinfo{padding:10px 12px 12px}
+  .scard .stag{font-size:10px;color:#2f7d86;font-weight:800;letter-spacing:1px}
+  .scard .stitle{font-size:14px;font-weight:800;margin:3px 0 2px;line-height:1.3}
+  .scard .sname{font-size:12px;color:var(--muted)}
+  /* 主题筛选条 */
+  .sec-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+  .sec-head h2{font-size:20px;margin:0}
+  .filters{display:flex;flex-wrap:wrap;gap:8px}
+  .fbtn{border:1px solid var(--line);background:#fff;color:#6b6272;font-size:13px;font-weight:700;
+    padding:6px 15px;border-radius:99px;cursor:pointer;transition:all .15s;font-family:inherit}
+  .fbtn:hover{border-color:var(--teal);color:var(--teal)}
+  .fbtn.active{background:var(--teal);border-color:var(--teal);color:#fff}
+  .fbtn .cnt{opacity:.7;font-size:11px;margin-left:4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px;font-size:14px}
   .book{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);
     border:1px solid var(--line);transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
   .book:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(90,70,40,.16)}
@@ -42,7 +71,8 @@
     font-size:14px;font-weight:700;padding:10px;border-radius:10px}
   .enter:hover{background:var(--teal-d)}
   footer{text-align:center;color:var(--muted);font-size:12px;margin-top:48px;line-height:1.9}
-  @media(max-width:600px){header{padding:30px 0 20px}.grid{gap:16px}}
+  @media(max-width:760px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){header{padding:30px 0 20px}.grid{gap:16px}.series{padding:16px}}
 </style>
 </head>
 <body>
@@ -54,21 +84,29 @@
     <p>双语绘本 · 互动阅读 · A4 打印 · 持续添加中</p>
   </header>
 
+  <section class="series" id="seriesBox"></section>
+
+  <div class="sec-head">
+    <h2>全部绘本</h2>
+    <nav class="filters" id="filters"></nav>
+  </div>
   <main class="grid" id="bookGrid"></main>
 
   <footer>
-    绘本按「一本一目录」组织，新增绘本只需在下方 BOOKS 数组加一条记录。<br>
-    互动版图片内嵌，单文件可离线阅读；打印版为 A4 30 页。
+    绘本按「一本一目录」组织，新增绘本只需在下方 BOOKS 数组加一条记录并填 group。<br>
+    互动版图片内嵌，单文件可离线阅读；打印版为 A4 彩印色块版。
   </footer>
 </div>
 
 <script>
 /* ===== 绘本数据：以后加一本，复制一个对象即可 =====
-   字段：id=目录名 / title / en / desc / cover(可选，缺省用 emoji) / emoji / badge / formats[] / url
+   字段：id / title / en / desc / cover / emoji / badge / formats[] / url / group
+   group 可选：'感官系列' | '故事冒险' | '动物角色' | '成长认知'；
+   series:true 的绘本置顶到「感官系列」区，不重复占用下方网格。
 */
 var BOOKS = [
   {
-    id: 'a-smell',
+    id: 'a-smell', group: '感官系列', series: true, sname: '闻 · A Smell',
     title: 'A Smell · 气味',
     en: 'A SMELL',
     desc: '一本关于气味的双语绘本。三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 30 页。',
@@ -79,7 +117,7 @@ var BOOKS = [
     url: 'a-smell/'
   },
   {
-    id: 'a-touch',
+    id: 'a-touch', group: '感官系列', series: true, sname: '摸 · A Touch',
     title: 'A Touch · 摸一摸',
     en: 'A TOUCH',
     desc: '一本关于触摸与触感的双语绘本。三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 28 页。',
@@ -90,73 +128,7 @@ var BOOKS = [
     url: 'a-touch/'
   },
   {
-    id: 'duck',
-    title: 'Duck · 鸭子',
-    en: 'DUCK',
-    desc: '一本关于鸭子的双语绘本。三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 26 页。',
-    cover: 'duck/cover.jpg?v=1',
-    emoji: '🦆',
-    badge: '双语 · 26 页',
-    formats: ['互动阅读', 'A4 打印', 'PDF'],
-    url: 'duck/'
-  },
-  {
-    id: 'sir-bragalot',
-    title: 'Oh, Sir Bragalot! · 噢，布拉戈洛特爵士！',
-    en: 'OH, SIR BRAGALOT!',
-    desc: '一本关于骑士与勇气的双语绘本。三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 28 页。',
-    cover: 'sir-bragalot/cover.jpg?v=1',
-    emoji: '🛡️',
-    badge: '双语 · 28 页',
-    formats: ['互动阅读', 'A4 打印', 'PDF'],
-    url: 'sir-bragalot/'
-  },
-  {
-    id: 'teddy-flood',
-    title: 'Teddy and the Great Flood · 泰迪和大洪水',
-    en: 'TEDDY AND THE GREAT FLOOD',
-    desc: '一本关于泰迪与大洪水的双语绘本。三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 32 页。',
-    cover: 'teddy-flood/cover.jpg?v=1',
-    emoji: '🧸',
-    badge: '双语 · 32 页',
-    formats: ['互动阅读', 'A4 打印', 'PDF'],
-    url: 'teddy-flood/'
-  },
-  {
-    id: 'the-intruder',
-    title: 'The Intruder · 闯入者！',
-    en: 'THE INTRUDER',
-    desc: '一本关于闯入者的双语绘本。三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 22 页。',
-    cover: 'the-intruder/cover.jpg?v=1',
-    emoji: '🚪',
-    badge: '双语 · 22 页',
-    formats: ['互动阅读', 'A4 打印', 'PDF'],
-    url: 'the-intruder/'
-  },
-  {
-    id: 'a-bigger-world',
-    title: 'A Bigger World · 更大的世界',
-    en: 'A BIGGER WORLD',
-    desc: 'A Bigger World 双语绘本，三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 18 页。',
-    cover: 'a-bigger-world/cover.jpg?v=1',
-    emoji: '🗺️',
-    badge: '双语 · 18 页',
-    formats: ['互动阅读', 'A4 打印', 'PDF'],
-    url: 'a-bigger-world/'
-  },
-  {
-    id: 'see-hear-hear',
-    title: 'See Hear (Hear side) · 看·听（听的一面）',
-    en: 'SEE HEAR · HEAR SIDE',
-    desc: 'See Hear（听的一面）双语绘本，三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 18 页。',
-    cover: 'see-hear-hear/cover.jpg?v=1',
-    emoji: '👂',
-    badge: '双语 · 18 页',
-    formats: ['互动阅读', 'A4 打印', 'PDF'],
-    url: 'see-hear-hear/'
-  },
-  {
-    id: 'see-hear-see',
+    id: 'see-hear-see', group: '感官系列', series: true, sname: '看 · See side',
     title: 'See Hear (See side) · 看·听（看的一面）',
     en: 'SEE HEAR · SEE SIDE',
     desc: 'See Hear（看的一面）双语绘本，三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 18 页。',
@@ -167,7 +139,29 @@ var BOOKS = [
     url: 'see-hear-see/'
   },
   {
-    id: 'winnie-seaside',
+    id: 'see-hear-hear', group: '感官系列', series: true, sname: '听 · Hear side',
+    title: 'See Hear (Hear side) · 看·听（听的一面）',
+    en: 'SEE HEAR · HEAR SIDE',
+    desc: 'See Hear（听的一面）双语绘本，三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 18 页。',
+    cover: 'see-hear-hear/cover.jpg?v=1',
+    emoji: '👂',
+    badge: '双语 · 18 页',
+    formats: ['互动阅读', 'A4 打印', 'PDF'],
+    url: 'see-hear-hear/'
+  },
+  {
+    id: 'duck', group: '动物角色',
+    title: 'Duck · 鸭子',
+    en: 'DUCK',
+    desc: '一本关于鸭子的双语绘本。三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 26 页。',
+    cover: 'duck/cover.jpg?v=1',
+    emoji: '🦆',
+    badge: '双语 · 26 页',
+    formats: ['互动阅读', 'A4 打印', 'PDF'],
+    url: 'duck/'
+  },
+  {
+    id: 'winnie-seaside', group: '动物角色',
     title: 'Winnie and Wilbur: At the Seaside · 温妮和威尔伯在海边',
     en: 'WINNIE AND WILBUR: AT THE SEASIDE',
     desc: 'Winnie and Wilbur: At the Seaside 双语绘本，三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 28 页。',
@@ -178,7 +172,51 @@ var BOOKS = [
     url: 'winnie-seaside/'
   },
   {
-    id: 'yesterday-baby',
+    id: 'sir-bragalot', group: '故事冒险',
+    title: 'Oh, Sir Bragalot! · 噢，布拉戈洛特爵士！',
+    en: 'OH, SIR BRAGALOT!',
+    desc: '一本关于骑士与勇气的双语绘本。三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 28 页。',
+    cover: 'sir-bragalot/cover.jpg?v=1',
+    emoji: '🛡️',
+    badge: '双语 · 28 页',
+    formats: ['互动阅读', 'A4 打印', 'PDF'],
+    url: 'sir-bragalot/'
+  },
+  {
+    id: 'teddy-flood', group: '故事冒险',
+    title: 'Teddy and the Great Flood · 泰迪和大洪水',
+    en: 'TEDDY AND THE GREAT FLOOD',
+    desc: '一本关于泰迪与大洪水的双语绘本。三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 32 页。',
+    cover: 'teddy-flood/cover.jpg?v=1',
+    emoji: '🧸',
+    badge: '双语 · 32 页',
+    formats: ['互动阅读', 'A4 打印', 'PDF'],
+    url: 'teddy-flood/'
+  },
+  {
+    id: 'the-intruder', group: '故事冒险',
+    title: 'The Intruder · 闯入者！',
+    en: 'THE INTRUDER',
+    desc: '一本关于闯入者的双语绘本。三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 22 页。',
+    cover: 'the-intruder/cover.jpg?v=1',
+    emoji: '🚪',
+    badge: '双语 · 22 页',
+    formats: ['互动阅读', 'A4 打印', 'PDF'],
+    url: 'the-intruder/'
+  },
+  {
+    id: 'a-bigger-world', group: '成长认知',
+    title: 'A Bigger World · 更大的世界',
+    en: 'A BIGGER WORLD',
+    desc: 'A Bigger World 双语绘本，三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 18 页。',
+    cover: 'a-bigger-world/cover.jpg?v=1',
+    emoji: '🗺️',
+    badge: '双语 · 18 页',
+    formats: ['互动阅读', 'A4 打印', 'PDF'],
+    url: 'a-bigger-world/'
+  },
+  {
+    id: 'yesterday-baby', group: '成长认知',
     title: 'Yesterday, When I Was a Baby · 昨天我还是小宝宝',
     en: 'YESTERDAY, WHEN I WAS A BABY',
     desc: 'Yesterday, When I Was a Baby 双语绘本，三种打开方式：互动阅读（逐句朗读高亮、点生词看中文、夜间模式）、A4 网页打印版、打印版 PDF，共 30 页。',
@@ -188,12 +226,21 @@ var BOOKS = [
     formats: ['互动阅读', 'A4 打印', 'PDF'],
     url: 'yesterday-baby/'
   }
-  // —— 以后新增绘本：复制上面对象，填 id/title/cover/url，并把目录放到本目录下 ——
+  // —— 以后新增绘本：复制上面对象，填 id/title/cover/url/group，并把目录放到本目录下 ——
 ];
 
 (function () {
-  var grid = document.getElementById('bookGrid');
-  grid.innerHTML = BOOKS.map(function (b) {
+  var GROUPS = ['全部', '故事冒险', '动物角色', '成长认知'];
+  var cur = '全部';
+  var series = BOOKS.filter(function (b) { return b.series; });
+  var rest = BOOKS.filter(function (b) { return !b.series; });
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function card(b) {
     var cover = b.cover
       ? '<img src="' + esc(b.cover) + '" alt="' + esc(b.title) + ' 封面">'
       : '<div class="ph">' + esc(b.emoji || '📖') + '</div>';
@@ -211,13 +258,44 @@ var BOOKS = [
         '<a class="enter" href="' + esc(b.url) + '">打开绘本 →</a>' +
       '</div>' +
     '</article>';
+  }
+
+  // 置顶感官系列
+  document.getElementById('seriesBox').innerHTML =
+    '<div class="series-head"><span class="lbl">感官系列</span>' +
+    '<h2>闻 · 摸 · 看 · 听</h2>' +
+    '<span class="hint">同一套启蒙绘本，建议按顺序读；「看 / 听」两册为配对册</span></div>' +
+    '<div class="sgrid">' + series.map(function (b) {
+      return '<a class="scard" href="' + esc(b.url) + '">' +
+        '<img class="scv" src="' + esc(b.cover) + '" alt="' + esc(b.title) + '">' +
+        '<div class="sinfo"><div class="stag">' + esc(b.en) + '</div>' +
+        '<div class="stitle">' + esc(b.sname || b.title) + '</div>' +
+        '<div class="sname">' + esc(b.emoji || '') + ' 打开绘本 →</div></div></a>';
+    }).join('') + '</div>';
+
+  // 筛选条 + 网格
+  var fbox = document.getElementById('filters');
+  fbox.innerHTML = GROUPS.map(function (g) {
+    var n = g === '全部' ? rest.length : rest.filter(function (b) { return b.group === g; }).length;
+    return '<button type="button" class="fbtn' + (g === cur ? ' active' : '') +
+      '" data-g="' + esc(g) + '">' + esc(g) + '<span class="cnt">' + n + '</span></button>';
   }).join('');
 
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  function renderGrid() {
+    var list = cur === '全部' ? rest : rest.filter(function (b) { return b.group === cur; });
+    document.getElementById('bookGrid').innerHTML =
+      list.map(card).join('') || '<div class="empty">该分类暂无绘本</div>';
+    fbox.querySelectorAll('.fbtn').forEach(function (btn) {
+      btn.classList.toggle('active', btn.dataset.g === cur);
     });
   }
+  fbox.addEventListener('click', function (e) {
+    var btn = e.target.closest('.fbtn');
+    if (!btn) return;
+    cur = btn.dataset.g;
+    renderGrid();
+  });
+  renderGrid();
 })();
 </script>
 </body>
